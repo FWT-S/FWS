@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FWT — Comptabilité ✈ v91</title>
+<title>FWT — Comptabilité ✈ v112</title>
 <!-- © boua.kar — Mars 2026 — Tous droits réservés -->
 <meta name="author" content="boua.kar">
 <meta name="copyright" content="© boua.kar — Mars 2026">
@@ -2511,6 +2511,14 @@ html.dark-mode .sd-redbdg{background:rgba(220,38,38,.15);border-color:rgba(220,3
 .rv-row.rv-used td.tcc{text-decoration:line-through;text-decoration-color:rgba(5,150,105,.6);}
 .rv-row.rv-used .rv-use-btn{display:none;}
 .rv-used-tag{display:inline-block;margin-left:6px;background:#059669;color:#fff;border-radius:4px;padding:0 5px;font-size:8px;font-weight:800;letter-spacing:.4px;text-decoration:none;}
+.rv-used-tag{cursor:pointer;} .rv-used-tag:hover{background:#047857;}
+.rv-free-tag{display:inline-block;margin-left:6px;background:#fff7ed;color:#92400e;border:1px solid #fdba74;border-radius:4px;padding:0 5px;font-size:8px;font-weight:800;cursor:pointer;}
+.rv-cli{display:block;margin-top:2px;background:#ede9fe;color:#6d28d9;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:800;width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rv-cli-aux{font-family:var(--font-mono);font-weight:600;color:#7c3aed;}
+.rv-cli-none{background:#fff7ed;color:#92400e;font-weight:600;}
+.imp-box{margin:6px 10px;padding:7px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-left:3px solid #1d4ed8;border-radius:6px;color:#1e3a8a;font-size:10px;line-height:1.5;position:relative;}
+.imp-clr{margin-top:4px;padding:1px 8px;background:#fff;border:1px solid #93c5fd;border-radius:5px;color:#1d4ed8;font-size:9px;cursor:pointer;font-family:var(--font-ui);}
+.lref{font-size:9px;font-weight:700;color:var(--sky-deep);background:rgba(37,99,235,.10);border-radius:3px;padding:0 4px;margin:0 4px;white-space:nowrap;flex-shrink:0;font-family:var(--font-mono);}
 
 /* ═══ v79 — Barre d'onglets STAT : tous les onglets visibles (retour à la ligne, groupés par thème) ═══ */
 .stat-tabbar{flex-wrap:wrap;row-gap:5px;column-gap:6px;align-items:stretch;}
@@ -2571,6 +2579,70 @@ html.dark-mode .sd-redbdg{background:rgba(220,38,38,.15);border-color:rgba(220,3
 .main.ebv-imp #tab-import{max-height:none !important;overflow:visible !important;padding-right:0;scrollbar-gutter:auto;}
 #tab-import .imp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:12px;align-items:start;}
 #tab-import .imp-grid>div{margin-bottom:0 !important;min-width:0;}
+</style>
+<style id="stat-skin-pro">
+/* ══ v112 — SKIN « PRO » du module STAT (couche CSS additive, basculable ; palette Boarding Pass navy & or conservée) ══ */
+.stat-skin-btn{padding:4px 10px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:10px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+.stat-skin-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+#module-stat.skin-pro{--sp-r:12px;--sp-sh:0 1px 2px rgba(4,44,83,.06),0 6px 18px rgba(4,44,83,.07);--sp-gold:var(--gold,#c9a227)}
+/* Fond & scrollbars */
+#module-stat.skin-pro .stat-main{background:var(--bg2)}
+#module-stat.skin-pro *::-webkit-scrollbar{width:9px;height:9px}
+#module-stat.skin-pro *::-webkit-scrollbar-thumb{background:var(--bo2);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+#module-stat.skin-pro *::-webkit-scrollbar-track{background:transparent}
+/* Barre latérale */
+#module-stat.skin-pro .stat-sidebar{width:268px;background:linear-gradient(180deg,var(--surface),var(--bg2));box-shadow:2px 0 12px rgba(4,44,83,.05)}
+#module-stat.skin-pro .stat-sect{padding:13px 14px}
+#module-stat.skin-pro .stat-sect-title{font-size:10.5px;color:var(--txt2);letter-spacing:1.6px}
+#module-stat.skin-pro .stat-sect-title::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--sp-gold);flex-shrink:0}
+#module-stat.skin-pro .stat-chip{font-size:9.5px;padding:3px 9px}
+/* Bandeau KPI : cartes séparées avec liseré de couleur */
+#module-stat.skin-pro .stat-kpis{grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;padding:12px 14px;background:transparent;border-bottom:none}
+#module-stat.skin-pro .stat-kpi{background:var(--surface);border:1px solid var(--bo);border-top:3px solid var(--kc,var(--sky));border-radius:var(--sp-r);box-shadow:var(--sp-sh);padding:12px 15px 13px;transition:transform .15s,box-shadow .15s}
+#module-stat.skin-pro .stat-kpi:last-child{border-right:1px solid var(--bo)}
+#module-stat.skin-pro .stat-kpi:hover{background:var(--surface);transform:translateY(-2px);box-shadow:0 2px 4px rgba(4,44,83,.08),0 10px 24px rgba(4,44,83,.12)}
+#module-stat.skin-pro .stat-kpi::after,#module-stat.skin-pro .stat-kpi::before{display:none}
+#module-stat.skin-pro .stat-kpi .kv{font-size:20px;letter-spacing:0}
+#module-stat.skin-pro .stat-kpi .kl{font-size:9.5px;letter-spacing:.9px;margin-bottom:3px}
+#module-stat.skin-pro .stat-kpi .ks{font-size:11px}
+/* Onglets de vues en pastilles */
+#module-stat.skin-pro .stat-tabbar{flex-wrap:wrap;gap:6px;padding:9px 14px;box-shadow:0 1px 0 var(--bo)}
+#module-stat.skin-pro .stat-vtab{padding:6px 14px;border-radius:99px;font-size:11px;background:var(--bg2)}
+#module-stat.skin-pro .stat-vtab.on{background:linear-gradient(135deg,#0c447c,#042c53);border-color:#042c53;box-shadow:0 4px 12px rgba(4,44,83,.25),inset 0 -2px 0 var(--sp-gold)}
+/* Barres d'outils / filtres */
+#module-stat.skin-pro .stat-toolbar{padding:9px 14px}
+#module-stat.skin-pro .stat-srch-inp{padding:7px 10px 7px 28px;font-size:11.5px;border-radius:8px}
+#module-stat.skin-pro .stat-sort-btn,#module-stat.skin-pro .stat-topmode-btn{padding:5px 11px;font-size:10.5px;border-radius:7px}
+#module-stat.skin-pro .stat-xport-btn{padding:7px 14px;font-size:10.5px;border-radius:8px}
+#module-stat.skin-pro .stat-filterbar{padding:9px 16px;box-shadow:0 2px 8px rgba(4,44,83,.06)}
+#module-stat.skin-pro .stat-fchip{font-size:10px;padding:4px 7px 4px 11px}
+/* Tableaux : conteneur arrondi, zébrures, lecture plus confortable */
+#module-stat.skin-pro .stat-tw{padding:0 14px 14px}
+#module-stat.skin-pro .stat-tw>.stat-tbl,#module-stat.skin-pro .ec-wrap{border:1px solid var(--bo);border-radius:10px;box-shadow:var(--sp-sh);background:var(--surface)}
+#module-stat.skin-pro .ec-wrap{overflow:auto}
+#module-stat.skin-pro .stat-tbl{font-size:11.5px}
+#module-stat.skin-pro .stat-tbl thead th{font-size:9px;padding:10px 12px;letter-spacing:1px}
+#module-stat.skin-pro .stat-tbl tbody td{padding:8px 12px}
+#module-stat.skin-pro .stat-tbl tbody tr:nth-child(even):not(.top3){background:rgba(4,44,83,.035)}
+html.dark-mode #module-stat.skin-pro .stat-tbl tbody tr:nth-child(even):not(.top3){background:rgba(255,255,255,.04)}
+html.dark-mode #module-stat.skin-pro{--sp-sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
+html.dark-mode #module-stat.skin-pro .stat-kpi.kb{--kc:#6fa8dc}
+html.dark-mode #module-stat.skin-pro .stat-kpi.kg{--kc:#34d399}
+html.dark-mode #module-stat.skin-pro .stat-kpi.ka{--kc:#fbbf24}
+html.dark-mode #module-stat.skin-pro .stat-kpi.kp{--kc:#a78bfa}
+html.dark-mode #module-stat.skin-pro .stat-kpi.kr{--kc:#fb7185}
+#module-stat.skin-pro .stat-tbl tbody tr:hover{background:var(--sky-pale)}
+#module-stat.skin-pro .stat-tbl tfoot td{font-size:11px;padding:10px 12px}
+/* Fiche détail compagnie : carte « billet » avec liseré or */
+#module-stat.skin-pro #cd-box{background:var(--surface)!important;border:1px solid var(--bo)!important;border-left:5px solid var(--sp-gold)!important;border-radius:var(--sp-r)!important;box-shadow:var(--sp-sh);padding:14px 16px!important}
+#module-stat.skin-pro .stat-insight-card{border-radius:var(--sp-r);box-shadow:var(--sp-sh)}
+/* Densité compacte (bouton ↕ de l'en-tête) */
+#module-stat.skin-compact .stat-tbl{font-size:10.5px}
+#module-stat.skin-compact .stat-tbl tbody td{padding:4px 9px}
+#module-stat.skin-compact .stat-tbl thead th{padding:6px 9px}
+#module-stat.skin-compact .stat-kpi{padding:8px 12px}
+#module-stat.skin-compact .stat-kpi .kv{font-size:17px}
+#module-stat.skin-compact .stat-sect{padding:8px 11px}
 </style>
 </head>
 <body>
@@ -3163,11 +3235,15 @@ document.addEventListener('keydown',function(e){
           📂 CHARGER
         </label>
         <input type="file" id="frv-inline" accept=".csv,.xls,.xlsx,.txt,.zip,.pdf" style="display:none;" onchange="IRV(this);document.getElementById('frv').value=''">
+        <label for="fimp-ecr" title="Importer le GL du compte 512214 (DATE · REFERENCE · LIBELLE · COCHE · DEBIT) : les encaissements déjà comptabilisés sont marqués imputés dans le relevé et ne seront pas exportés" style="padding:4px 9px;background:#1d4ed8;border:none;border-radius:6px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:.5px;white-space:nowrap;">📥 IMPORT</label>
+        <input type="file" id="fimp-ecr" accept=".csv,.txt,.xls,.xlsx" style="display:none;" onchange="importEcritures(this)">
+        <button onclick="exportImputation()" title="Télécharger un fichier Excel (.xls) à 2 feuilles : virements NON imputés / virements IMPUTÉS avec leur correspondance dans le relevé" style="padding:4px 9px;background:#047857;border:none;border-radius:6px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:.5px;white-space:nowrap;font-family:var(--font-ui);">📊 XLS IMPUTÉS / NON</button>
         <span id="rvcnt-inline" style="font-size:9px;color:var(--txt3);font-family:var(--font-mono);"></span>
       </div>
     </div>
 
     <!-- Zone import si pas encore chargé -->
+    <div id="rv-imp-status-inline"></div>
     <div id="col-releve-empty" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:.5;">
       <div style="font-size:40px;">📄</div>
       <div style="font-size:11px;color:var(--txt3);text-align:center;">Glissez un relevé BNA ici<br>ou cliquez CHARGER</div>
@@ -3203,7 +3279,7 @@ document.addEventListener('keydown',function(e){
         </div>
         <!-- RAZ rapide -->
         <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;">
-          <span id="rv-used-cnt" style="margin-right:auto;font-size:9px;font-weight:800;color:#059669;"></span><button id="rv-hideused-btn" onclick="rvToggleHideUsed()" style="padding:2px 9px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;color:var(--txt3);font-size:9px;cursor:pointer;font-family:var(--font-ui);">🙈 Masquer imputés</button><button onclick="razFiltreRVInline()" style="padding:2px 9px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;color:var(--txt3);font-size:9px;cursor:pointer;font-family:var(--font-ui);">✕ RAZ</button>
+          <span id="rv-used-cnt" style="margin-right:auto;font-size:9px;font-weight:800;color:#059669;"></span><select id="rv-stat-inline" onchange="setRvStat(this.value)" title="Filtrer les opérations du relevé : imputées / non imputées" style="padding:2px 6px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;color:var(--txt2);font-size:9px;font-family:var(--font-ui);"><option value="all">Toutes</option><option value="used">☑ Imputées</option><option value="free">☐ Non imputées</option></select><button onclick="razFiltreRVInline()" style="padding:2px 9px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;color:var(--txt3);font-size:9px;cursor:pointer;font-family:var(--font-ui);">✕ RAZ</button>
         </div>
       </div>
       <!-- Tableau -->
@@ -3263,6 +3339,8 @@ document.addEventListener('keydown',function(e){
         <input type="file" id="frv" accept=".csv,.xls,.xlsx,.txt,.zip,.pdf" onchange="IRV(this)">
       </label>
       <div id="rvstat" style="margin-top:10px;"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><label for="fimp-ecr" title="Importer le GL du compte 512214 (DATE · REFERENCE · LIBELLE · COCHE · DEBIT) : les encaissements déjà comptabilisés sont marqués imputés dans le relevé et ne seront pas exportés" style="padding:4px 9px;background:#1d4ed8;border:none;border-radius:6px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:.5px;white-space:nowrap;">📥 IMPORT</label><span style="font-size:10px;color:var(--txt3);">Importer le GL 512214 (ou d'anciennes écritures JBR) pour éviter la double saisie</span><button onclick="exportImputation()" title="Télécharger un fichier Excel (.xls) à 2 feuilles : virements NON imputés / virements IMPUTÉS avec leur correspondance dans le relevé" style="padding:4px 9px;background:#047857;border:none;border-radius:6px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;letter-spacing:.5px;white-space:nowrap;font-family:var(--font-ui);">📊 XLS IMPUTÉS / NON</button></div>
+      <div id="rv-imp-status"></div>
     </div>
 
     <!-- TABLEAU RELEVÉ avec recherche intelligente -->
@@ -3272,6 +3350,7 @@ document.addEventListener('keydown',function(e){
       <div class="ctit" style="margin-bottom:12px;">
         <span>── OPÉRATIONS CRÉDIT ──</span>
         <div style="display:flex;align-items:center;gap:8px;">
+          <select id="rv-stat" onchange="setRvStat(this.value)" title="Filtrer les opérations du relevé : imputées / non imputées" style="padding:2px 6px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;color:var(--txt2);font-size:9px;font-family:var(--font-ui);"><option value="all">Toutes</option><option value="used">☑ Imputées</option><option value="free">☐ Non imputées</option></select>
           <span id="rvcnt" style="color:var(--txt3);font-size:10px;font-family:var(--font-mono);"></span>
           <button onclick="razFiltreRV()" title="Effacer les filtres"
             style="padding:2px 9px;background:var(--bg2);border:1px solid var(--bo);border-radius:5px;
@@ -4151,7 +4230,7 @@ const BASE=[
 {code:"41100373",label:"AMAZONE ALGERIE SARL",type:"411"},{code:"41100374",label:"RYTEL TRAVEL EURL",type:"411"},
 {code:"41100375",label:"EURO WORLD TRAVELS AND TOURS SERVICE SARL",type:"411"},
 {code:"41100376",label:"LOUJAINE TOURS",type:"411"},{code:"41100377",label:"MUKUNDA TRAVEL",type:"411"},
-{code:"41100379",label:"ORANGE VOYAGE",type:"411"},{code:"411ND012",label:"LE RELAIS VOYAGES",type:"411"},
+{code:"41100379",label:"ORANGE VOYAGE",type:"411"},{code:"41100380",label:"LE RELAIS VOYAGES",type:"411"},
 {code:"41100381",label:"BABOUCHE TRAVEL",type:"411"},{code:"41100400",label:"TRAVEL GULF AGENCY",type:"411"},
 {code:"41100402",label:"CHOUROUK VOYAGES",type:"411"},{code:"41100405",label:"OLYMPIC VOYAGES",type:"411"},
 {code:"41100408",label:"DBK VOYAGES",type:"411"},{code:"41100410",label:"SENSAWI VOYAGES",type:"411"},
@@ -4782,7 +4861,13 @@ function AL(){
     }
   }
   // Stocker le type de la ligne au moment de l'ajout
-  LIG.push({id:Date.now(),client:{...SEL},montant:m,lib:SEL.label,ventile:TYP==='V',typ:TYP,_rvIdx:TYP==='V'?_rvIdxV:_rvIdx,_vTot:TYP==='V'?TOT:0});
+  // v94 : référence de la ligne = celle de SON opération du relevé (lignes ventilées d'un même total : même référence)
+  let _refL;
+  if(TYP==='V'){
+    const sib=(_rvIdxV==null)?LIG.find(l=>l.ventile&&Math.abs((l._vTot||0)-TOT)<0.01&&l.ref):null;
+    _refL=_rvIdxV!=null?_rvLineRef(_rvIdxV):(sib?sib.ref:_rvLineRef(null));
+  } else _refL=_rvLineRef(_rvIdx);
+  LIG.push({id:Date.now(),client:{...SEL},montant:m,lib:SEL.label,ventile:TYP==='V',typ:TYP,_rvIdx:TYP==='V'?_rvIdxV:_rvIdx,_vTot:TYP==='V'?TOT:0,ref:_refL});
   _rvPendIdx=null;
   // Reset champs
   document.getElementById('isrc').value='';
@@ -4820,7 +4905,7 @@ function DEL(id){LIG=LIG.filter(l=>l.id!==id);renderECC();}
 // ══ RENDER PIÈCE EN COURS (col gauche) ═══════════════════════
 function renderECC(){
   try{rvSyncUsed();}catch(e){}
-  const ref=document.getElementById('iref').value;
+  const ref=_rvRefFull();
   const ventile=LIG.filter(l=>l.ventile).reduce((a,l)=>a+l.montant,0);
   const nonV=LIG.filter(l=>!l.ventile);
   const cont=document.getElementById('ecc-content');
@@ -4851,7 +4936,7 @@ function renderECC(){
       <span class="sc">C</span>
       <span class="ccpt" style="color:${col};">${com}</span>
       <span class="caux">${aux}</span>
-      <span class="clib">${l.client.label}${nouveauBadge}</span>
+      <span class="clib">${l.client.label}${nouveauBadge}</span><span class="lref" title="Référence de l'opération du relevé">${l.ref||ref}</span>
       <span class="cmt" style="color:${col};">${FM(l.montant)}</span>
       <button class="cdel" onclick="DEL(${l.id})">✕</button>
     </div>`;
@@ -4865,7 +4950,7 @@ function renderECC(){
     const libMainV=mainV?mainV.lib||mainV.client.label:'VENTILÉ';
     html+=`<div class="d-row" style="border-color:rgba(74,222,128,.4);">
       <span class="sd">D</span><span class="dcpt">512214</span>
-      <span class="dlib" style="color:var(--amber);">${libMainV}</span>
+      <span class="dlib" style="color:var(--amber);">${libMainV}</span><span class="lref" title="Référence de l'opération du relevé">${(mainV&&mainV.ref)||ref}</span>
       <span class="dmt">${FM(TOT)}</span>
     </div>`;
     vLines.forEach(l=>{
@@ -4920,7 +5005,7 @@ function VAL(){
     if(Math.abs(TOT-v)>0.01){MSG('err','❌ Ventilé non soldé — Reste : '+FM(TOT-v)+' DA');return;}
   }
   const p=GP(),d=document.getElementById('idat').value;
-  const r=document.getElementById('iref').value;
+  const r=_rvRefFull();
   const folio=getFOLIO(d);
   // Calculer total global
   const nonV=LIG.filter(l=>!l.ventile);
@@ -4970,7 +5055,7 @@ function renderECR(){
       <div class="el" id="el-C-${e.id}-${idx}">
         <span class="elsc">C</span><span class="elc" style="color:${col};">${com}</span>
         <span class="ela" style="color:var(--mu2);">${aux}</span>
-        <span class="ell" id="elllib-C-${e.id}-${idx}">${libC}</span>
+        <span class="ell" id="elllib-C-${e.id}-${idx}">${libC}</span><span class="lref">${l.ref||e.ref}</span>
         <button class="bedit" onclick="editLib(${e.id},${idx},'C')">✎</button>
         <span class="elmc">${FM(l.montant)}</span>
       </div>`;
@@ -4980,7 +5065,7 @@ function renderECR(){
       const totV=e.tot_v||vLines.reduce((a,l)=>a+l.montant,0);
       rows+=`<div class="el" style="background:rgba(37,99,235,.08);">
         <span class="elsd">D</span><span class="elc" style="color:#93c5fd;">512214</span>
-        <span class="ela"></span><span class="ell" style="color:var(--amber);">VENTILÉ</span>
+        <span class="ela"></span><span class="lref">${(vLines[0]&&vLines[0].ref)||e.ref}</span><span class="ell" style="color:var(--amber);">VENTILÉ</span>
         <span class="elmd">${FM(totV)}</span>
       </div>`;
       vLines.forEach(l=>{
@@ -4990,7 +5075,7 @@ function renderECR(){
         rows+=`<div class="el" id="el-C-${e.id}-${idx}" style="padding-left:20px;">
           <span class="elsc">C</span><span class="elc" style="color:${col};">${com}</span>
           <span class="ela" style="color:var(--mu2);">${aux}</span>
-          <span class="ell" id="elllib-C-${e.id}-${idx}">${libC}</span>
+          <span class="ell" id="elllib-C-${e.id}-${idx}">${libC}</span><span class="lref">${l.ref||e.ref}</span>
           <button class="bedit" onclick="editLib(${e.id},${idx},'C')">✎</button>
           <span class="elmc">${FM(l.montant)}</span>
         </div>`;
@@ -4998,7 +5083,7 @@ function renderECR(){
     }
     return `<div class="ecard" id="ecard-${e.id}">
       <div class="ehead">
-        <span>Pièce <span class="ep">${e.piece}</span> · F:<span style="color:var(--amber);">${e.folio}</span> · ${e.date} · <span style="color:var(--sky-deep);font-weight:700;">${e.ref}</span></span>
+        <span>Pièce <span class="ep">${e.piece}</span> · F:<span style="color:var(--amber);">${e.folio}</span> · ${e.date} · <span style="color:var(--sky-deep);font-weight:700;">${(()=>{const u=[...new Set((e.lines||[]).map(l=>l.ref||e.ref))];return u.length?(u.length<=2?u.join(' · '):u.slice(0,2).join(' · ')+' +'+(u.length-2)):e.ref;})()}</span></span>
         <span class="et">${FM(e.total)} DA</span>
       </div>${rows}</div>`;
   }).join('');
@@ -5256,41 +5341,7 @@ function PRVpdf(file){
 
 /* ── Wrapper rapParseRV → PDF (Rapprochement Débit+Crédit) ──
    Rapprochement traite les DEUX sens (DUAL mode V21)        */
-function rapParseRV_PDF(file){
-  rapSetStatus('rv','inf','⏳ Extraction PDF BNA en cours...');
-  rapShowProg('rv');
-  fwtParsePDF(
-    file,
-    (ops, fn)=>{
-      if(!ops.length){
-        rapSetStatus('rv','err','⚠️ Aucune opération trouvée dans ce PDF BNA.');
-        return;
-      }
-      // Injecter directement dans RAP.rv (format attendu par le moteur V21)
-      const {detectCommissions} = _rapRVDetect || {};
-      // Construire les lignes RV au format attendu par rapParseRV
-      const allLines = ops.map(o=>({
-        dateOp:  o.dateOp,
-        libelle: o.libelle,
-        credit:  o.credit,
-        debit:   o.debit,
-        used:    false,
-        _usedRec: false,
-        _usedDep: false,
-      }));
-      RAP.rv = allLines.filter(l=>l.credit>0||l.debit>0);
-      RAP.commissions = [];
-      rapSetStatus('rv','ok',
-        `✅ ${fn} — ${RAP.rv.length} opération(s) PDF chargée(s) `+
-        `(${allLines.filter(l=>l.credit>0).length} crédits · ${allLines.filter(l=>l.debit>0).length} débits)`
-      );
-      rapHideProg('rv');
-      if(typeof rapBuildRVTable==='function') rapBuildRVTable();
-      if(typeof rapAutoMatch==='function') rapAutoMatch();
-    },
-    (err)=>rapSetStatus('rv','err', err)
-  );
-}
+function rapParseRV_PDF(file){ rapParseRV(file); }   // v104 : conservé pour compatibilité, le PDF passe par le chargeur unique
 
 // ══ RELEVÉ ═══════════════════════════════════════════════════
 function IRV(inp){
@@ -5406,13 +5457,14 @@ function PRVx(buf,fn){
 }
 function SRV(ops,fn){
   RV=ops;rvL=true;_rvUsedSig='';
-  setTimeout(()=>{try{rvSyncUsed(true);}catch(e){}},0);
+  setTimeout(()=>{try{rvIdentifyAll();}catch(e){}},0);   // v92 — BAS_RAP identifie le client de chaque opération
+  setTimeout(()=>{try{rvApplyImports();}catch(e){} try{rvSyncUsed(true);}catch(e){} try{rvImpStatus();}catch(e){}},0);   // v95 : rapprochement avec les écritures importées
   document.getElementById('rvstat').innerHTML=`<div style="background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.3);border-radius:var(--r-sm);padding:9px 13px;color:var(--green);font-size:12px;font-weight:600;">✅ ${fn} — <strong>${ops.length}</strong> opérations crédit chargées</div>`;
   document.getElementById('rvtb').innerHTML=ops.map((r,idx)=>`
     <tr class="rv-row${r._used?' rv-used':''}" onclick="selectRVLine(${r.credit}, this, ${idx})">
       <td style="color:var(--txt3);font-size:10px;white-space:nowrap;">${r.dateOp}</td>
-      <td style="color:var(--txt2);">${r.libelle}</td>
-      <td class="tcc" style="white-space:nowrap;">${FM(r.credit)}${r._used?'<span class="rv-used-tag">✔ IMPUTÉ</span>':''}</td>
+      <td style="color:var(--txt2);">${r.libelle}${_rvCliHtml(r)}</td>
+      <td class="tcc" style="white-space:nowrap;">${FM(r.credit)}${_rvUsedTag(r)}</td>
       <td><button class="rv-use-btn" onclick="event.stopPropagation();selectRVLine(${r.credit}, this.closest('tr'), ${idx})">↗ Utiliser</button></td>
     </tr>`).join('');
   const _cnt=document.getElementById('rvcnt');
@@ -5541,8 +5593,9 @@ function BR(){
         // Ligne simple 411/165/181
         const com=getCOM(l.client),aux=getAUX(l.client);
         const libL=l.lib||l.client.label;
-        rows.push([e.folio,e.piece,df,e.ref,libL,'','512214','','','','',l.montant,'']);
-        rows.push([e.folio,e.piece,df,e.ref,libL,'',com,aux,'','','','',l.montant]);
+        const rfL=l.ref||e.ref;      // v94 : référence de l'opération du relevé (OV/VRS + date)
+        rows.push([e.folio,e.piece,df,rfL,libL,'','512214','','','','',l.montant,'']);
+        rows.push([e.folio,e.piece,df,rfL,libL,'',com,aux,'','','','',l.montant]);
         vi++;
       } else {
         // Grouper lignes ventilées consécutives
@@ -5553,11 +5606,12 @@ function BR(){
         const main411=vGroup.find(lv=>lv.client.type==='411')||vGroup[0];
         const libV=main411?main411.lib||main411.client.label:'VENTILÉ';
         // D 512214
-        rows.push([e.folio,e.piece,df,e.ref,libV,'','512214','','','','',totV,'']);
+        const rfV=(vGroup[0]&&vGroup[0].ref)||e.ref;      // v94
+        rows.push([e.folio,e.piece,df,rfV,libV,'','512214','','','','',totV,'']);
         // C pour chaque ligne ventilée
         vGroup.forEach(lv=>{
           const com=getCOM(lv.client),aux=getAUX(lv.client);
-          rows.push([e.folio,e.piece,df,e.ref,libV,'',com,aux,'','','','',lv.montant]);
+          rows.push([e.folio,e.piece,df,rfV,libV,'',com,aux,'','','','',lv.montant]);
         });
       }
     }
@@ -5728,10 +5782,10 @@ function showMtSuggestTot(digits){
   RV.forEach((r,ri)=>{
     const mt=String(Math.abs(r.credit));
     if(!r._used&&mt.startsWith(digits)){
-      mtSugTotList.push({mt:parseFloat(mt), lib:(r.libelle||r.lib_orig||'').trim(), date:r.date||'', idx:ri});
+      mtSugTotList.push({mt:parseFloat(mt), lib:(r.libelle||r.lib_orig||'').trim(), date:r.dateOp||r.date||'', idx:ri});
     }
   });
-  mtSugTotList.sort((a,b)=>a.mt-b.mt||(a.date||'').localeCompare(b.date||'')||a.lib.localeCompare(b.lib));
+  mtSugTotList.sort((a,b)=>a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
   mtSugTotList=mtSugTotList.slice(0,30);
   mtSugTotList.forEach(x=>{x.cli=_mtSugClient(x.lib);});
   if(!mtSugTotList.length){hideMtSuggestTot();return;}
@@ -5756,6 +5810,8 @@ function selectMtTotIdx(i){
   if(i<0||i>=mtSugTotList.length)return;
   const x=mtSugTotList[i];
   _rvPendTot=x.idx;
+  if(RV[x.idx]) RV[x.idx]._free=false;
+  _rvApplyRef(x.lib);   // v92 : VERSEMENT/VERS… → VRS, sinon OV
   const inp=document.getElementById('itot');
   inp.value=FM(x.mt);
   hideMtSuggestTot();
@@ -5830,9 +5886,9 @@ function showMtSuggest(digits){
     const mt=String(Math.abs(r.credit));
     if(r._used||!mt.startsWith(digits))return;
     const lib=(r.libelle||r.lib_orig||'').trim();
-    mtSugList.push({mt:parseFloat(mt), lib, date:r.date||'', idx});
+    mtSugList.push({mt:parseFloat(mt), lib, date:r.dateOp||r.date||'', idx});
   });
-  mtSugList.sort((a,b)=>a.mt-b.mt||(a.date||'').localeCompare(b.date||'')||a.lib.localeCompare(b.lib));
+  mtSugList.sort((a,b)=>a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
   mtSugList=mtSugList.slice(0,30);
   mtSugList.forEach(x=>{x.cli=_mtSugClient(x.lib);});   // v87 — client identifié affiché à côté
   if(!mtSugList.length){hideMtSuggest();return;}
@@ -5974,9 +6030,336 @@ function _rvClaimsFromLines(lines,fallbackTot){
   groups.forEach(g=>out.push(g));
   return out;
 }
+/* ══════════════════════════════════════════════════════════════════════
+   v92 — BANQUE RECETTES / RELEVÉ
+   (1) Le moteur BAS_RAP identifie le client de CHAQUE opération dès le chargement du relevé
+       (par lots, sans bloquer l'écran) ; le nom s'affiche dans la liste et la recherche le trouve.
+   (2) « ☑ IMPUTÉ » est décochable (libère l'opération) ; « ☐ libérée » la remet en automatique.
+   (3) Libellé commençant par VERSEMENT / VERS → REF = VRS, sinon REF = OV (à la sélection de l'opération).
+   ══════════════════════════════════════════════════════════════════════ */
+function _rvIsVersement(lib){
+  const t=String(lib||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+  return /^(VERSEMENT|VERS(?![A-Z]))/.test(t);
+}
+function _rvApplyRef(lib){      // en-tête de la pièce : type par défaut (VRS si le libellé commence par VERSEMENT/VERS, sinon OV)
+  const el=document.getElementById('iref'); if(!el) return;
+  const v=_rvIsVersement(lib)?'VRS':'OV';
+  if(el.value!==v){ el.value=v; try{renderECC();}catch(e){} }
+}
+/* v94 — RÉFÉRENCE PAR OPÉRATION : chaque ligne saisie porte la référence de SON opération du relevé :
+   « OV jj/mm/aaaa » ou « VRS jj/mm/aaaa » (type selon le libellé de l'opération, date = date du relevé).
+   Sans opération liée (montant absent du relevé), la ligne garde le type de l'en-tête, sans date. */
+function _rvLineRef(idx){
+  const base=((document.getElementById('iref')||{}).value)||'OV';
+  const r=(idx!=null&&typeof RV!=='undefined'&&RV&&RV[idx])?RV[idx]:null;
+  if(!r) return base;
+  const t=_rvIsVersement(r.libelle)?'VRS':'OV';
+  const d=String(r.dateOp||'').trim();
+  return d?(t+' '+d):t;
+}
+function _rvDK(d){ const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(d||'').trim()); return m?(m[3]+'-'+m[2]+'-'+m[1]):String(d||''); }   // jj/mm/aaaa → aaaa-mm-jj (tri chronologique)
+function _rvRefFull(){ return ((document.getElementById('iref')||{}).value)||'OV'; }   // type de l'en-tête (repli)
+let _rvIdentRun=0;
+function rvIdentifyAll(){
+  if(typeof RV==='undefined'||!RV||!RV.length) return;
+  if(typeof _V2_LOADED==='undefined'||!_V2_LOADED) return;     // relancé automatiquement au chargement de BAS_RAP
+  const run=++_rvIdentRun, n=RV.length; let i=0, last=Date.now();
+  const step=()=>{
+    if(run!==_rvIdentRun) return;                               // un nouveau relevé a été chargé : on abandonne
+    const t0=performance.now();
+    while(i<n&&performance.now()-t0<12){ const r=RV[i++]; r._cli=_mtSugClient(r.libelle)||null; r._cliDone=true; }
+    if(i<n){
+      if(Date.now()-last>500){ last=Date.now(); try{rvRefreshViews();}catch(e){} }
+      setTimeout(step,0);
+    } else { try{rvRefreshViews();}catch(e){} }
+  };
+  step();
+}
+function _rvCliHtml(r){
+  const c=r._cli;
+  if(c) return `<span class="rv-cli" title="Client identifié par BAS_RAP (${_redEsc(c.meth)})">👤 ${_redEsc(c.client)}${c.aux?` <span class="rv-cli-aux">${_redEsc(c.aux)}</span>`:''}</span>`;
+  if(r._cliDone&&typeof _V2_LOADED!=='undefined'&&_V2_LOADED) return '<span class="rv-cli rv-cli-none">— client non identifié</span>';
+  return '';
+}
+function _rvMatchQ(r,q){
+  if(!q) return true;
+  const nq=_rvNorm(q);
+  return _rvNorm(r.libelle).includes(nq)||!!(r._cli&&_rvNorm(r._cli.client).includes(nq))||!!(r._cli&&r._cli.aux&&String(r._cli.aux).includes(q.trim()));
+}
+function _rvUsedTag(r){
+  const i=RV.indexOf(r);
+  if(r._used) return `<span class="rv-used-tag" title="${r._imp?'Écriture importée ('+_redEsc(r._impRef||'')+') — ':''}Cliquer pour DÉCOCHER (libérer cette opération du relevé)" onclick="event.stopPropagation();rvToggleUsed(${i})">☑ IMPUTÉ${r._imp?' 📥':''}</span>`;
+  if(r._free) return `<span class="rv-free-tag" title="Libérée manuellement — cliquer pour revenir au marquage automatique" onclick="event.stopPropagation();rvToggleUsed(${i})">☐ libérée</span>`;
+  return '';
+}
+function rvToggleUsed(i){
+  const r=RV[i]; if(!r) return;
+  r._free=!r._free;      // true = l'utilisateur décoche « imputé » ; false = marquage automatique
+  rvSyncUsed(true);
+}
+/* ══════════════════════════════════════════════════════════════════════
+   v95 — IMPORT DES ANCIENNES ÉCRITURES JBR (anti double saisie) + FILTRE IMPUTÉES / NON IMPUTÉES
+   • Fichier : colonnes date · référence · compte · compte auxiliaire · débit · crédit (xlsx / xls / csv).
+   • Les lignes banque (compte 512…, débit) sont rapprochées du relevé : montant (+ date si disponible,
+     celle de la référence « OV jj/mm/aaaa » en priorité, sinon celle de l'écriture). Trouvée → opération
+     marquée IMPUTÉE. L'import peut précéder le chargement du relevé : le rapprochement se fait au chargement.
+   • Les écritures importées ne sont JAMAIS exportées : elles restent dans ECR_IMP, hors de ECR (= export).
+   ══════════════════════════════════════════════════════════════════════ */
+let ECR_IMP=[], ECR_IMP_INFO={files:[],total:0,bank:0,mode:'banque',matched:0,byDate:0,unmatched:[]};
+let _rvStat='all';                      // 'all' | 'used' | 'free'
+function _rvStatOk(r){ return _rvStat==='used'?!!r._used:(_rvStat==='free'?!r._used:true); }
+function setRvStat(v){
+  _rvStat=(v==='used'||v==='free')?v:'all';
+  ['rv-stat','rv-stat-inline'].forEach(id=>{const el=document.getElementById(id); if(el&&el.value!==_rvStat) el.value=_rvStat;});
+  rvRefreshViews();
+}
+function _impHead(h){ return String(h==null?'':h).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+function _impNum(v){
+  if(typeof v==='number') return isFinite(v)?v:0;
+  let t=String(v==null?'':v).replace(/[\s\u00a0\u202f]/g,'');
+  if(!t) return 0;
+  const c=t.lastIndexOf(','), d=t.lastIndexOf('.');
+  if(c>-1&&d>-1){ t=(c>d)?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,''); }
+  else if(c>-1) t=t.replace(',','.');
+  const n=parseFloat(t); return isFinite(n)?n:0;
+}
+function _impDate(v){                    // → jj/mm/aaaa
+  const p2=n=>String(n).padStart(2,'0');
+  if(v instanceof Date&&!isNaN(v)) return p2(v.getDate())+'/'+p2(v.getMonth()+1)+'/'+v.getFullYear();
+  if(typeof v==='number'&&v>20000&&v<80000){ const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000); return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear(); }
+  const t=String(v==null?'':v).trim();
+  let m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/.exec(t);
+  if(m){ const y=m[3].length===2?('20'+m[3]):m[3]; return p2(m[1])+'/'+p2(m[2])+'/'+y; }
+  m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec(t);
+  if(m) return p2(m[3])+'/'+p2(m[2])+'/'+m[1];
+  return '';
+}
+function _impFirstDate(txt){ const m=/(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})/.exec(String(txt||'')); return m?_impDate(m[1]):''; }
+function _impCsvRows(text){
+  const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim()!=='');
+  const probe=lines.slice(0,10).join('\n');
+  const cnt=ch=>probe.split(ch).length-1;
+  const delim=[';','\t',','].sort((a,b)=>cnt(b)-cnt(a))[0];
+  return lines.map(l=>{
+    const out=[]; let cur='', q=false;
+    for(let i=0;i<l.length;i++){
+      const c=l[i];
+      if(c==='"'){ if(q&&l[i+1]==='"'){cur+='"';i++;} else q=!q; }
+      else if(c===delim&&!q){ out.push(cur); cur=''; }
+      else cur+=c;
+    }
+    out.push(cur); return out;
+  });
+}
+function _impFindHeader(rows){
+  for(let i=0;i<Math.min(rows.length,25);i++){
+    const r=rows[i]||[]; const map={date:-1,ref:-1,lib:-1,coche:-1,compte:-1,aux:-1,debit:-1,credit:-1};
+    r.forEach((h,j)=>{
+      const t=_impHead(h);
+      if(map.date<0&&/^date/.test(t)) map.date=j;
+      else if(map.ref<0&&(/^ref/.test(t)||/^r ?f ?rence/.test(t)||/^r ?f$/.test(t))) map.ref=j;
+      else if(map.lib<0&&/^lib/.test(t)) map.lib=j;
+      else if(map.coche<0&&/^coch/.test(t)) map.coche=j;
+      else if(map.aux<0&&/aux/.test(t)) map.aux=j;
+      else if(map.compte<0&&(/^compte/.test(t)||/^cpt$/.test(t)||/^n ?compte/.test(t))) map.compte=j;
+      else if(map.debit<0&&(/^d ?bit/.test(t)||/^debit/.test(t))) map.debit=j;
+      else if(map.credit<0&&(/^cr ?dit/.test(t)||/^credit/.test(t))) map.credit=j;
+    });
+    // v96 : GL 512214 = DATE · REFERENCE · LIBELLE · COCHE · DEBIT (pas de colonne compte) ; ancien format = avec compte + crédit
+    if(map.date>=0&&map.debit>=0&&(map.compte<0||map.credit>=0)) return {row:i,map};
+  }
+  return null;
+}
+function _impIngest(rows,name){
+  const hd=_impFindHeader(rows);
+  if(!hd) throw new Error('en-tête introuvable (attendu : DATE, REFERENCE, LIBELLE, COCHE, DEBIT — GL du compte 512214)');
+  const {row,map}=hd, out=[], gl=(map.compte<0); let total=0, skipped=0;
+  const noise=t=>/^(total|solde|report|a nouveau|cumul)/.test(_impHead(t));
+  for(let i=row+1;i<rows.length;i++){
+    const r=rows[i]; if(!r||!r.some(c=>String(c==null?'':c).trim()!=='')) continue;
+    const g=j=>(j>=0&&r[j]!=null)?r[j]:'';
+    const debit=_impNum(g(map.debit)), credit=map.credit>=0?_impNum(g(map.credit)):0;
+    const compte=map.compte>=0?String(g(map.compte)).trim():'512214';
+    const date=_impDate(g(map.date)), ref=String(g(map.ref)).trim(), lib=String(g(map.lib)).trim();
+    const coche=map.coche>=0&&String(g(map.coche)).trim()!=='';
+    if(gl){
+      if(!(debit>0)) continue;                          // GL banque : seuls les débits = encaissements (opérations créditées au relevé)
+      total++;
+      if(!date||noise(lib)||noise(ref)){ skipped++; continue; }   // ligne de total / report / solde
+      out.push({date,ref,lib,coche,compte,debit,credit:0});
+    } else {
+      if(!compte&&!debit&&!credit) continue;
+      total++;
+      out.push({date,ref,lib,coche,compte,debit,credit});
+    }
+  }
+  let lines, mode;
+  if(gl){ lines=out; mode='gl'; }
+  else {
+    lines=out.filter(l=>/^512/.test(l.compte)&&l.debit>0); mode='banque';
+    if(!lines.length){ lines=out.filter(l=>!/^(512|44)/.test(l.compte)&&l.credit>0).map(l=>Object.assign({},l,{debit:l.credit})); mode='clients'; }
+  }
+  if(!lines.length) throw new Error('aucune ligne exploitable (aucun débit daté trouvé)');
+  lines.forEach(l=>ECR_IMP.push({date:l.date,ref:l.ref,lib:l.lib,coche:l.coche,refDate:_impFirstDate(l.ref),amt:l.debit,file:name}));
+  ECR_IMP_INFO.files.push(name+' ('+lines.length+')'); ECR_IMP_INFO.total+=total; ECR_IMP_INFO.bank+=lines.length; ECR_IMP_INFO.mode=mode;
+  ECR_IMP_INFO.skipped=(ECR_IMP_INFO.skipped||0)+skipped;
+  return {total,lines:lines.length,mode,skipped};
+}
+function importEcritures(inp){
+  const f=inp&&inp.files&&inp.files[0]; if(!f) return;
+  const ext=f.name.split('.').pop().toLowerCase();
+  const done=rows=>{
+    try{ const r=_impIngest(rows,f.name); rvApplyImports(); rvImpStatus(); MSG('ok','📥 Import : '+r.lines+' opération(s) bancaire(s) lue(s) dans '+f.name+(ECR_IMP_INFO.matched?' — '+ECR_IMP_INFO.matched+' marquée(s) imputée(s)':'')); }
+    catch(e){ MSG('err','⚠ Import : '+e.message); }
+    try{inp.value='';}catch(e){}
+  };
+  const rd=new FileReader();
+  if(ext==='csv'||ext==='txt'){ rd.onload=e=>done(_impCsvRows(e.target.result)); rd.readAsText(f,'UTF-8'); }
+  else { rd.onload=e=>{ try{ const wb=XLSX.read(e.target.result,{type:'array'}); done(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})); }catch(er){ MSG('err','⚠ Import : '+er.message); } }; rd.readAsArrayBuffer(f); }
+}
+const _IMP_STOP=new Set(['VIR','VIREMENT','RECU','RECUS','OV','VRS','VERSEMENT','VERS','DES','DU','LES','PAR','POUR','REF','SARL','EURL','SPA','AGENCE','ENCAISSEMENT','REGLEMENT','PIECE']);
+function _impTok(t){
+  return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/)
+    .filter(w=>(/^[A-Z]{3,}$/.test(w)&&!_IMP_STOP.has(w))||/^\d{5,}$/.test(w));
+}
+/* score de ressemblance entre le libellé / la référence du GL et une opération du relevé (libellé + client BAS_RAP) */
+function _impScore(e,r){
+  if(!e._tok) e._tok=_impTok((e.lib||'')+' '+(e.ref||''));
+  if(!e._tok.length) return 0;
+  const hay=new Set(_impTok((r.libelle||'')+' '+((r._cli&&r._cli.client)||'')));
+  return e._tok.reduce((n,w)=>n+(hay.has(w)?1:0),0);
+}
+function rvApplyImports(){
+  if(typeof RV==='undefined'||!RV||!RV.length){ ECR_IMP_INFO.matched=0; ECR_IMP_INFO.byDate=0; ECR_IMP_INFO.unmatched=ECR_IMP.slice(); return; }
+  RV.forEach(r=>{r._imp=false;r._impRef='';r._impE=null;});
+  const key=n=>Math.round(n*100), byAmt=new Map(), taken=new Set(), un=[]; let ok=0, byDate=0;
+  RV.forEach((r,i)=>{ const k=key(r.credit); if(!byAmt.has(k)) byAmt.set(k,[]); byAmt.get(k).push(i); });
+  const best=(cands,e)=>{ let b=null,bs=-1; cands.forEach(i=>{ const sc=_impScore(e,RV[i]); if(sc>bs){bs=sc;b=i;} }); return b; };   // 1er des meilleurs scores
+  const mark=(i,e)=>{ taken.add(i); RV[i]._imp=true; RV[i]._impRef=e.ref; RV[i]._impE=e; ok++; };
+  const pend=[];
+  ECR_IMP.forEach(e=>{                                   // passe 1 : montant + date (référence puis écriture), libellé en départage
+    const arr=byAmt.get(key(e.amt))||[], want=[e.refDate,e.date].filter(Boolean);
+    const cands=arr.filter(i=>!taken.has(i)&&want.includes(_impDate(RV[i].dateOp)));
+    if(cands.length){ mark(best(cands,e),e); byDate++; } else pend.push(e);
+  });
+  pend.forEach(e=>{                                      // passe 2 : montant seul, libellé en départage
+    const cands=(byAmt.get(key(e.amt))||[]).filter(i=>!taken.has(i));
+    if(cands.length) mark(best(cands,e),e); else un.push(e);
+  });
+  ECR_IMP_INFO.matched=ok; ECR_IMP_INFO.byDate=byDate; ECR_IMP_INFO.unmatched=un;
+  try{rvSyncUsed(true);}catch(e){}
+}
+function rvClearImport(){
+  if(ECR_IMP.length&&!confirm('Effacer les '+ECR_IMP.length+' écritures importées ?\nLes opérations marquées imputées par l\'import seront libérées.')) return;
+  ECR_IMP=[]; ECR_IMP_INFO={files:[],total:0,bank:0,mode:'banque',matched:0,byDate:0,unmatched:[]};
+  if(typeof RV!=='undefined'&&RV) RV.forEach(r=>{r._imp=false;r._impRef='';r._impE=null;});
+  try{rvSyncUsed(true);}catch(e){}
+  rvImpStatus();
+}
+function rvImpStatus(){
+  const I=ECR_IMP_INFO, f=n=>Math.round(n).toLocaleString('fr-FR');
+  let html='';
+  if(ECR_IMP.length){
+    const loaded=(typeof RV!=='undefined'&&RV&&RV.length);
+    const un=I.unmatched||[];
+    const what=I.mode==='gl'?'débit(s) du GL 512214':'opération(s) bancaire(s)';
+    html=`<div class="imp-box"><div><b>📥 Écritures importées</b> : ${I.bank} ${what} <span style="opacity:.7">(${_redEsc(I.files.join(' · '))})</span> — <b>non exportées</b></div>`
+      +(loaded?`<div>✅ <b>${I.matched}</b> retrouvée(s) dans le relevé et marquée(s) imputée(s)${I.byDate?` (dont ${I.byDate} par montant + date)`:''} · ${un.length?`<span style="color:#b45309"><b>${un.length}</b> absente(s) du relevé</span>`:'aucune absente'}</div>`
+        :`<div>⏳ Le rapprochement se fera au chargement du relevé.</div>`)
+      +(loaded&&un.length?`<details style="margin-top:3px"><summary style="cursor:pointer">Voir les absentes du relevé</summary>${un.slice(0,12).map(e=>`<div style="font-family:var(--font-mono);font-size:9px">${_redEsc(e.date||'—')} · ${_redEsc(e.ref||'—')} · ${_redEsc((e.lib||'').slice(0,28))} · ${f(e.amt)}${e.coche?' · ✓':''}</div>`).join('')}${un.length>12?`<div style="font-size:9px">… +${un.length-12}</div>`:''}</details>`:'')
+      +`<button class="imp-clr" onclick="rvClearImport()">✕ Effacer l'import</button></div>`;
+  }
+  ['rv-imp-status','rv-imp-status-inline'].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML=html;});
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v105 — EXPORT XLS « IMPUTATION DU RELEVÉ » (2 feuilles)
+   • « Non imputés » : opérations du relevé sans écriture saisie ni import (ou libérées manuellement).
+   • « Imputés »     : chaque opération imputée du relevé avec la ou les écritures qui la couvrent
+                       (saisie JBR, pièce en cours ou écriture importée du GL 512214), montant saisi et écart.
+   Le rapprochement opération ↔ écriture suit EXACTEMENT la logique de rvSyncUsed (même ordre, mêmes règles).
+   ══════════════════════════════════════════════════════════════════════ */
+function _rvFmtDate(iso){ return /^\d{4}-\d{2}-\d{2}$/.test(String(iso||''))?String(iso).split('-').reverse().join('/'):String(iso||''); }
+function rvAssignSources(){
+  const srcs=new Map(), claims=[];
+  const safe=(f,c)=>{ try{ return f(c); }catch(e){ return ''; } };
+  const item=(l,piece,date,ref,enCours)=>({kind:'saisie',piece,date:_rvFmtDate(date),ref:l.ref||ref||'',
+    client:l.lib||(l.client&&l.client.label)||'',compte:safe(getCOM,l.client),aux:safe(getAUX,l.client),
+    montant:l.montant||0,ventile:!!l.ventile,enCours:!!enCours});
+  const addLines=(lines,tot,piece,date,ref,enCours)=>{
+    const groups=new Map();
+    (lines||[]).forEach(l=>{
+      if(!l.ventile){ claims.push({amt:l.montant,idx:l._rvIdx,items:[item(l,piece,date,ref,enCours)]}); return; }
+      const t=l._vTot>0?l._vTot:(tot||0); if(!(t>0)) return;
+      const k=t.toFixed(2); let g=groups.get(k);
+      if(!g){ g={amt:t,idx:l._rvIdx,items:[]}; groups.set(k,g); } else if(g.idx==null&&l._rvIdx!=null) g.idx=l._rvIdx;
+      g.items.push(item(l,piece,date,ref,enCours));
+    });
+    groups.forEach(g=>claims.push(g));
+  };
+  ECR.forEach(e=>{
+    if(e.lines) addLines(e.lines,e.tot_v,e.piece,e.date,e.ref,false);
+    else if(e.credit>0) claims.push({amt:e.credit,idx:null,items:[{kind:'saisie',piece:e.piece,date:_rvFmtDate(e.date),ref:e.ref||'',client:e.libelle||'',compte:e.compte||'',aux:'',montant:e.credit,ventile:false,enCours:false}]});
+  });
+  if(typeof LIG!=='undefined'&&LIG.length){
+    const pc=(document.getElementById('ipc')||{}).value||'';
+    addLines(LIG,TOT,pc?('en cours '+pc):'en cours',(document.getElementById('idat')||{}).value||'',(document.getElementById('iref')||{}).value||'',true);
+  }
+  const used=RV.map(r=>!!(r._imp&&!r._free));
+  RV.forEach((r,i)=>{ if(r._imp&&!r._free) srcs.set(i,[{kind:'import',piece:'—',date:(r._impE&&r._impE.date)||'',ref:(r._impE&&r._impE.ref)||r._impRef||'',
+    client:(r._impE&&r._impE.lib)||'',compte:'512214',aux:'',montant:(r._impE&&r._impE.amt)||r.credit,ventile:false,enCours:false}]); });
+  const pending=[], put=(i,cl)=>{ if(!srcs.has(i)) srcs.set(i,[]); srcs.get(i).push(...cl.items); };
+  claims.forEach(cl=>{
+    const r=cl.idx!=null?RV[cl.idx]:null;
+    if(r&&r._free&&Math.abs(r.credit-cl.amt)<0.01) return;
+    if(r&&!used[cl.idx]&&Math.abs(r.credit-cl.amt)<0.01){ used[cl.idx]=true; put(cl.idx,cl); } else pending.push(cl);
+  });
+  pending.forEach(cl=>{
+    const i=RV.findIndex((r,j)=>!used[j]&&!r._free&&Math.abs(r.credit-cl.amt)<0.01);
+    if(i>=0){ used[i]=true; put(i,cl); }
+  });
+  return {srcs,used};
+}
+function rvImputationSheets(){
+  const {srcs,used}=rvAssignSources();
+  const dk=r=>_rvDK(r.dateOp);
+  const cli=r=>(r._cli&&r._cli.client)||'', aux=r=>(r._cli&&r._cli.aux)||'';
+  const non=[['Date relevé','Libellé relevé','Montant (crédit)','Client identifié (BAS_RAP)','Code aux. (BAS_RAP)','Type probable','Statut']];
+  let totNon=0;
+  RV.map((r,i)=>({r,i})).filter(o=>!used[o.i]&&o.r.credit>0).sort((a,b)=>dk(a.r).localeCompare(dk(b.r))||a.i-b.i).forEach(o=>{
+    non.push([o.r.dateOp||'',o.r.libelle||'',o.r.credit,cli(o.r),aux(o.r),_rvIsVersement(o.r.libelle)?'VRS':'OV',o.r._free?'Libérée manuellement':'Non imputé']);
+    totNon+=o.r.credit;
+  });
+  non.push(['','TOTAL NON IMPUTÉ ('+(non.length-1)+' opération(s))',totNon,'','','','']);
+  const imp=[['Date relevé','Libellé relevé','Montant relevé','Client identifié (BAS_RAP)','Origine','N° pièce','Date pièce','Référence','Compte','Compte aux.','Client / libellé saisi','Montant saisi (ligne)','Total saisi (opération)','Écart relevé − saisi','Ligne ventilée']];
+  let totRel=0,totSaisi=0,nOps=0;
+  RV.map((r,i)=>({r,i})).filter(o=>used[o.i]).sort((a,b)=>dk(a.r).localeCompare(dk(b.r))||a.i-b.i).forEach(o=>{
+    const list=srcs.get(o.i)||[]; nOps++; totRel+=o.r.credit;
+    const tot=list.reduce((t,x)=>t+x.montant,0); totSaisi+=tot;
+    const base=[o.r.dateOp||'',o.r.libelle||'',o.r.credit,cli(o.r)];
+    if(!list.length){ imp.push([...base,'(aucune écriture retrouvée)','','','','','','',0,0,o.r.credit,'']); return; }
+    list.forEach(x=>imp.push([...base,x.kind==='import'?'Import GL 512214':(x.enCours?'Saisie — pièce en cours':'Saisie JBR'),x.piece,x.date,x.ref,x.compte,x.aux,x.client,x.montant,tot,Math.round((o.r.credit-tot)*100)/100,x.ventile?'Oui':'']));
+  });
+  imp.push(['','TOTAL IMPUTÉ ('+nOps+' opération(s))',totRel,'','','','','','','','','',totSaisi,Math.round((totRel-totSaisi)*100)/100,'']);
+  return {non,imp};
+}
+function exportImputation(){
+  if(typeof RV==='undefined'||!RV||!RV.length){ MSG('err','⚠ Chargez d\'abord un relevé bancaire.'); return; }
+  if(typeof XLSX==='undefined'){ MSG('err','⚠ Bibliothèque Excel non chargée.'); return; }
+  const {non,imp}=rvImputationSheets();
+  const wb=XLSX.utils.book_new(); wb.Props={Author:'boua.kar',Company:'Four Winds Travels',Title:'FWT Analytics Pro',Comments:'© boua.kar'};
+  const mk=(rows,widths)=>{ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=widths.map(w=>({wch:w})); return ws; };
+  XLSX.utils.book_append_sheet(wb,mk(non,[12,46,16,30,16,12,22]),'Non imputés');
+  XLSX.utils.book_append_sheet(wb,mk(imp,[12,46,16,30,22,16,12,18,12,14,34,16,18,16,12]),'Imputés');
+  const fname='JBR_Releve_Imputation_'+new Date().toISOString().split('T')[0]+'.xls';
+  XLSX.writeFile(wb,fname,{bookType:'xls'});
+  MSG('ok','📊 '+fname+' — '+(non.length-2)+' non imputée(s) · '+(imp.filter(r=>r[4]&&r[0]).length)+' ligne(s) imputée(s)');
+}
+
 function rvSyncUsed(force){
   if(typeof RV==='undefined'||!RV||!RV.length) return;
   RV.forEach(r=>{r._used=false;});
+  RV.forEach(r=>{ if(r._imp&&!r._free) r._used=true; });   // v95 : écritures importées = imputées
   const claims=[];
   ECR.forEach(e=>{
     if(e.lines) claims.push(..._rvClaimsFromLines(e.lines,e.tot_v));
@@ -5986,10 +6369,11 @@ function rvSyncUsed(force){
   const pending=[];
   claims.forEach(cl=>{
     const r=cl.idx!=null?RV[cl.idx]:null;
+    if(r&&r._free&&Math.abs(r.credit-cl.amt)<0.01) return;      // v92 : décochée manuellement → on ne la remarque pas
     if(r&&!r._used&&Math.abs(r.credit-cl.amt)<0.01) r._used=true; else pending.push(cl);
   });
   pending.forEach(cl=>{
-    const i=RV.findIndex(r=>!r._used&&Math.abs(r.credit-cl.amt)<0.01);
+    const i=RV.findIndex(r=>!r._used&&!r._free&&Math.abs(r.credit-cl.amt)<0.01);
     if(i>=0) RV[i]._used=true;
   });
   const sig=RV.map(r=>r._used?1:0).join('');
@@ -6111,6 +6495,8 @@ function selectMtIdx(i){
   if(i<0||i>=mtSugList.length)return;
   const x=mtSugList[i];
   _rvPendIdx=x.idx;
+  if(RV[x.idx]) RV[x.idx]._free=false;
+  _rvApplyRef(x.lib);   // v92 : VERSEMENT/VERS… → VRS, sinon OV
   const inp=document.getElementById('imt');
   inp.value=FM(x.mt);
   hideMtSuggest();
@@ -8784,8 +9170,8 @@ function filtreRV(){
   const mNorm = mRaw.replace(/\s/g,'').replace(',','.'); // "1 234,56" → "1234.56"
 
   const filtered = RV.filter(r=>{
-    if(_rvHideUsed&&r._used) return false;
-    const libOk = !q || _rvNorm(r.libelle).includes(_rvNorm(q));
+    if(!_rvStatOk(r)) return false;
+    const libOk = _rvMatchQ(r,q);
     let amtOk = true;
     if(mNorm){
       // Chercher dans crédit ET débit, avec et sans signe négatif
@@ -8813,8 +9199,8 @@ function filtreRV(){
       const idx=RV.indexOf(r);
       return `<tr class="rv-row${r._used?' rv-used':''}" onclick="selectRVLine(${r.credit}, this, ${idx<0?'undefined':idx})">
         <td style="color:var(--txt3);font-size:10px;white-space:nowrap;">${r.dateOp}</td>
-        <td style="color:var(--txt2);">${_rvHL(r.libelle, q)}</td>
-        <td class="tcc" style="white-space:nowrap;">${FM(r.credit)}${r._used?'<span class="rv-used-tag">✔ IMPUTÉ</span>':''}</td>
+        <td style="color:var(--txt2);">${_rvHL(r.libelle, q)}${_rvCliHtml(r)}</td>
+        <td class="tcc" style="white-space:nowrap;">${FM(r.credit)}${_rvUsedTag(r)}</td>
         <td><button class="rv-use-btn" onclick="event.stopPropagation();selectRVLine(${r.credit}, this.closest('tr'), ${idx<0?'undefined':idx})">↗ Utiliser</button></td>
       </tr>`;}).join('');
   }
@@ -8867,8 +9253,8 @@ function filtreRVInline(){
   const mRaw   = (document.getElementById('rv-m-inline')||{value:''}).value.trim();
   const mNorm= mRaw.replace(/\s/g,'').replace(',','.');
   const filtered= RV.filter(r=>{
-    if(_rvHideUsed&&r._used) return false;
-    const libOk = !q || _rvNorm(r.libelle).includes(_rvNorm(q));
+    if(!_rvStatOk(r)) return false;
+    const libOk = _rvMatchQ(r,q);
     let amtOk = true;
     if(mNorm){
       const cAbs=String(Math.abs(r.credit));
@@ -8891,8 +9277,8 @@ function filtreRVInline(){
       const idx=RV.indexOf(r);
       return `<tr class="rv-row${r._used?' rv-used':''}" onclick="selectRVLine(${r.credit}, this, ${idx<0?'undefined':idx})" title="${r.libelle}">
         <td style="color:var(--txt3);font-size:9px;white-space:nowrap;">${r.dateOp}</td>
-        <td style="color:var(--txt2);max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_rvHL(r.libelle,q)}</td>
-        <td class="tcc" style="white-space:nowrap;font-size:11px;">${FM(r.credit)}${r._used?'<span class="rv-used-tag">✔ IMPUTÉ</span>':''}</td>
+        <td style="color:var(--txt2);max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_rvHL(r.libelle,q)}${_rvCliHtml(r)}</td>
+        <td class="tcc" style="white-space:nowrap;font-size:11px;">${FM(r.credit)}${_rvUsedTag(r)}</td>
       </tr>`;}).join('');
   }
   if(cnt) cnt.textContent = filtered.length+'/'+RV.length;
@@ -9165,7 +9551,7 @@ function hideRVSuggest(field){
 // ── selectRVLine : injecter montant + suggérer client identifié ──────────
 // idx = index dans RV[] (entier), évite tout pb d'échappement HTML
 function selectRVLine(mt, rowEl, idx){
-  if(idx!==undefined&&RV[idx]&&RV[idx]._used){ MSG('err','⛔ Cette opération du relevé est déjà imputée — double imputation évitée.'); return; }
+  if(idx!==undefined&&RV[idx]&&RV[idx]._used){ MSG('err','⛔ Cette opération du relevé est déjà imputée — double imputation évitée. Cliquez sur ☑ IMPUTÉ pour la libérer.'); return; }
   _rvPendIdx=(idx!==undefined)?idx:null;
   // Marquer la ligne sélectionnée
   document.querySelectorAll('.rv-row').forEach(r=>r.classList.remove('selected'));
@@ -9179,6 +9565,8 @@ function selectRVLine(mt, rowEl, idx){
   // ── Lire le libellé depuis RV[] via index ──────────────────────────────
   const rv = (idx!==undefined && RV[idx]) ? RV[idx] : null;
   const libelle = rv ? rv.libelle : '';
+  if(rv) rv._free=false;          // v92 : re-sélectionner une opération libérée la remet en jeu
+  _rvApplyRef(libelle);   // v92 : VERSEMENT/VERS… → VRS, sinon OV
   let clientInjecte = false;
 
   // ── Identification client via moteur V2 BAS_RAP ───────────────────────
@@ -9752,6 +10140,7 @@ function _v2BuildIndexes(basData, acctData, clientsData) {
     });
 
     _V2_LOADED = true;
+    try{ if(typeof RV!=='undefined'&&RV&&RV.length) setTimeout(rvIdentifyAll,0); }catch(e){}   // v92 — relevé déjà chargé : on identifie maintenant
     console.log(`[BAS_RAP v37] Index V2 initialisé: ${_V2_ALL_LIBS.length} libellés, ${Object.keys(_V2_ACCT_MAP).length} N°comptes, ${_V2_CLIENT_IDX.length} clients`);
 }
 
@@ -10681,8 +11070,7 @@ function rapParseRV(file){
   rapSetStatus('rv','inf','⏳ Lecture...');
   rapShowProg('rv');
   const ext=file.name.split('.').pop().toLowerCase();
-  // PDF → extraction texte puis re-route vers rapParseRV avec fichier texte
-  if(ext==='pdf'){ rapParseRV_PDF(file); return; }
+  // v104 : le PDF suit désormais EXACTEMENT le même traitement que les autres formats (voir doParsePDF plus bas)
   const isDep = RAP.mode==='dep';
 
   // ── Analyse commissions : détecte les doublons libellé (crédit+débit) ─────
@@ -10890,6 +11278,36 @@ function rapParseRV(file){
     }catch(e){ rapSetStatus('rv','err','❌ '+e.message); rapHideProg('rv'); }
   };
 
+  /* v104 — RELEVÉ PDF (BNA) : extraction par fwtParsePDF (même lecteur que JBR) puis MÊME pipeline que CSV/XLS/ZIP :
+     détection des commissions, identification client (BAS_RAP), statut, tableau, boutons. */
+  const doParsePDF=()=>{
+    rapSetStatus('rv','inf','⏳ Extraction du PDF BNA en cours…');
+    fwtParsePDF(file,
+      (pdfOps,fn)=>{
+        try{
+          const allLinesPDF=(pdfOps||[])
+            .filter(o=>o&&o.libelle&&String(o.libelle).trim().length>1&&((o.credit||0)>0||(o.debit||0)>0))
+            .map(o=>({dateOp:o.dateOp,libelle:String(o.libelle).trim(),credit:o.credit||0,debit:o.debit||0}));
+          if(!allLinesPDF.length){
+            rapSetStatus('rv','err','⚠️ Aucune opération détectée dans ce PDF (mise en page BNA attendue : code, date, libellé, débit, crédit).');
+            rapHideProg('rv'); return;
+          }
+          const {ops, commissions} = detectCommissions(allLinesPDF);
+          RAP.rv=ops; RAP.commissions=commissions;
+          try{ applyPreInjection_NEW(); }catch(eInj){ console.warn('[RAP] applyPreInjection_NEW:',eInj); }
+          try{ applyBasRAPInjection(); }catch(eInj){ console.warn('[RAP] applyBasRAPInjection:',eInj); }
+          const colLabelPDF=isDep?'débit':'crédit';
+          rapSetStatus('rv','ok',`✅ ${fn} — ${ops.length} opérations ${colLabelPDF} (PDF BNA)${commissions.length?' · ⚠ '+commissions.length+' commission(s) détectée(s)':''}`);
+          rapHideProg('rv');
+          rapUpdateBtn();
+          rapRenderCommissions();
+          rapRenderRVTable();
+        }catch(e){ rapSetStatus('rv','err','❌ '+e.message); rapHideProg('rv'); }
+      },
+      err=>{ rapSetStatus('rv','err',err); rapHideProg('rv'); }
+    );
+  };
+  if(ext==='pdf'){ doParsePDF(); return; }
   if(ext==='zip'){
     if(typeof JSZip==='undefined'){ rapSetStatus('rv','err','❌ JSZip non disponible'); return; }
     const r=new FileReader();
@@ -18135,6 +18553,557 @@ function _redClientName(code){
 function _redEntitiesClients(codes){return codes.map(cd=>({name:_redClientName(cd),D:redScopeData({aux:cd},null)}));}
 function _redEntitiesComps(comps){return comps.map(c=>{const sym=(typeof c==='string')?c:c.sym;return {name:sym,D:redScopeData({syms:[sym]},null)};});}
 
+/* ══════════════════════════════════════════════════════════════════════
+   v97 — FICHE COMMISSION d'une compagnie (ou d'une sélection de compagnies)
+   Le module Commission compare TOUTES les compagnies entre elles (v88) : choisir une compagnie ne
+   donnait donc pas ses propres statistiques. La fiche ci-dessous les détaille pour la sélection,
+   à fenêtre identique N / N-1 (jamais année complète vs année partielle, même avec tous les mois cochés).
+   ══════════════════════════════════════════════════════════════════════ */
+function _commSelSyms(){ return (STAT.comp instanceof Set)?[...STAT.comp]:((STAT.comp&&STAT.comp!=='ALL')?[STAT.comp]:[]); }
+function _commCARows(sym,yo,inWin){            // lignes de CA d'une compagnie (BA/TO : vente centralisée, compte inter-unité)
+  const oT=STAT.type,oC=STAT.comp;
+  try{
+    if(sym==='BA'||sym==='TO') STAT.type='all';
+    STAT.comp=new Set([sym]);
+    return sRawFiltered(yo,true).filter(inWin);
+  } finally { STAT.type=oT; STAT.comp=oC; }
+}
+function _commFicheData(){
+  const syms=_commSelSyms();
+  if(!syms.length||!STAT.comRaw||!STAT.comRaw.length) return null;
+  const curY=STAT.year||new Date().getFullYear();
+  const manual=!!(STAT.folios&&STAT.folios.size>0), allM=_allMonthsManual();
+  const cap=(STAT.periodMode==='folio'&&!STAT.allYears&&!manual)?_ytdMonth(curY):12;   // mois cochés à la main : pas de plafond
+  const inWin=r=>cap>=12||!r.month||r.month<=cap;
+  const noPrev=(STAT.periodMode==='date')||STAT.allYears;
+  const sel=r=>syms.includes(r.sym);
+  const comAllN=comRawFiltered(undefined,true).filter(inWin);
+  const comN=comAllN.filter(sel);
+  const comAllP=noPrev?null:comRawFiltered(curY-1,true).filter(inWin);
+  const comP=comAllP?comAllP.filter(sel):null;
+  const caN=[],caP=[];
+  syms.forEach(sy=>{ caN.push(..._commCARows(sy,undefined,inWin)); if(!noPrev) caP.push(..._commCARows(sy,curY-1,inWin)); });
+  const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
+  const win=(com,ca,comAll)=>{
+    const c=sum(com,r=>r.credit), k=sum(ca,r=>r.debit), tot=sum(comAll,r=>r.credit);
+    return {com:c,ca:k,ops:com.length,taux:k>0?c/k*100:null,part:tot>0?c/tot*100:null};
+  };
+  const N=win(comN,caN,comAllN), P=comP?win(comP,caP,comAllP):null;
+  const byM=[];
+  for(let m=1;m<=12;m++){
+    const f=a=>a.filter(r=>r.month===m);
+    const cn=sum(f(comN),r=>r.credit), kn=sum(f(caN),r=>r.debit);
+    const cp=comP?sum(f(comP),r=>r.credit):0, kp=comP?sum(f(caP),r=>r.debit):0;
+    if(cn||cp) byM.push({m,cn,cp,kn,kp});
+  }
+  const folioM=(STAT.periodMode==='folio'&&!STAT.allYears);
+  const label=STAT.allYears?'Toutes périodes':(allM?('Année '+curY):(folioM&&manual?('Mois sélectionnés '+curY):(cap<12?('Jan–'+SMOIS[cap-1]+' '+curY):(folioM?('Année '+curY):('Période sélectionnée '+curY)))));
+  const prevLabel=allM?('Année complète '+(curY-1)):(folioM&&manual?('Mêmes mois '+(curY-1)):(cap<12?('Jan–'+SMOIS[cap-1]+' '+(curY-1)):(folioM?('Année '+(curY-1)):('Même période '+(curY-1)))));
+  return {syms,N,P,byM,label,prevLabel,noPrev,cap,curY,allM};
+}
+function _commFicheHtml(){
+  let D; try{ D=_commFicheData(); }catch(e){ console.warn('Fiche commission :',e); return ''; }
+  if(!D) return '';
+  const E=_redEsc, f=_rFM, N=n=>Math.round(n||0).toLocaleString('fr-FR');
+  const colG=e=>e===null?'059669':(e>0.05?'059669':(e<-0.05?'dc2626':'6b7280'));      // commission : une hausse est favorable
+  const evo=(c,p)=>{const e=_rEvo(c,p);return `<b style="color:#${colG(e)}">${_rEvoTxt(e)}</b>`;};
+  const {N:cur,P:prev}=D;
+  const selTxt=D.syms.length<=4?D.syms.join(' + '):(D.syms.length+' compagnies');
+  if(!cur.com&&!(prev&&prev.com)) return `<div style="border:1.5px solid #a7f3d0;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:#ecfdf5;font-size:11px;color:#065f46">💰 <b>Fiche commission — ${E(selTxt)}</b> : aucune commission sur cette période.</div>`;
+  const kpi=(l,v,sub,col)=>`<div style="flex:1;min-width:150px;border:1px solid #e5e7eb;border-top:3px solid #${col};border-radius:6px;padding:8px 10px;background:var(--surface,#fff)"><div style="font-size:9px;color:#6b7280;text-transform:uppercase;font-weight:700;letter-spacing:.5px">${l}</div><div style="font-size:16px;font-weight:900;color:#111827;margin:2px 0">${v}</div><div style="font-size:10px;color:#6b7280">${sub}</div></div>`;
+  const best=D.byM.length?D.byM.reduce((a,b)=>b.cn>a.cn?b:a):null;
+  const TH='background:#047857;color:#fff;padding:5px 8px;font-size:10px;text-align:right';
+  const TD='padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:right;font-size:11px';
+  const showP=!!prev;
+  const rows=D.byM.filter(m=>D.cap>=12||m.m<=D.cap).map(m=>{
+    const tn=m.kn>0?m.cn/m.kn*100:null, tp=m.kp>0?m.cp/m.kp*100:null;
+    return `<tr><td style="${TD};text-align:left;font-weight:600">${SMOIS[m.m-1]}</td><td style="${TD}">${f(m.cn)}</td>${showP?`<td style="${TD}">${f(m.cp)}</td><td style="${TD}">${evo(m.cn,m.cp)}</td>`:''}<td style="${TD}">${_rPct(tn)}</td>${showP?`<td style="${TD}">${_rPct(tp)}</td>`:''}</tr>`;
+  }).join('');
+  const heads=['Mois','Commission '+E(D.label),...(showP?['Commission '+E(D.prevLabel),'Évol.']:[]),'Taux réel',...(showP?['Taux N-1']:[])];
+  return `<div style="border:1.5px solid #6ee7b7;border-radius:10px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(16,185,129,.06),transparent)">
+    <div style="font-size:11px;font-weight:900;color:#047857;letter-spacing:.5px;margin-bottom:2px">💰 FICHE COMMISSION — ${E(selTxt)}</div>
+    <div style="font-size:10px;color:#6b7280;margin-bottom:8px">${D.syms.length===1?'Statistiques de la compagnie sélectionnée':'Statistiques cumulées de la sélection'} · ${showP?`fenêtre identique <b>${E(D.label)}</b> vs <b>${E(D.prevLabel)}</b>`:`<b>${E(D.label)}</b>${D.noPrev&&!STAT.allYears?' (comparaison N-1 indisponible en mode date unique)':''}`}. L'analyse ci-dessous ne porte que sur cette sélection.${D.allM?' <b style="color:#b45309">Tous les mois cochés : comparaison sur année complète (plafond « même période » désactivé).</b>':''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      ${kpi('Commission',f(cur.com),showP?`N-1 : ${f(prev.com)} · ${evo(cur.com,prev.com)}`:'N-1 : —','059669')}
+      ${kpi('CA de référence',f(cur.ca),showP?`N-1 : ${f(prev.ca)} · ${evo(cur.ca,prev.ca)}`:'même période, mêmes filtres','0c447c')}
+      ${kpi('Taux réel (commission / CA)',_rPct(cur.taux),showP?`N-1 : ${_rPct(prev.taux)} · ${_rPts(cur.taux,prev.taux)}`:'—','7c3aed')}
+      ${kpi('Opérations',N(cur.ops),showP?`N-1 : ${N(prev.ops)} · ${evo(cur.ops,prev.ops)}`:'—','d97706')}
+      ${kpi('Part de la commission totale',_rPct(cur.part),showP?`N-1 : ${_rPct(prev.part)}`:'toutes compagnies = 100 %','0891b2')}
+      ${best?kpi('Meilleur mois',SMOIS[best.m-1],f(best.cn),'047857'):''}
+    </div>
+    ${rows?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>${heads.map((h,i)=>`<th style="${TH}${i?'':';text-align:left'}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`:''}
+  </div>`;
+}
+/* Chips « Compagnie » dans la barre du mode Commission (synchronisés avec ceux de la barre latérale) */
+function sBuildCommChips(){
+  const w=document.getElementById('stat-comm-chips'); if(!w) return;
+  const cs=new Set((STAT.comRaw||[]).map(r=>r.sym).filter(Boolean));
+  if(!cs.size){ w.innerHTML=''; return; }
+  w.innerHTML='<span class="stat-mode-bar-lbl" style="margin-left:8px">Compagnie :</span><span class="stat-chip on" onclick="sSetComp(\'ALL\',this)">TOUT</span>'
+    +[...cs].sort().map(c=>`<span class="stat-chip" onclick="sSetComp('${c}',this)">${c}</span>`).join('');
+  try{sRefreshCompChips();}catch(e){}
+}
+
+/* v99 — total de CA des SEULES compagnies filtrées (sans filtre : toutes). Sert au taux réel commission / CA :
+   la commission est filtrée, le CA de référence doit l'être aussi. */
+function _caTotSel(map){ let t=0; map.forEach((v,k)=>{ if(sCompMatch(k)) t+=v; }); return t; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v108 — VUE COMPAGNIES : le filtre compagnie suit la sélection + FICHE DÉTAIL + MINI RAPPORT WORD
+   Même logique de période que partout : fenêtre identique N / N-1 (plafond annulé si tous les mois sont cochés à la main).
+   ══════════════════════════════════════════════════════════════════════ */
+function _compFicheData(totAllCA){
+  const syms=_commSelSyms();
+  if(!syms.length||!STAT.raw||!STAT.raw.length) return null;
+  const curY=STAT.year||new Date().getFullYear();
+  const manual=!!(STAT.folios&&STAT.folios.size>0), allM=_allMonthsManual();
+  const cap=(STAT.periodMode==='folio'&&!STAT.allYears&&!manual)?_ytdMonth(curY):12;
+  const inWin=r=>cap>=12||!r.month||r.month<=cap;
+  const noPrev=(STAT.periodMode==='date')||STAT.allYears;
+  const rowsN=[],rowsP=[];
+  syms.forEach(sy=>{ rowsN.push(..._commCARows(sy,undefined,inWin)); if(!noPrev) rowsP.push(..._commCARows(sy,curY-1,inWin)); });
+  const agg=rows=>{ const cli=new Set(); let ca=0; rows.forEach(r=>{ ca+=r.debit; cli.add(r.aux||r.compte); }); return {ca,ops:rows.length,clients:cli.size,panier:rows.length?ca/rows.length:0}; };
+  const N=agg(rowsN), P=noPrev?null:agg(rowsP);
+  N.part=totAllCA>0?N.ca/totAllCA*100:null;
+  // commission (feuille SUP COM) de la sélection
+  let comN=null,comP=null;
+  if(STAT.comRaw&&STAT.comRaw.length){
+    const f=y=>comRawFiltered(y,true).filter(inWin).filter(r=>syms.includes(r.sym)).reduce((t,r)=>t+r.credit,0);
+    comN=f(undefined); comP=noPrev?null:f(curY-1);
+  }
+  const byM=[];
+  for(let m=1;m<=12;m++){
+    const fm=a=>a.filter(r=>r.month===m);
+    const n=fm(rowsN), p=fm(rowsP);
+    const cn=n.reduce((t,r)=>t+r.debit,0), cp=p.reduce((t,r)=>t+r.debit,0);
+    if(n.length||p.length) byM.push({m,cn,cp,opsN:n.length,cliN:new Set(n.map(r=>r.aux||r.compte)).size});
+  }
+  const cm=new Map();
+  rowsN.forEach(r=>{ const k=r.aux||r.compte; let o=cm.get(k); if(!o){o={k,name:sResolveName(r.aux,r.compte,r.libelle),ca:0,ops:0,caP:0};cm.set(k,o);} o.ca+=r.debit; o.ops++; });
+  rowsP.forEach(r=>{ const k=r.aux||r.compte; let o=cm.get(k); if(!o){o={k,name:sResolveName(r.aux,r.compte,r.libelle),ca:0,ops:0,caP:0};cm.set(k,o);} o.caP+=r.debit; });
+  const clients=[...cm.values()].sort((a,b)=>b.ca-a.ca);
+  const top3=clients.slice(0,3).reduce((t,o)=>t+o.ca,0);
+  const best=byM.length?byM.reduce((a,b)=>b.cn>a.cn?b:a):null;
+  const folioM=(STAT.periodMode==='folio'&&!STAT.allYears);
+  const label=STAT.allYears?'Toutes périodes':(allM?('Année '+curY):(folioM&&manual?('Mois sélectionnés '+curY):(cap<12?('Jan–'+SMOIS[cap-1]+' '+curY):(folioM?('Année '+curY):('Période sélectionnée '+curY)))));
+  const prevLabel=allM?('Année complète '+(curY-1)):(folioM&&manual?('Mêmes mois '+(curY-1)):(cap<12?('Jan–'+SMOIS[cap-1]+' '+(curY-1)):(folioM?('Année '+(curY-1)):('Même période '+(curY-1)))));
+  return {syms,N,P,comN,comP,byM,clients,top3Part:N.ca>0?top3/N.ca*100:null,best,label,prevLabel,noPrev,allM,curY,cap};
+}
+function _compFicheHtml(totAllCA){
+  let D; try{ D=_compFicheData(totAllCA); }catch(e){ console.warn('Fiche compagnie :',e); return ''; }
+  if(!D) return '';
+  const E=_redEsc, f=_rFM, Nf=n=>Math.round(n||0).toLocaleString('fr-FR');
+  const colG=e=>e===null?'059669':(e>0.05?'059669':(e<-0.05?'dc2626':'6b7280'));
+  const evo=(c,p)=>{const e=_rEvo(c,p);return `<b style="color:#${colG(e)}">${_rEvoTxt(e)}</b>`;};
+  const {N:cur,P:prev}=D, showP=!!prev;
+  const selTxt=D.syms.length<=4?D.syms.join(' + '):(D.syms.length+' compagnies');
+  if(!cur.ca&&!(prev&&prev.ca)) return `<div style="border:1.5px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:#eff6ff;font-size:11px;color:#1e3a8a">📊 <b>Fiche compagnie — ${E(selTxt)}</b> : aucune vente sur cette période.</div>`;
+  const kpi=(l,v,sub,col)=>`<div style="flex:1;min-width:150px;border:1px solid #e5e7eb;border-top:3px solid #${col};border-radius:6px;padding:8px 10px;background:var(--surface,#fff)"><div style="font-size:9px;color:#6b7280;text-transform:uppercase;font-weight:700;letter-spacing:.5px">${l}</div><div style="font-size:16px;font-weight:900;color:#111827;margin:2px 0">${v}</div><div style="font-size:10px;color:#6b7280">${sub}</div></div>`;
+  const TH='background:#1d4ed8;color:#fff;padding:5px 8px;font-size:10px;text-align:right', TD='padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:right;font-size:11px';
+  const monthRows=D.byM.filter(m=>D.cap>=12||m.m<=D.cap).map(m=>`<tr><td style="${TD};text-align:left;font-weight:600">${SMOIS[m.m-1]}</td><td style="${TD}">${f(m.cn)}</td>${showP?`<td style="${TD}">${f(m.cp)}</td><td style="${TD}">${evo(m.cn,m.cp)}</td>`:''}<td style="${TD}">${Nf(m.opsN)}</td><td style="${TD}">${Nf(m.cliN)}</td></tr>`).join('');
+  const mHeads=['Mois','CA '+E(D.label),...(showP?['CA '+E(D.prevLabel),'Évol.']:[]),'Opérations','Clients'];
+  const topRows=D.clients.slice(0,10).map(o=>`<tr><td style="${TD};text-align:left;font-weight:600">${E(o.name)}</td><td style="${TD}">${f(o.ca)}</td><td style="${TD}">${cur.ca>0?(o.ca/cur.ca*100).toFixed(1)+' %':'—'}</td>${showP?`<td style="${TD}">${o.caP?f(o.caP):'—'}</td><td style="${TD}">${evo(o.ca,o.caP)}</td>`:''}</tr>`).join('');
+  const tHeads=['Client','CA','Part',...(showP?['CA N-1','Évol.']:[])];
+  const mk=(heads,rows)=>`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:4px 0 10px"><thead><tr>${heads.map((h,i)=>`<th style="${TH}${i?'':';text-align:left'}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const H3=t=>`<div style="font-size:10px;font-weight:800;color:#1d4ed8;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px">${t}</div>`;
+  return `<div style="border:1.5px solid #93c5fd;border-radius:10px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(59,130,246,.06),transparent)">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px"><span style="font-size:11px;font-weight:900;color:#1d4ed8;letter-spacing:.5px">📊 FICHE COMPAGNIE — ${E(selTxt)}</span>
+      <button onclick="exportMiniRapportCompagnie()" style="margin-left:auto;font-size:10px;padding:4px 10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700" title="Mini rapport Word de la sélection (KPI, évolution mensuelle, top clients, commission, redressements)">📄 Mini rapport Word</button></div>
+    <div style="font-size:10px;color:#6b7280;margin-bottom:8px">${showP?`Fenêtre identique <b>${E(D.label)}</b> vs <b>${E(D.prevLabel)}</b>`:`<b>${E(D.label)}</b>${D.noPrev&&!STAT.allYears?' (comparaison N-1 indisponible en mode date unique)':''}`}.${D.allM?' <b style="color:#b45309">Tous les mois cochés : année complète (plafond « même période » désactivé).</b>':''} La part est exprimée sur le CA de toutes les compagnies.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      ${kpi('Chiffre d\'affaires',f(cur.ca),showP?`N-1 : ${f(prev.ca)} · ${evo(cur.ca,prev.ca)}`:'—','2563eb')}
+      ${kpi('Opérations',Nf(cur.ops),showP?`N-1 : ${Nf(prev.ops)} · ${evo(cur.ops,prev.ops)}`:'—','d97706')}
+      ${kpi('Clients actifs',Nf(cur.clients),showP?`N-1 : ${Nf(prev.clients)} · ${evo(cur.clients,prev.clients)}`:'—','7c3aed')}
+      ${kpi('Panier moyen',f(cur.panier),showP?`N-1 : ${f(prev.panier)} · ${evo(cur.panier,prev.panier)}`:'—','0891b2')}
+      ${kpi('Part du CA total',_rPct(cur.part),'toutes compagnies = 100 %','059669')}
+      ${D.comN!=null?kpi('Commission · taux réel',f(D.comN),`${_rPct(cur.ca>0?D.comN/cur.ca*100:null)}${showP&&D.comP!=null?` · N-1 : ${_rPct(prev.ca>0?D.comP/prev.ca*100:null)}`:''}`,'047857'):''}
+      ${D.best?kpi('Meilleur mois',SMOIS[D.best.m-1],f(D.best.cn),'b45309'):''}
+    </div>
+    ${D.top3Part!=null?`<div style="font-size:10px;color:#374151;margin-bottom:4px">Concentration : les 3 premiers clients représentent <b>${D.top3Part.toFixed(1)} %</b> du CA de la sélection.</div>`:''}
+    ${monthRows?H3('Évolution mensuelle')+mk(mHeads,monthRows):''}
+    ${topRows?H3('Top 10 clients')+mk(tHeads,topRows):''}
+  </div>`;
+}
+/* Mini rapport Word de la sélection (même sélection / mêmes filtres que la fiche affichée) */
+async function exportMiniRapportCompagnie(){
+  try{
+    const tot=(()=>{ let t=0; sRawFiltered(null,false,true).forEach(r=>{t+=r.debit;}); return t; })();
+    const D=_compFicheData(tot);
+    if(!D){ alert('⚠ Sélectionnez au moins une compagnie (puces compagnie de la barre latérale ou clic sur une part du graphique).'); return; }
+    const FM=_rFM, Nf=n=>Math.round(n||0).toLocaleString('fr-FR'), W=9350, SZ=14;
+    const selTxt=D.syms.join(' + '), {N:cur,P:prev}=D, showP=!!prev;
+    const cols=ps=>{const t=ps.reduce((a,b)=>a+b,0);const w=ps.map(p=>Math.floor(W*p/t));w[w.length-1]+=W-w.reduce((a,b)=>a+b,0);return w;};
+    const hdr=(arr,w)=>_fwTr(...arr.map((t,i)=>_fwTc(t,'1e40af',true,'ffffff',w[i],SZ,i?'right':'left')));
+    const row=(arr,w,colr)=>_fwTr(...arr.map((t,i)=>_fwTc(String(t),null,i===0,(colr&&colr[i])||'111827',w[i],SZ,i?'right':'left')));
+    const evoTxt=(c,p)=>{const e=_rEvo(c,p);return [_rEvoTxt(e),e===null?'059669':(e>0.05?'059669':(e<-0.05?'dc2626':'6b7280'))];};
+    const bp=[];
+    bp.push(_fwHeading('MINI RAPPORT — '+selTxt,1));
+    bp.push(_fwPara(`Période : ${D.label}${showP?' · comparée à '+D.prevLabel+' (fenêtres identiques)':''}${D.allM?' · tous les mois cochés : année complète':''} · Filtres actifs : ${STAT.type==='all'?'tous comptes':'compte '+STAT.type}, redressements ${STAT.redMode==='excl'?'exclus':(STAT.redMode==='only'?'seuls':'inclus')}.`,'6b7280',false,18));
+    // 1. indicateurs
+    bp.push(_fwHeading('1. Indicateurs clés',2));
+    let w=cols([34,22,22,22]); const kr=[hdr(['Indicateur',D.label,showP?D.prevLabel:'N-1','Évolution'],w)];
+    const add=(l,c,p,fmt,evoOn)=>{ const e=(showP&&evoOn)?evoTxt(c,p):['—','6b7280']; kr.push(row([l,fmt(c),showP&&p!=null?fmt(p):'—',e[0]],w,[null,null,null,e[1]])); };
+    add('Chiffre d\'affaires',cur.ca,showP?prev.ca:null,FM,true);
+    add('Opérations',cur.ops,showP?prev.ops:null,Nf,true);
+    add('Clients actifs',cur.clients,showP?prev.clients:null,Nf,true);
+    add('Panier moyen',cur.panier,showP?prev.panier:null,FM,true);
+    kr.push(row(['Part du CA total (toutes compagnies)',_rPct(cur.part),'—','—'],w));
+    if(D.comN!=null){
+      add('Commission',D.comN,showP?D.comP:null,FM,true);
+      kr.push(row(['Taux réel (commission / CA)',_rPct(cur.ca>0?D.comN/cur.ca*100:null),showP&&D.comP!=null?_rPct(prev.ca>0?D.comP/prev.ca*100:null):'—',showP&&D.comP!=null?_rPts(cur.ca>0?D.comN/cur.ca*100:null,prev.ca>0?D.comP/prev.ca*100:null):'—'],w));
+    }
+    bp.push(_fwTable(kr,W));
+    const cm=[];
+    if(D.best) cm.push(`Meilleur mois : ${SMOIS[D.best.m-1]} avec ${FM(D.best.cn)}.`);
+    if(D.top3Part!=null) cm.push(`Concentration : les 3 premiers clients représentent ${D.top3Part.toFixed(1)} % du chiffre d'affaires de la sélection.`);
+    if(showP){ const e=_rEvo(cur.ca,prev.ca); cm.push(`À fenêtre identique (${D.label} vs ${D.prevLabel}), le chiffre d'affaires ${e===null?'apparaît (aucun CA sur la période comparée)':'évolue de '+_rEvoTxt(e)}.`); }
+    cm.forEach(t=>bp.push(_fwBullet(t,'111827')));
+    // 2. mensuel
+    const ms=D.byM.filter(m=>D.cap>=12||m.m<=D.cap);
+    if(ms.length){
+      bp.push(_fwHeading('2. Évolution mensuelle',2));
+      w=showP?cols([14,24,24,14,12,12]):cols([20,38,22,20]);
+      const mr=[hdr(showP?['Mois','CA N','CA N-1','Évol.','Opér.','Clients']:['Mois','CA','Opérations','Clients'],w)];
+      ms.forEach(m=>{ if(showP){ const e=evoTxt(m.cn,m.cp); mr.push(row([SMOIS[m.m-1],FM(m.cn),FM(m.cp),e[0],Nf(m.opsN),Nf(m.cliN)],w,[null,null,null,e[1]])); } else mr.push(row([SMOIS[m.m-1],FM(m.cn),Nf(m.opsN),Nf(m.cliN)],w)); });
+      bp.push(_fwTable(mr,W));
+    }
+    // 3. top clients
+    if(D.clients.length){
+      bp.push(_fwHeading('3. Top 10 clients',2));
+      w=showP?cols([36,20,10,20,14]):cols([46,28,26]);
+      const tr=[hdr(showP?['Client','CA','Part','CA N-1','Évol.']:['Client','CA','Part'],w)];
+      D.clients.slice(0,10).forEach(o=>{ const part=cur.ca>0?(o.ca/cur.ca*100).toFixed(1)+' %':'—'; if(showP){ const e=evoTxt(o.ca,o.caP); tr.push(row([String(o.name).slice(0,34),FM(o.ca),part,o.caP?FM(o.caP):'—',e[0]],w,[null,null,null,null,e[1]])); } else tr.push(row([String(o.name).slice(0,34),FM(o.ca),part],w)); });
+      bp.push(_fwTable(tr,W));
+    }
+    // 4. redressements / ADM (mêmes règles que les autres rapports)
+    try{ bp.push(..._redWordBlock(_redHFw(),redScopeData({syms:D.syms},null),{num:'4.',kind:'comp',W:W,sz:SZ,hasRef:true,refName:'de la compagnie'})); }catch(e){ console.warn('Redressements :',e); }
+    bp.push(_fwSpacer(200));
+    bp.push(_fwPara('FWT Comptabilité — Mini rapport compagnie (Word) — usage interne — '+new Date().toLocaleString('fr-FR')+' — © boua.kar','9ca3af',false,16));
+    const blob=await _fwBuildDocx('★ FWT — MINI RAPPORT : '+selTxt,bp,[]);
+    const dts=new Date().toISOString().slice(0,10);
+    _fwSaveDocx(blob,`MiniRapportCompagnie_${D.syms.join('-').replace(/[^A-Za-z0-9_-]/g,'')}_${dts}.docx`);
+    if(typeof MSG==='function') MSG('ok','📄 Mini rapport compagnie généré.',4000);
+  }catch(e){ console.error('exportMiniRapportCompagnie:',e); alert('⚠ Erreur lors de la génération : '+(e&&e.message?e.message:e)); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v109 — DÉTAIL COMPAGNIE (filtre compagnie actif) : évolution MENSUELLE / TRIMESTRIELLE / SEMESTRIELLE / ANNUELLE,
+   année analysée + profondeur N-x RÉGLABLES, CA ET commissions, bouton Imprimer, rapport Word propre au filtre appliqué.
+   Moteur : ecModel() (mêmes filtres que l'onglet « Évol. Cie & Com. » : type de compte, NDC, redressement, client, mêmes mois
+   si l'année la plus récente est incomplète). Le filtre compagnie suit la sélection de la barre latérale / du donut.
+   ══════════════════════════════════════════════════════════════════════ */
+const _CD_COL=['#1d4ed8','#0d9488','#d97706','#7c3aed','#dc2626','#6b7280'];
+const _CD_GL={mois:'mensuelle',trim:'trimestrielle',sem:'semestrielle',annee:'annuelle'};
+function _cdEvo(v,p){ return (p>0)?((v-p)/p*100):null; }
+function _cdEvoTxt(e){ return e===null?'—':((e>=0?'▲ +':'▼ ')+e.toFixed(1).replace('.',',')+' %'); }
+function _cdEvoCol(e){ return e===null?'9ca3af':(e>0.05?'059669':(e<-0.05?'dc2626':'6b7280')); }
+const _cdNf=n=>Math.round(n||0).toLocaleString('fr-FR');
+function _cdSlotLabel(g,s){ if(g==='mois') return SMOIS[parseInt(s.slice(1),10)-1]; if(g==='trim'||g==='sem') return s.slice(1); return 'Année'; }
+
+function _cdModel(){
+  const syms=_commSelSyms();
+  if(!syms.length||!STAT.raw||!STAT.raw.length) return null;
+  const g=STAT.cdGran||'trim';
+  const M=ecModel(g,1);
+  if(!M.keys.length) return null;
+  const years=M.years.map(Number).filter(Boolean).sort((a,b)=>a-b);
+  if(!years.length) return null;
+  let Y=parseInt(STAT.cdYear,10);
+  if(!Y||!years.includes(Y)) Y=years.includes(STAT.year)?STAT.year:years[years.length-1];
+  const maxD=Math.max(1,Y-years[0]);
+  const dReq=STAT.cdDepthAll?99:(STAT.cdDepth||STAT.evolDepth||3);
+  const d=Math.max(1,Math.min(dReq,maxD));
+  const cols=[]; for(let k=0;k<=d;k++) cols.push(Y-k);
+  const slots=[...new Set(M.keys.map(k=>k.slice(4)))].sort();
+  const sum=(map,y,s)=>{ let t=0; map.forEach(mm=>{ t+=mm.get(y+s)||0; }); return t; };
+  const build=map=>{
+    const rows=slots.map(s=>{
+      const vals=cols.map(y=>sum(map,y,s));
+      return {s,label:_cdSlotLabel(g,s),vals,evo:cols.slice(1).map((y,i)=>_cdEvo(vals[0],vals[i+1]))};
+    }).filter(r=>r.vals.some(v=>v>0));
+    const tot=cols.map((y,i)=>rows.reduce((a,r)=>a+r.vals[i],0));
+    return {rows,tot,evo:cols.slice(1).map((y,i)=>_cdEvo(tot[0],tot[i+1]))};
+  };
+  const ca=build(M.caMap), com=build(M.comMap);
+  const rate=slots.map(s=>({s,label:_cdSlotLabel(g,s),vals:cols.map(y=>{ const c=sum(M.caMap,y,s), m=sum(M.comMap,y,s); return c>0?m/c*100:null; })})).filter(r=>r.vals.some(v=>v!=null));
+  const rateTot=cols.map((y,i)=>ca.tot[i]>0?com.tot[i]/ca.tot[i]*100:null);
+  let gCA=null,gCom=null;
+  { const oC=STAT.comp;
+    try{ STAT.comp='ALL'; const MG=ecModel(g,1), gSl=[...new Set(MG.keys.map(k=>k.slice(4)))];
+      const gs=(map,y)=>{ let t=0; map.forEach(mm=>{ gSl.forEach(s=>{ t+=mm.get(y+s)||0; }); }); return t; };
+      gCA=cols.map(y=>gs(MG.caMap,y)); gCom=cols.map(y=>gs(MG.comMap,y));
+    }catch(e){ gCA=null; gCom=null; } finally{ STAT.comp=oC; } }
+  const symList=[...new Set([...M.caMap.keys(),...M.comMap.keys()])];
+  const tSym=(map,sym)=>cols.map(y=>{ const mm=map.get(sym); let t=0; if(mm) slots.forEach(s=>{ t+=mm.get(y+s)||0; }); return t; });
+  const bySym=symList.map(sym=>{
+    const c=tSym(M.caMap,sym), m=tSym(M.comMap,sym);
+    return {sym,ca:c,com:m,caEvo:cols.slice(1).map((y,i)=>_cdEvo(c[0],c[i+1])),comEvo:cols.slice(1).map((y,i)=>_cdEvo(m[0],m[i+1])),part:ca.tot[0]>0?c[0]/ca.tot[0]*100:null};
+  }).filter(o=>o.ca.some(v=>v>0)||o.com.some(v=>v>0)).sort((a,b)=>b.ca[0]-a.ca[0]);
+  const cagr=t=>(d>=1&&t[d]>0&&t[0]>0)?((Math.pow(t[0]/t[d],1/d)-1)*100):null;
+  const best=ca.rows.length?ca.rows.reduce((a,b)=>b.vals[0]>a.vals[0]?b:a):null;
+  const wr=ca.rows.filter(r=>r.evo[0]!==null);
+  const worst=wr.length?wr.reduce((a,b)=>b.evo[0]<a.evo[0]?b:a):null;
+  const hasCom=com.rows.length>0;
+  return {gCA,gCom,syms,g,Y,d,maxD,cols,slots,ca,com,rate,rateTot,bySym,cagrCA:cagr(ca.tot),cagrCom:cagr(com.tot),best,worst,hasCom,cap:M.cap,years};
+}
+
+function _cdInsights(D){
+  const out=[], sel=D.syms.length<=4?D.syms.join(' + '):(D.syms.length+' compagnies'), Y=D.Y, F=_rFM;
+  const evs=(tot,evo)=>D.cols.slice(1).map((y,i)=>`${_cdEvoTxt(evo[i]).replace('▲ ','').replace('▼ ','')} vs ${y}`).join(' · ');
+  if(D.ca.tot[0]>0) out.push(`Chiffre d'affaires ${sel} en ${Y} : ${F(D.ca.tot[0])} (${evs(D.ca.tot,D.ca.evo)}).`);
+  else out.push(`Aucun chiffre d'affaires ${sel} sur ${Y} dans la fenêtre analysée.`);
+  if(D.cagrCA!==null) out.push(`Croissance annuelle moyenne du CA (TCAM ${D.cols[D.d]}→${Y}) : ${(D.cagrCA>=0?'+':'')+D.cagrCA.toFixed(1).replace('.',',')} % par an.`);
+  if(D.best&&D.ca.tot[0]>0&&D.g!=='annee') out.push(`Meilleure période ${Y} : ${D.best.label} avec ${F(D.best.vals[0])} (${(D.best.vals[0]/D.ca.tot[0]*100).toFixed(1).replace('.',',')} % du CA ${Y}).`);
+  if(D.worst&&D.worst.evo[0]<0&&D.g!=='annee') out.push(`Plus fort recul vs ${D.cols[1]} : ${D.worst.label} (${_cdEvoTxt(D.worst.evo[0]).replace('▼ ','')}).`);
+  if(D.hasCom&&D.com.tot[0]>0){
+    out.push(`Commissions ${sel} en ${Y} : ${F(D.com.tot[0])} (${evs(D.com.tot,D.com.evo)}).`);
+    if(D.rateTot[0]!=null&&D.rateTot[1]!=null) out.push(`Taux réel commission / CA : ${D.rateTot[0].toFixed(2).replace('.',',')} % en ${Y} contre ${D.rateTot[1].toFixed(2).replace('.',',')} % en ${D.cols[1]} (${_rPts(D.rateTot[0],D.rateTot[1])}).`);
+  }
+  if(D.bySym.length>1&&D.bySym[0].part!=null) out.push(`Compagnie la plus contributrice : ${D.bySym[0].sym} (${D.bySym[0].part.toFixed(1).replace('.',',')} % du CA de la sélection en ${Y}).`);
+  if(D.cap<12) out.push(`Données ${D.years[D.years.length-1]} arrêtées à ${SMOIS[D.cap-1]} : toutes les années sont comparées sur les mêmes mois (Jan–${SMOIS[D.cap-1]}).`);
+  return out;
+}
+
+function _cdChartSvg(D,B,title){
+  const rows=B.rows; if(!rows.length) return '';
+  const W=760,H=270,PL=62,PR=14,PT=46,PB=34, iw=W-PL-PR, ih=H-PT-PB;
+  const nS=rows.length, nC=D.cols.length;
+  const mx=Math.max(1,...rows.flatMap(r=>r.vals));
+  const gw=iw/nS, bw=Math.max(2,Math.min(26,(gw-6)/nC));
+  const fmt=v=>v>=1e9?(v/1e9).toFixed(1)+'G':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto;display:block"><rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+  s+=`<text x="${PL}" y="16" font-size="12" font-weight="bold" fill="#111827">${_fwSvgEsc(title)}</text>`;
+  D.cols.slice().reverse().forEach((y,i)=>{ const j=D.cols.length-1-i, x=PL+i*70;
+    s+=`<rect x="${x}" y="25" width="10" height="10" fill="${_CD_COL[j%_CD_COL.length]}"/><text x="${x+14}" y="34" font-size="10" fill="#374151">${y}</text>`; });
+  for(let i=0;i<=4;i++){ const y=PT+ih-ih*i/4;
+    s+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#e5e7eb" stroke-width="${i?0.7:1.3}"/><text x="${PL-5}" y="${y+3}" font-size="9" text-anchor="end" fill="#9ca3af">${fmt(mx*i/4)}</text>`; }
+  rows.forEach((r,i)=>{
+    const x0=PL+i*gw+(gw-bw*nC)/2;
+    r.vals.forEach((v,j)=>{ const jj=nC-1-j, h=v/mx*ih;
+      s+=`<rect x="${x0+jj*bw}" y="${PT+ih-h}" width="${bw-1}" height="${h}" fill="${_CD_COL[j%_CD_COL.length]}" rx="1"><title>${r.label} ${D.cols[j]} : ${_cdNf(v)} DA</title></rect>`; });
+    s+=`<text x="${PL+i*gw+gw/2}" y="${H-14}" font-size="9" text-anchor="middle" fill="#374151">${_fwSvgEsc(r.label)}</text>`;
+  });
+  return s+'</svg>';
+}
+
+function _cdTblHtml(D,B,title,color,head){
+  if(!B.rows.length) return '';
+  const lt=c=>c==='059669'?'6ee7b7':(c==='dc2626'?'fca5a5':'d1d5db');
+  const ev=(e,foot)=>`<td class="r m" style="font-weight:800;color:#${foot?lt(_cdEvoCol(e)):_cdEvoCol(e)}">${_cdEvoTxt(e)}</td>`;
+  const hd=`<tr><th>${head||'PÉRIODE'}</th>${D.cols.map(y=>`<th class="r">${y}</th>`).join('')}${D.cols.slice(1).map(y=>`<th class="r">ÉVOL. vs ${y}</th>`).join('')}</tr>`;
+  const body=B.rows.slice().reverse().map(r=>`<tr><td style="font-weight:800">${_redEsc(r.label)}</td>${r.vals.map(v=>`<td class="r m">${v?_cdNf(v):'<span style="color:#cbd5e1">—</span>'}</td>`).join('')}${r.evo.map(e=>ev(e,false)).join('')}</tr>`).join('');
+  const foot=`<tr><td>TOTAL</td>${B.tot.map(v=>`<td class="r">${_cdNf(v)}</td>`).join('')}${B.evo.map(e=>ev(e,true)).join('')}</tr>`;
+  return `<div style="font-size:11px;font-weight:800;color:${color};margin:12px 0 4px">${title}</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hd}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
+}
+function _cdRateHtml(D){
+  if(!D.rate.length) return '';
+  const pts=(c,p)=>{ if(c==null||p==null) return '<td class="r m">—</td>'; const x=c-p; return `<td class="r m" style="font-weight:800;color:#${x>0.005?'059669':(x<-0.005?'dc2626':'6b7280')}">${(x>=0?'+':'')+x.toFixed(2).replace('.',',')} pt</td>`; };
+  const f=v=>v==null?'<span style="color:#cbd5e1">—</span>':v.toFixed(2).replace('.',',')+' %';
+  const hd=`<tr><th>PÉRIODE</th>${D.cols.map(y=>`<th class="r">${y}</th>`).join('')}${D.cols.slice(1).map(y=>`<th class="r">Δ vs ${y}</th>`).join('')}</tr>`;
+  const body=D.rate.slice().reverse().map(r=>`<tr><td style="font-weight:800">${_redEsc(r.label)}</td>${r.vals.map(v=>`<td class="r m">${f(v)}</td>`).join('')}${D.cols.slice(1).map((y,i)=>pts(r.vals[0],r.vals[i+1])).join('')}</tr>`).join('');
+  const foot=`<tr><td>GLOBAL</td>${D.rateTot.map(v=>`<td class="r">${v==null?'—':v.toFixed(2).replace('.',',')+' %'}</td>`).join('')}${D.cols.slice(1).map((y,i)=>{const c=D.rateTot[0],p=D.rateTot[i+1]; return `<td class="r">${(c==null||p==null)?'—':((c-p)>=0?'+':'')+(c-p).toFixed(2).replace('.',',')+' pt'}</td>`;}).join('')}</tr>`;
+  return `<div style="font-size:11px;font-weight:800;color:#7c3aed;margin:12px 0 4px">📊 TAUX RÉEL COMMISSION / CA — ${_CD_GL[D.g]}</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hd}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
+}
+function _cdSymHtml(D,key,evoKey,title,color){
+  const rows=D.bySym.filter(o=>o[key].some(v=>v>0)); if(!rows.length) return '';
+  const multi=rows.length>1, G=key==='ca'?D.gCA:D.gCom;
+  const tot=D.cols.map((y,i)=>rows.reduce((a,o)=>a+o[key][i],0));
+  const pf=(v,b)=>b>0?(v/b*100).toFixed(1).replace('.',',')+' %':'—';
+  const gb=(G&&G[0]>0)?G[0]:0;
+  const ev=e=>`<td class="r m" style="font-weight:800;color:#${_cdEvoCol(e)}">${_cdEvoTxt(e)}</td>`;
+  const hd=`<tr><th>COMPAGNIE</th>${D.cols.map(y=>`<th class="r">${y}</th>`).join('')}${D.cols.slice(1).map(y=>`<th class="r">ÉVOL. vs ${y}</th>`).join('')}<th class="r" title="Part dans le total de TOUTES les compagnies">PART GLOBALE ${D.Y}</th>${multi?`<th class="r" title="Part dans le total de la sélection">PART SÉLECTION ${D.Y}</th>`:''}</tr>`;
+  const body=rows.map(o=>`<tr><td style="font-weight:800;color:${SCOL[o.sym]||'#374151'}">${_redEsc(o.sym)}</td>${o[key].map(v=>`<td class="r m">${v?_cdNf(v):'<span style="color:#cbd5e1">—</span>'}</td>`).join('')}${o[evoKey].map(ev).join('')}<td class="r m">${pf(o[key][0],gb)}</td>${multi?`<td class="r m">${pf(o[key][0],tot[0])}</td>`:''}</tr>`).join('');
+  const foot=`<tr><td>${multi?'TOTAL SÉLECTION':'TOTAL'}</td>${tot.map(v=>`<td class="r">${_cdNf(v)}</td>`).join('')}${D.cols.slice(1).map(()=>'<td class="r">—</td>').join('')}<td class="r">${pf(tot[0],gb)}</td>${multi?'<td class="r">100 %</td>':''}</tr>`;
+  const gl=gb>0?`<div style="font-size:9px;color:#6b7280;margin-top:2px">Total toutes compagnies ${D.Y} : ${_cdNf(gb)} DA</div>`:'';
+  return `<div style="font-size:11px;font-weight:800;color:${color};margin:12px 0 4px">${title}</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hd}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${gl}`;
+}
+function _cdInner(print){
+  let D; try{ D=_cdModel(); }catch(e){ console.warn('Détail compagnie :',e); return ''; }
+  if(!D) return '';
+  const E=_redEsc, g=D.g, metric=STAT.cdMetric||'both', showCom=D.hasCom&&metric!=='ca', showCA=metric!=='com';
+  const selTxt=D.syms.length<=4?D.syms.join(' + '):(D.syms.length+' compagnies');
+  const btn=(lbl,on,fn)=>`<button class="stat-topmode-btn${on?' on':''}" onclick="${fn}">${lbl}</button>`;
+  const lab=t=>`<span style="font-size:9px;font-weight:800;color:var(--txt3);margin-left:10px">${t}</span>`;
+  let h='';
+  if(!print){
+    const reqD=STAT.cdDepthAll?0:(STAT.cdDepth||STAT.evolDepth||3);
+    h+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span style="font-size:11px;font-weight:900;color:#047857;letter-spacing:.5px">📈 DÉTAIL COMPAGNIE — ${E(selTxt)}</span>
+      <span style="margin-left:auto;display:flex;gap:6px">
+        <button class="stat-topmode-btn" onclick="printCompDetail()" title="Imprime exactement l'affichage ci-dessous">🖨️ Imprimer</button>
+        <button onclick="exportRapportCompagnieDetail()" style="font-size:10px;padding:4px 10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700" title="Rapport Word propre au filtre appliqué (compagnie(s), périodicité, année, profondeur)">📄 Rapport Word</button></span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <span style="font-size:9px;font-weight:800;color:var(--txt3)">PÉRIODICITÉ</span>
+        ${btn('📅 Mensuel',g==='mois',"cdSet('cdGran','mois')")}${btn('📊 Trimestriel',g==='trim',"cdSet('cdGran','trim')")}${btn('📆 Semestriel',g==='sem',"cdSet('cdGran','sem')")}${btn('🗓 Annuel',g==='annee',"cdSet('cdGran','annee')")}
+        ${lab('ANNÉE ANALYSÉE')}
+        <select onchange="cdSet('cdYear',this.value)" style="font-size:10px;padding:3px 6px;border:1px solid var(--bo);border-radius:5px;background:var(--bg2)">${D.years.slice().reverse().map(y=>`<option value="${y}"${y===D.Y?' selected':''}>${y}</option>`).join('')}</select>
+        ${lab('PROFONDEUR (vs N-x)')}
+        ${[1,2,3,4,5].map(n=>btn('N-'+n,reqD===n,"cdSet('cdDepth',"+n+")")).join('')}${btn('Max',reqD===0,"cdSet('cdDepth',0)")}
+        ${lab('DONNÉES')}
+        ${btn('✈️ CA',metric==='ca',"cdSet('cdMetric','ca')")}${btn('💼 Commissions',metric==='com',"cdSet('cdMetric','com')")}${btn('✈️+💼 Les deux',metric==='both',"cdSet('cdMetric','both')")}
+      </div>`;
+  }
+  h+=`<div style="font-size:10px;color:#374151;margin-bottom:8px">Analyse <b>${D.Y}</b> comparée à <b>${D.cols.slice(1).join(', ')}</b> (profondeur N-${D.d}${(!STAT.cdDepthAll&&(STAT.cdDepth||STAT.evolDepth||3)>D.d)?' — limitée par l\'historique disponible':''}) · évolution ${_CD_GL[g]}${D.cap<12?` · <b>mêmes mois Jan–${SMOIS[D.cap-1]}</b> sur toutes les années`:''}${STAT.selectedClients&&STAT.selectedClients.length?' · 🎯 filtre client actif (le CA est filtré, pas les commissions SUP COM)':''}.</div>`;
+  const kpi=(l,v,sub,col)=>`<div style="flex:1;min-width:160px;border:1px solid #e5e7eb;border-top:3px solid #${col};border-radius:6px;padding:8px 10px;background:var(--surface,#fff)"><div style="font-size:9px;color:#6b7280;text-transform:uppercase;font-weight:700">${l}</div><div style="font-size:15px;font-weight:900;color:#111827;font-family:monospace">${v}</div><div style="font-size:9px;color:#6b7280;margin-top:2px;line-height:1.5">${sub}</div></div>`;
+  const evl=(evo)=>D.cols.slice(1).map((y,i)=>`vs ${y} : <b style="color:#${_cdEvoCol(evo[i])}">${_cdEvoTxt(evo[i])}</b>`).join('<br>');
+  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">`;
+  if(showCA) h+=kpi('✈️ CA '+D.Y,_rFM(D.ca.tot[0]),evl(D.ca.evo)+(D.cagrCA!==null?`<br>TCAM : <b>${(D.cagrCA>=0?'+':'')+D.cagrCA.toFixed(1).replace('.',',')} %</b>`:''),'2563eb');
+  if(showCom) h+=kpi('💼 Commissions '+D.Y,_rFM(D.com.tot[0]),evl(D.com.evo),'047857');
+  if(showCom&&showCA&&D.rateTot[0]!=null) h+=kpi('📊 Taux com./CA '+D.Y,D.rateTot[0].toFixed(2).replace('.',',')+' %',D.cols.slice(1).map((y,i)=>`${y} : ${D.rateTot[i+1]==null?'—':D.rateTot[i+1].toFixed(2).replace('.',',')+' %'}`).join('<br>'),'7c3aed');
+  if(showCA&&D.best) h+=kpi('Meilleure période '+D.Y,E(D.best.label),_rFM(D.best.vals[0]),'b45309');
+  h+=`</div>`;
+  const ins=_cdInsights(D);
+  if(ins.length) h+=`<div style="font-size:10px;color:#1f2937;margin-bottom:6px;line-height:1.55">${ins.map(t=>'• '+E(t)).join('<br>')}</div>`;
+  if(showCA){
+    h+=`<div style="overflow-x:auto;margin-top:6px">${_cdChartSvg(D,D.ca,'CA par période (DA) — '+selTxt)}</div>`;
+    h+=_cdTblHtml(D,D.ca,'✈️ CA PAR PÉRIODE — évolution '+_CD_GL[g]+' (DA)','#0d9488');
+    h+=_cdSymHtml(D,'ca','caEvo','✈️ CA PAR COMPAGNIE — '+D.Y+' vs N-x','#0d9488');
+  }
+  if(showCom){
+    h+=`<div style="overflow-x:auto;margin-top:10px">${_cdChartSvg(D,D.com,'Commissions par période (DA) — '+selTxt)}</div>`;
+    h+=_cdTblHtml(D,D.com,'💼 COMMISSIONS PAR PÉRIODE — évolution '+_CD_GL[g]+' (DA)','#d97706');
+    h+=_cdSymHtml(D,'com','comEvo','💼 COMMISSIONS PAR COMPAGNIE — '+D.Y+' vs N-x','#d97706');
+    if(showCA) h+=_cdRateHtml(D);
+  }
+  if(showCom===false&&metric!=='ca'&&!D.hasCom) h+=`<div style="font-size:10px;color:#9a3412;margin-top:8px">ℹ️ Aucune commission (feuille SUP COM) pour cette sélection.</div>`;
+  return h;
+}
+function _cdBoxHtml(){
+  try{
+    if(!_commSelSyms().length) return '';
+    const inner=_cdInner(false); if(!inner) return '';
+    return `<div id="cd-box" style="border:1.5px solid #6ee7b7;border-radius:10px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(16,185,129,.05),transparent)">${inner}</div>`;
+  }catch(e){ console.warn('Détail compagnie :',e); return ''; }
+}
+function cdRefresh(){ const b=document.getElementById('cd-box'); if(b) b.innerHTML=_cdInner(false); }
+function cdSet(k,v){
+  if(k==='cdDepth'){ if(!v){ STAT.cdDepthAll=true; } else { STAT.cdDepthAll=false; STAT.cdDepth=v; } }
+  else STAT[k]=v;
+  cdRefresh();
+}
+function printCompDetail(){
+  let D; try{ D=_cdModel(); }catch(e){ D=null; }
+  if(!D){ alert('⚠ Sélectionnez au moins une compagnie (puces compagnie de la barre latérale ou clic sur une part du graphique).'); return; }
+  const selTxt=D.syms.join(' + ');
+  const sub=`${typeof sPeriodLabel==='function'?sPeriodLabel():''} · Analyse ${D.Y} vs N-${D.d} · évolution ${_CD_GL[D.g]} · ${new Date().toLocaleDateString('fr-FR')}`;
+  _statPrintWin('Détail compagnie — '+selTxt,`<h1>📈 Détail compagnie — ${_redEsc(selTxt)}</h1><div class="sub">${_redEsc(sub)}</div>`+_cdInner(true),true);
+}
+
+/* v111 — Contenu Word « détail compagnie » partagé : rapport dédié ET rapport Word global (section 6.9).
+   A = adaptateur d'écriture : {W,SZ,heading(t,l),para(t,color,bold,size),bullet(t,c),tc,tr,tbl,spacer,img(svg,descr,wCm,hCm)->Promise<xml>,numTitle(i,t)} */
+function _cdAllTotals(){
+  const o=STAT.comp; let ca=0,com=0;
+  try{ STAT.comp='ALL'; const m=sCAByCompany(true); m.forEach(v=>{ ca+=v; }); }catch(e){ ca=0; } finally{ STAT.comp=o; }
+  try{ com=comRawFiltered(undefined,true).reduce((t,r)=>t+r.credit,0); }catch(e){ com=0; }
+  return {ca,com};
+}
+async function _cdWordBlocks(D,A){
+  const metric=STAT.cdMetric||'both', showCA=metric!=='com', showCom=D.hasCom&&metric!=='ca';
+  const W=A.W, SZ=A.SZ, g=D.g, bp=[];
+  const colsW=ps=>{const t=ps.reduce((a,b)=>a+b,0);const w=ps.map(p=>Math.floor(W*p/t));w[w.length-1]+=W-w.reduce((a,b)=>a+b,0);return w;};
+  const hdr=(arr,w)=>A.tr(...arr.map((t,i)=>A.tc(String(t),'1e40af',true,'ffffff',w[i],SZ,i?'right':'left')));
+  const row=(arr,w,colr,bold)=>A.tr(...arr.map((t,i)=>A.tc(String(t),bold?'dbeafe':null,i===0||!!bold,(colr&&colr[i])||'111827',w[i],SZ,i?'right':'left')));
+  const valTbl=(head,rows,tot)=>{
+    const n=D.cols.length, w=colsW([22,...Array(n).fill(78/n)]);
+    const t=[hdr([head,...D.cols],w)];
+    rows.forEach(r=>t.push(row([r.label,...r.vals.map(v=>v?_cdNf(v):'—')],w)));
+    if(tot) t.push(row(['TOTAL',...tot.map(v=>_cdNf(v))],w,null,true));
+    return A.tbl(t,W);
+  };
+  const evoTbl=(head,rows,tot)=>{
+    const k=D.cols.length-1, w=colsW([22,...Array(k).fill(78/k)]);
+    const t=[hdr([head,...D.cols.slice(1).map(y=>'vs '+y)],w)];
+    const mk=(lab,evo,bold)=>t.push(row([lab,...evo.map(_cdEvoTxt)],w,[null,...evo.map(_cdEvoCol)],bold));
+    rows.forEach(r=>mk(r.label,r.evo)); if(tot) mk('TOTAL',tot,true);
+    return A.tbl(t,W);
+  };
+  let n=0; const H=t=>bp.push(A.heading(A.numTitle(++n,t),2));
+  H('Indicateurs clés');
+  const kr=[]; if(showCA) kr.push({label:'Chiffre d\'affaires',vals:D.ca.tot,evo:D.ca.evo});
+  if(showCom) kr.push({label:'Commissions',vals:D.com.tot,evo:D.com.evo});
+  bp.push(valTbl('Indicateur',kr,null)); bp.push(A.spacer()); bp.push(evoTbl('Évolution '+D.Y,kr,null));
+  if(showCA&&showCom){
+    const w=colsW([22,...Array(D.cols.length).fill(78/D.cols.length)]);
+    bp.push(A.spacer());
+    bp.push(A.tbl([hdr(['Taux com./CA',...D.cols],w),row(['Taux réel',...D.rateTot.map(v=>v==null?'—':v.toFixed(2).replace('.',',')+' %')],w)],W));
+  }
+  _cdInsights(D).forEach(t=>bp.push(A.bullet(t,'111827')));
+  const sect=async(B,label)=>{
+    H(label+' par période — évolution '+_CD_GL[g]+' (période la plus récente en premier)');
+    const RV=B.rows.slice().reverse();
+    bp.push(valTbl('Période',RV,B.tot)); bp.push(A.spacer()); bp.push(evoTbl('Évol. '+D.Y,RV,B.evo));
+    const svg=_cdChartSvg(D,B,label+' par période (DA)');
+    if(svg){ const x=await A.img(svg,label+' par période',16,16*270/760); if(x) bp.push(x); }
+  };
+  if(showCA&&D.ca.rows.length) await sect(D.ca,'Chiffre d\'affaires');
+  if(showCom&&D.com.rows.length) await sect(D.com,'Commissions');
+  if(showCA&&showCom&&D.rate.length){
+    H('Taux réel commission / CA par période');
+    const w=colsW([20,...Array(D.cols.length).fill(60/D.cols.length),20]);
+    const t=[hdr(['Période',...D.cols,'Δ vs '+D.cols[1]],w)];
+    D.rate.slice().reverse().forEach(r=>{ const c=r.vals[0],p=r.vals[1]; const x=(c==null||p==null)?null:c-p;
+      t.push(row([r.label,...r.vals.map(v=>v==null?'—':v.toFixed(2).replace('.',',')+' %'),x==null?'—':(x>=0?'+':'')+x.toFixed(2).replace('.',',')+' pt'],w,[null,...r.vals.map(()=>null),x==null?'9ca3af':(x>0?'059669':(x<0?'dc2626':'6b7280'))])); });
+    bp.push(A.tbl(t,W));
+  }
+  if(D.bySym.length>=1){
+    const mkSym=(key,evoKey,label)=>{
+      const rows=D.bySym.filter(o=>o[key].some(v=>v>0)); if(!rows.length) return;
+      H(label+' par compagnie — '+D.Y+' vs N-x');
+      const tot=D.cols.map((y,i)=>rows.reduce((a,o)=>a+o[key][i],0));
+      bp.push(valTbl('Compagnie',rows.map(o=>({label:o.sym,vals:o[key]})),tot)); bp.push(A.spacer());
+      bp.push(evoTbl('Évol. '+D.Y,rows.map(o=>({label:o.sym,evo:o[evoKey]})),tot.slice(1).map(v=>_cdEvo(tot[0],v))));
+      const G=key==='ca'?D.gCA:D.gCom, gb=(G&&G[0]>0)?G[0]:0, multi=rows.length>1, pf=(v,b)=>b>0?(v/b*100).toFixed(1).replace('.',',')+' %':'—';
+      const pw=multi?colsW([40,30,30]):colsW([50,50]);
+      const pt=[hdr(multi?['Compagnie','Part globale '+D.Y,'Part sélection '+D.Y]:['Compagnie','Part globale '+D.Y],pw)];
+      rows.forEach(o=>pt.push(row(multi?[o.sym,pf(o[key][0],gb),pf(o[key][0],tot[0])]:[o.sym,pf(o[key][0],gb)],pw)));
+      if(multi) pt.push(row(['TOTAL SÉLECTION',pf(tot[0],gb),'100 %'],pw,null,true));
+      bp.push(A.spacer()); bp.push(A.para('Part globale = part dans le total de toutes les compagnies'+(gb>0?' ('+_cdNf(gb)+' DA)':'')+(multi?' · part sélection = part dans le total des compagnies sélectionnées.':'.'),'6b7280',false,16)); bp.push(A.tbl(pt,W));
+    };
+    if(showCA) mkSym('ca','caEvo','CA'); if(showCom) mkSym('com','comEvo','Commissions');
+  }
+  return bp;
+}
+
+async function exportRapportCompagnieDetail(){
+  try{
+    const D=_cdModel();
+    if(!D){ alert('⚠ Sélectionnez au moins une compagnie (puces compagnie de la barre latérale ou clic sur une part du graphique).'); return; }
+    const W=9350, SZ=14, g=D.g, selTxt=D.syms.join(' + ');
+    const imgRel=[]; let ridN=100; const idc={n:1000};
+    const A={W,SZ,heading:_fwHeading,para:_fwPara,bullet:_fwBullet,tc:_fwTc,tr:_fwTr,tbl:_fwTable,spacer:()=>_fwSpacer(80),
+      numTitle:(i,t)=>i+'. '+t,
+      img:async(svg,descr,w,h)=>{ const png=await _fwSvgToPng(svg,760,270,descr); if(!png) return ''; const rId='rId'+(ridN++); imgRel.push({rId,pngB64:png}); return _fwImgBlock(rId,w,h,descr,idc); }};
+    const bp=[];
+    bp.push(_fwHeading('RAPPORT DÉTAILLÉ — '+selTxt,1));
+    bp.push(_fwPara(`Analyse ${D.Y} comparée à ${D.cols.slice(1).join(', ')} (profondeur N-${D.d}) · évolution ${_CD_GL[g]} · ${typeof sPeriodLabel==='function'?sPeriodLabel():''}${D.cap<12?' · mêmes mois Jan–'+SMOIS[D.cap-1]+' sur toutes les années':''}`,'6b7280',false,18));
+    bp.push(_fwPara(`Filtres actifs : ${STAT.type==='all'?'tous comptes':'compte '+STAT.type} · NDC : ${STAT.ndc||'all'} · redressements : ${STAT.redMode||'all'}${STAT.selectedClients&&STAT.selectedClients.length?' · '+STAT.selectedClients.length+' client(s) filtré(s) (CA seulement)':''}. Montants en DA.`,'6b7280',false,16));
+    const blocks=await _cdWordBlocks(D,A); blocks.forEach(x=>bp.push(x));
+    try{ bp.push(..._redWordBlock(_redHFw(),redScopeData({syms:D.syms},null),{num:(blocks.filter(x=>0).length+8)+'.',kind:'comp',W:W,sz:SZ,hasRef:true,refName:'de la compagnie'})); }catch(e){ console.warn('Redressements :',e); }
+    bp.push(_fwSpacer(200));
+    bp.push(_fwPara('FWT Comptabilité — Rapport détaillé compagnie (Word) — usage interne — '+new Date().toLocaleString('fr-FR')+' — © boua.kar','9ca3af',false,16));
+    const blob=await _fwBuildDocx('★ FWT — RAPPORT DÉTAILLÉ : '+selTxt,bp,imgRel);
+    const dts=new Date().toISOString().slice(0,10);
+    _fwSaveDocx(blob,`RapportCompagnie_${D.syms.join('-').replace(/[^A-Za-z0-9_-]/g,'')}_${D.Y}_vs_N-${D.d}_${g}_${dts}.docx`);
+    if(typeof MSG==='function') MSG('ok','📄 Rapport détaillé compagnie généré.',4000);
+  }catch(e){ console.error('exportRapportCompagnieDetail:',e); alert('⚠ Erreur lors de la génération : '+(e&&e.message?e.message:e)); }
+}
+
+/* v112 — SKIN PRO du module STAT : style + densité mémorisés (localStorage, protégé) */
+(function(){
+  function get(k,d){ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function apply(){
+    const m=document.getElementById('module-stat'); if(!m) return;
+    const sk=get('fwt_stat_skin','pro'), de=get('fwt_stat_dens','comfort');
+    m.classList.toggle('skin-pro',sk==='pro'); m.classList.toggle('skin-compact',de==='compact');
+    const b1=document.getElementById('stat-skin-btn'), b2=document.getElementById('stat-dens-btn');
+    if(b1) b1.textContent=sk==='pro'?'🎨 Style Pro':'🎨 Style Classique';
+    if(b2) b2.textContent=de==='compact'?'↕ Compact':'↕ Confort';
+  }
+  window.statSkinToggle=function(){ set('fwt_stat_skin',get('fwt_stat_skin','pro')==='pro'?'classic':'pro'); apply(); };
+  window.statDensToggle=function(){ set('fwt_stat_dens',get('fwt_stat_dens','comfort')==='compact'?'comfort':'compact'); apply(); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+})();
+
 function sSetRedMode(v,btn){
   STAT.redMode=v;
   document.querySelectorAll('.stat-red-btn').forEach(b=>b.classList.remove('on'));
@@ -18144,6 +19113,7 @@ function sSetRedMode(v,btn){
 /* ══ ANALYSE ═════════════════════════════════════════════════════════ */
 function statAnalyze(){
   try{sRedImpactUpdate();}catch(e){}
+  try{sBuildCommChips();}catch(e){}
   const btn=document.getElementById('stat-run-btn');
   btn.disabled=true;btn.textContent='⏳';
   setTimeout(()=>{
@@ -19335,11 +20305,16 @@ function _ecEvoTxt(v,p){
 function ecModel(g,nx){
   g=g||STAT.ecGran||'trim'; nx=nx||STAT.ecNx||1;
   const caMap=new Map(), comMap=new Map(), keySet=new Set(), years=new Set();
+  // v103 — PRINCIPE « MÊMES PÉRIODES » : année la plus récente incomplète (ex. arrêtée à septembre) → TOUTES les années sont
+  // analysées sur les mêmes mois (jan–sep). Annulé uniquement si tous les mois sont cochés manuellement (_ytdMonth → 12).
+  let _mxY=0; (STAT.raw||[]).forEach(r=>{ if(r.year&&r.year>_mxY) _mxY=r.year; }); _comRawRed().forEach(r=>{ if(r.year&&r.year>_mxY) _mxY=r.year; });
+  const cap=_mxY?_ytdMonth(_mxY):12;
   (STAT.raw||[]).forEach(r=>{
     let y=r.year,m=r.month;
     if(!m&&r.folio>=1&&r.folio<=12){m=r.folio;y=y||STAT.year;}
     if(!y||!m) return;
     years.add(y);
+    if(cap<12&&m>cap) return;
     const sym=sNDCSym(r)||(r.journal?'AUT':null); if(!sym) return;
     if(!_ecBase(r,sym)) return;
     const k=_ecPerKey(y,m,g); keySet.add(k);
@@ -19349,6 +20324,7 @@ function ecModel(g,nx){
   _comRawRed().forEach(r=>{
     if(!r.year||!r.month||!r.sym) return;
     years.add(r.year);
+    if(cap<12&&r.month>cap) return;
     if(!sCompMatch(r.sym)) return;
     const k=_ecPerKey(r.year,r.month,g); keySet.add(k);
     let mm=comMap.get(r.sym); if(!mm){mm=new Map();comMap.set(r.sym,mm);}
@@ -19356,9 +20332,24 @@ function ecModel(g,nx){
   });
   const keys=[...keySet].sort();
   const colTot=map=>keys.map(k=>{let s=0;map.forEach(mm=>{s+=mm.get(k)||0;});return s;});
-  return {g,nx,keys,caMap,comMap,caTot:colTot(caMap),comTot:colTot(comMap),years:[...years].sort()};
+  return {g,nx,keys,caMap,comMap,caTot:colTot(caMap),comTot:colTot(comMap),years:[...years].sort(),cap};
 }
-function _ecVisible(M,yf){ return (!yf||yf==='all')?M.keys:M.keys.filter(k=>k.startsWith(String(yf))); }
+/* v102 — Évolution des compagnies : la profondeur N-x (réglable ici ou dans la barre latérale) limite les périodes affichées
+   à la dernière année des données et aux N-x précédentes ; « Tout » = tout l'historique ; une année précise = cette année seule. */
+function _ecVisible(M,yf){
+  if(yf&&yf!=='all') return M.keys.filter(k=>k.startsWith(String(yf)));
+  if(STAT.ecDepthAll) return M.keys;
+  const ys=(M.years||[]).map(Number).filter(Boolean), mx=ys.length?Math.max(...ys):0;
+  const depth=Math.max(1,STAT.evolDepth||3);
+  return mx?M.keys.filter(k=>parseInt(k.slice(0,4),10)>=mx-depth):M.keys;
+}
+function sEcDepth(n){
+  if(!n){ STAT.ecDepthAll=true; }
+  else{
+    STAT.ecDepthAll=false; STAT.evolDepth=n;
+    const sel=document.getElementById('stat-depth-sel'); if(sel) sel.value=String(n);   // synchronise le réglage de la barre latérale
+  }
+}
 // Tableau par compagnie (CA ou commission) : valeur / évol. vs période précédente / évol. vs même période N-x
 function ecTableHTML(M,map,tots,visKeys,title,color){
   const g=M.g, nx=M.nx, idx=new Map(M.keys.map((k,i)=>[k,i]));
@@ -19407,6 +20398,10 @@ function sEvolCie(c){
     <select onchange="STAT.ecYear=this.value;${rr}" style="font-size:10px;padding:3px 6px;border:1px solid var(--bo);border-radius:5px;background:var(--bg2)">
       <option value="all"${yf==='all'?' selected':''}>Toutes</option>${M.years.map(y=>`<option value="${y}"${String(y)===String(yf)?' selected':''}>${y}</option>`).join('')}
     </select>
+    <span style="font-size:9px;font-weight:800;color:var(--txt3);margin-left:10px" title="Nombre d'années affichées : dernière année + N-x précédentes (s'applique quand ANNÉE = Toutes)">PROFONDEUR</span>
+    ${[1,2,3,4,5].map(n=>btn('N-'+n,(!STAT.ecDepthAll&&(STAT.evolDepth||3)===n)?n:0,n,'sEcDepth('+n+');'+rr)).join('')}${btn('Tout',STAT.ecDepthAll?1:0,1,'sEcDepth(0);'+rr)}
+    <span style="font-size:9px;color:var(--txt3)">${(yf==='all'&&keys.length)?('années '+Math.min(...keys.map(k=>+k.slice(0,4)))+'–'+Math.max(...keys.map(k=>+k.slice(0,4)))):''}</span>
+    ${M.cap<12?`<span style="font-size:9px;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:1px 7px" title="Année en cours incomplète : toutes les années sont comparées sur les mêmes mois. Cochez manuellement tous les mois pour annuler.">📅 même période : janv.–${SMOIS[M.cap-1]} pour toutes les années</span>`:''}
     <span style="font-size:9px;font-weight:800;color:var(--txt3);margin-left:10px" title="Comparaison à la MÊME période, x années plus tôt">VS MÊME PÉRIODE</span>
     ${[1,2,3,4].map(n=>btn('N-'+n,nx,n,'STAT.ecNx='+n+';'+rr)).join('')}
     <button class="stat-topmode-btn" style="margin-left:auto" onclick="printEvolCie()">🖨️ Imprimer</button></div>`;
@@ -19426,11 +20421,11 @@ function sEvolCie(c){
     </div>
     ${STAT.selectedClients&&STAT.selectedClients.length?'<div class="stat-drill-hint" style="color:#1d4ed8;margin-bottom:6px">🎯 Filtre client actif : le CA est filtré, les commissions (feuille SUP COM) ne le sont pas.</div>':''}
     <div style="font-size:11px;font-weight:800;color:var(--txt2);margin:6px 0">Synthèse par période <span style="font-weight:600;color:var(--txt3)">· chaque valeur : évol. vs période précédente et vs même période N-${nx}</span></div>
-    ${ecSummaryHTML(M,keys)}`;
+    ${ecSummaryHTML(M,keys.slice().reverse())}`;
   if(metric!=='com') html+=`<div style="overflow-x:auto;margin-top:10px">${_ecBars(keys.map(k=>k),keys.map(k=>M.caTot[idx.get(k)]),g,'#0d9488','CA par période (DA)')}</div>`;
   if(metric!=='ca')  html+=`<div style="overflow-x:auto;margin-top:6px">${_ecBars(keys.map(k=>k),keys.map(k=>M.comTot[idx.get(k)]),g,'#d97706','Commissions par période (DA)')}</div>`;
-  if(metric!=='com') html+=ecTableHTML(M,M.caMap,M.caTot,keys,'✈️ CA PAR COMPAGNIE — évolution '+gl,'#0d9488');
-  if(metric!=='ca')  html+=ecTableHTML(M,M.comMap,M.comTot,keys,'💼 COMMISSIONS PAR COMPAGNIE — évolution '+gl,'#d97706');
+  if(metric!=='com') html+=ecTableHTML(M,M.caMap,M.caTot,keys.slice().reverse(),'✈️ CA PAR COMPAGNIE — évolution '+gl,'#0d9488');
+  if(metric!=='ca')  html+=ecTableHTML(M,M.comMap,M.comTot,keys.slice().reverse(),'💼 COMMISSIONS PAR COMPAGNIE — évolution '+gl,'#d97706');
   c.innerHTML=html+'</div>';
 }
 function _ecBars(keys,vals,g,color,title){
@@ -19469,9 +20464,9 @@ function printEvolCie(){
   const M=ecModel(g,nx), keys=_ecVisible(M,yf);
   if(!keys.length){alert('❌ Aucune donnée pour cette sélection');return;}
   const gl={mois:'mensuelle',trim:'trimestrielle',sem:'semestrielle',annee:'annuelle'}[g];
-  let h=`<h1>📈 Évolution Compagnies & Commissions — ${gl}</h1><div class="sub">Année : ${yf==='all'?'toutes':yf} · comparaison vs période précédente et vs même période N-${nx} · ${typeof sPeriodLabel==='function'?sPeriodLabel():''}</div>`+ecSummaryHTML(M,keys);
-  if(metric!=='com') h+=ecTableHTML(M,M.caMap,M.caTot,keys,'✈️ CA PAR COMPAGNIE','#0d9488');
-  if(metric!=='ca')  h+=ecTableHTML(M,M.comMap,M.comTot,keys,'💼 COMMISSIONS PAR COMPAGNIE','#d97706');
+  let h=`<h1>📈 Évolution Compagnies & Commissions — ${gl}</h1><div class="sub">Année : ${yf==='all'?'toutes':yf} · comparaison vs période précédente et vs même période N-${nx} · ${typeof sPeriodLabel==='function'?sPeriodLabel():''}</div>`+ecSummaryHTML(M,keys.slice().reverse());
+  if(metric!=='com') h+=ecTableHTML(M,M.caMap,M.caTot,keys.slice().reverse(),'✈️ CA PAR COMPAGNIE','#0d9488');
+  if(metric!=='ca')  h+=ecTableHTML(M,M.comMap,M.comTot,keys.slice().reverse(),'💼 COMMISSIONS PAR COMPAGNIE','#d97706');
   _statPrintWin('Évolution Compagnies & Commissions',h,true);
 }
 
@@ -20359,9 +21354,14 @@ function sQuinzaineCommission(c){
   const depth=STAT.evolDepth||3;
   const SMOIS2=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
   const qmap=new Map();
+  const _spQ=_comYearsSpan();
+  const _capQ=_spQ?_ytdMonth(_spQ.max):12;     // v103 : mêmes mois pour toutes les années (annulé si tous les mois sont cochés manuellement)
+  // v101 : profondeur N-x → quinzaines de la dernière année des données et des N-x précédentes (plus depuis le début des données)
   _comRawRed().forEach(r=>{
     if(!sCompMatch(r.sym)) return;
     if(!r.date||!r.year||!r.month) return;
+    if(_spQ&&r.year<_spQ.min) return;
+    if(_capQ<12&&r.month>_capQ) return;
     const q=_dateQ(r.date);
     const k=`${r.year}-${String(r.month).padStart(2,'0')}-Q${q}`;
     if(!qmap.has(k)) qmap.set(k,{year:r.year,month:r.month,q,com:0,ops:0});
@@ -20386,6 +21386,7 @@ function sQuinzaineCommission(c){
   const totCOM=qkeys.reduce((s,k)=>s+(qmap.get(k)?.com||0),0);
   c.innerHTML=`<div style="height:100%;overflow-y:auto;padding:12px 16px">
     ${_commBanner('Quinzaine — Évolution des Commissions')}
+    ${_spQ?`<div style="font-size:9px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:4px 9px;margin-bottom:8px;font-weight:700">📅 Quinzaines des années <b>${_spQ.min}–${_spQ.max}</b> — profondeur <b>N-${_spQ.depth}</b> (réglage « Profondeur évolution » de la barre latérale).${_capQ<12?` Même période : janv.–${SMOIS[_capQ-1]} pour toutes les années.`:''}</div>`:''}
     <div style="overflow-x:auto"><table class="evol-ny-tbl">
       <thead><tr><th style="text-align:left;min-width:160px">QUINZAINE</th>
         <th class="r">COMMISSION</th><th class="r">vs Q préc.</th>
@@ -20408,6 +21409,7 @@ function _statUpdateCommModeBadge(){
   // Mettre aussi le vtab commission en surbrillance spéciale
   const vtabComm=document.querySelector('.stat-vtab[data-view="commission"]');
   if(vtabComm) vtabComm.style.outline=STAT.commissionMode?'2px solid #10b981':'';
+  try{sBuildCommChips();}catch(e){}   // v97 : filtre compagnie dans la barre du mode Commission
 }
 /* ── Toggle mode COMMISSION ── */
 function statToggleCommMode(){
@@ -20602,12 +21604,13 @@ function sComp(c){
   });
   const tot=[...cm.values()].reduce((s,v)=>s+v,0);
   if(!tot){c.innerHTML=`<div class="stat-empty"><div class="big">✈️</div><div class="msg">Aucune donnée</div></div>`;return;}
-  const compFilterNotice=(STAT.comp!=='ALL')?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">ℹ️ Ce graphique compare TOUTES les compagnies entre elles (part de marché réelle) — il ignore volontairement le filtre compagnie « ${sCompLabel()} » actif dans la barre latérale, qui reste lui appliqué partout ailleurs (classement, KPIs, etc.).</div>`:'';
+  const compFilterNotice=(STAT.comp!=='ALL')?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">🔎 Filtre compagnie actif : détail de <b>${sCompLabel()}</b> (la part reste exprimée sur le CA de toutes les compagnies). Cliquez TOUT dans la barre latérale pour revenir à toutes les compagnies.</div>`:'';
   const depth=STAT.evolDepth||3;
   const curYear=STAT.year||new Date().getFullYear();
   const sz=180,cx=90,cy=90,ro=78,ri=50;
   let a=-Math.PI/2,paths='';
-  const ents=[...cm.entries()].sort((a,b)=>b[1]-a[1]);
+  const _selOnly=(STAT.comp!=='ALL');                       // v108 : filtre compagnie actif → seules les compagnies filtrées sont listées
+  const ents=[...cm.entries()].filter(([k])=>!_selOnly||sCompMatch(k)).sort((a,b)=>b[1]-a[1]);   // (la PART reste exprimée sur le CA de TOUTES les compagnies)
 
   // ── Donut chart ──
   ents.forEach(([comp,val])=>{
@@ -20681,6 +21684,8 @@ function sComp(c){
   c.innerHTML=`<div style="height:100%;overflow-y:auto;padding:14px 18px">
     ${compFilterNotice}
     ${ytdNotice}
+    ${_compFicheHtml(tot)}
+    ${_cdBoxHtml()}
     <!-- Donut + légende -->
     <div class="stat-dw" style="padding:0 0 14px">
       <div class="stat-dt" style="display:flex;align-items:center;gap:8px">✈️ Répartition CA par Compagnie <span class="stat-cs" style="font-size:9px">Cliquez une part pour cross-filter</span>
@@ -20696,7 +21701,7 @@ function sComp(c){
         <div class="stat-leg">${legH}</div>
       </div>
     </div>
-    ${_top3CardCompagnies}
+    ${_selOnly?'':_top3CardCompagnies}
     <!-- Tableau évolution par compagnie -->
     <div>
       <div style="font-size:10px;font-weight:800;color:var(--sky-deep);letter-spacing:.5px;margin-bottom:6px">
@@ -20713,7 +21718,7 @@ function sComp(c){
           </tr></thead>
           <tbody>${compRows}</tbody>
           <tfoot><tr>
-            <td>TOTAL</td>
+            <td>${_selOnly?'TOTAL TOUTES CIES':'TOTAL'}</td>
             <td class="r m">${SFM(tot)}</td>
             <td class="r">100%</td>
             <td class="r">—</td>
@@ -20942,6 +21947,7 @@ function sCommComp(c){
       <td class="r m" style="font-weight:700;color:${t&&t>0?'#047857':'var(--txt4)'}">${t===null?'—':t.toFixed(2)+'%'}</td><td class="r m">${SFN(o.ops)}</td></tr>`;}).join('');
   c.innerHTML=`<div style="height:100%;overflow-y:auto;padding:12px 16px 24px">
     ${_commBanner('Répartition Commissions par Compagnie')}
+    ${_cdBoxHtml()}
     ${(STAT.comp!=='ALL')?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">ℹ️ Compare TOUTES les compagnies — ignore volontairement le filtre compagnie « ${sCompLabel()} » actif dans la barre latérale.</div>`:''}
     <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-bottom:12px">
       <svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${paths}
@@ -20955,7 +21961,7 @@ function sCommComp(c){
       <table class="stat-tbl" style="font-size:10px">
         <thead><tr><th>CIE</th><th class="r">COMMISSION</th><th class="r">CA</th><th class="r">TAUX</th><th class="r">OPS</th></tr></thead>
         <tbody>${rowsH}</tbody>
-        <tfoot><tr><td>TOTAL</td><td class="r">${SFM(tot)}</td><td class="r">${SFM([...caMap.values()].reduce((s,v)=>s+v,0))}</td><td class="r">—</td><td class="r">${SFN(agg.reduce((s,o)=>s+o.ops,0))}</td></tr></tfoot>
+        <tfoot><tr><td>TOTAL</td><td class="r">${SFM(tot)}</td><td class="r">${SFM(_caTotSel(caMap))}</td><td class="r">—</td><td class="r">${SFN(agg.reduce((s,o)=>s+o.ops,0))}</td></tr></tfoot>
       </table>
     </div>
   </div>`;
@@ -21061,7 +22067,7 @@ function sCommission(c){
   const caRefFor=sym=>sym==='NDC_FAC'?ndcFacCA:sym==='NDC_EBV'?ndcEbvCA:(caMap.get(sym)||0);
 
   const totCom=agg.reduce((s,o)=>s+o.total,0);
-  const totCA=[...caMap.values()].reduce((s,v)=>s+v,0); // CA portefeuille total (toutes Cies, NDC inclus)
+  const totCA=_caTotSel(caMap); // CA portefeuille total (toutes Cies, NDC inclus)
   const tauxGlobal=totCA>0?(totCom/totCA*100):0;
   const ndcFact=agg.find(o=>o.sym==='NDC_FAC');
   const sortedAgg=[...agg].sort((a,b)=>b.total-a.total);
@@ -21222,17 +22228,19 @@ function sCommission(c){
   // "PART" ci-dessous compare les compagnies entre elles et doit donc porter sur
   // TOUTES les compagnies, sinon filtrer sur une compagnie fait ressortir 100%.
   // 🔧 FIX v88 — même bug que celui déjà corrigé pour comAnalyze()/sComp().
-  const comRowsCur=comRawFiltered(undefined,true);
+  const comRowsAllCur=comRawFiltered(undefined,true);                          // toutes compagnies : sert UNIQUEMENT au dénominateur de la colonne PART
+  const comRowsCur=comRowsAllCur.filter(r=>sCompMatch(r.sym));                  // v98 : seules les compagnies filtrées sont analysées
   const comSymsMap=new Map();
   comRowsCur.forEach(r=>{ if(r.sym) comSymsMap.set(r.sym,(comSymsMap.get(r.sym)||0)+r.credit); });
   const comTotCur=_sComTotal(comRowsCur);
+  const comTotAll=_sComTotal(comRowsAllCur);
 
   // Données N-x : comRawFiltered(ny,true) décale l'année automatiquement, ignore
   // aussi le filtre compagnie pour rester cohérent avec la période courante.
   // On filtre aussi sur ytdM pour équité si l'année est partielle
   const nxComRows=Array.from({length:depthCom},(_,i)=>{
     const ny=curYear-(i+1);
-    const rows=comRawFiltered(ny,true).filter(r=>!isYtdPartial||!r.month||r.month<=ytdM);
+    const rows=comRawFiltered(ny,true).filter(r=>sCompMatch(r.sym)).filter(r=>!isYtdPartial||!r.month||r.month<=ytdM);
     const symMap=new Map();
     rows.forEach(r=>{ if(r.sym) symMap.set(r.sym,(symMap.get(r.sym)||0)+r.credit); });
     return {ny, rows, symMap, tot:_sComTotal(rows)};
@@ -21269,7 +22277,7 @@ function sCommission(c){
     comEvRows+=`<tr>
       <td><span class="sbdg" style="background:${col};color:#fff">${sym}</span></td>
       <td class="r" style="color:#047857;font-weight:800;font-size:10px">${SFM(comCur)}</td>
-      <td class="r" style="color:var(--txt3);font-size:9.5px">${comTotCur>0?(comCur/comTotCur*100).toFixed(1)+'%':'—'}</td>
+      <td class="r" style="color:var(--txt3);font-size:9.5px">${comTotAll>0?(comCur/comTotAll*100).toFixed(1)+'%':'—'}</td>
       <td class="r" style="font-weight:700;color:${taux!==null?(taux>tauxMean?'#047857':'#dc2626'):'var(--txt4)'}">${taux!==null?taux.toFixed(2)+'%':'—'}</td>
       <td class="r" style="font-size:9px;color:var(--txt4)">${bestMonthCom}</td>
       ${nxCells}
@@ -21399,10 +22407,13 @@ function sCommission(c){
   // 🔧 FIX v88 — bandeau d'info : ce module compare TOUTES les compagnies entre
   // elles (donut, taux réel) et ignore volontairement le filtre compagnie de la
   // barre latérale pour ce calcul — voir comAnalyze()/sCAByCompany(true).
-  const compFilterNoticeCom=(STAT.comp!=='ALL')?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">ℹ️ Ce module compare TOUTES les compagnies entre elles (donut, taux réel) — il ignore volontairement le filtre compagnie « ${sCompLabel()} » actif dans la barre latérale.</div>`:'';
+  const compFilterNoticeCom=(STAT.comp!=='ALL')?`<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#065f46;font-weight:700">🔎 Filtre compagnie actif : l'analyse ne porte que sur <b>${sCompLabel()}</b> (la colonne PART reste exprimée sur la commission totale). Cliquez TOUT pour revenir à toutes les compagnies.</div>`:'';
 
   c.innerHTML=`<div style="height:100%;overflow-y:auto;padding:12px 16px 24px">
     ${compFilterNoticeCom}
+    ${(()=>{const sp=STAT.allYears?_comYearsSpan():null;return sp?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">📅 Période globale limitée par la profondeur <b>N-${sp.depth}</b> : années <b>${sp.min}–${sp.max}</b> (réglage « Profondeur évolution » de la barre latérale).</div>`:'';})()}
+    ${_commFicheHtml()}
+    ${_cdBoxHtml()}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
       <span style="font-size:11px;font-weight:900;color:#047857;letter-spacing:.5px">💼 COMMISSIONS</span>
       <button class="stat-topmode-btn" onclick="printCommission()">🖨️ Imprimer</button>
@@ -22271,7 +23282,17 @@ function _mvRangeOf(periodType,sub){
    pour 2025, 2024… afin que la comparaison soit à périmètre identique.
    Tous les modules (Compagnie, sTL, sRank, sQuinzaine, sEvol) utilisent
    ces helpers au lieu de _sCAForPeriod(ny) sans plafond. ══════════════ */
+/* v98 — LOGIQUE DE PÉRIODE : par défaut (aucun mois coché, ou « Tous les mois »), année en cours incomplète →
+   N-x comparé sur les MÊMES mois (ex. 6 mois en cours = 6 mois N-x). Si l'utilisateur coche MANUELLEMENT
+   tous les mois, ce plafond est annulé : statistiques sur année complète. Tous les modules passent par
+   _ytdMonth() : retourner 12 ici désactive le plafond (et les bannières « comparaison YTD ») partout. */
+function _allMonthsManual(){
+  if(!STAT.folios||STAT.folios.size===0) return false;
+  const nb=(typeof document!=='undefined'&&document.querySelectorAll)?document.querySelectorAll('.stat-folio-btn').length:0;
+  return STAT.folios.size>=(nb||12);
+}
 function _ytdMonth(refYear){
+  if(_allMonthsManual()) return 12;
   const months=STAT.raw.filter(r=>_sBaseFilter(r)&&r.year===refYear&&r.month).map(r=>r.month);
   return months.length?Math.max(...months):12;
 }
@@ -22818,6 +23839,16 @@ function sRawFiltered(yearOverride, skipClientFilter, skipCompFilter){
    + agrégation par compagnie et par mois, et calcul du taux réel
    (commission / CA de la même compagnie sur la même période).
 ══════════════════════════════════════════════════════════════════════ */
+/* v100 — PÉRIODE GLOBALE (« Toutes périodes ») + PROFONDEUR N-x : la commission ne remonte plus jusqu'au début des
+   données ; elle couvre la dernière année des données et les N-x années précédentes (profondeur réglée dans la
+   barre latérale, N-3 par défaut). Hors période globale (ou avec une année précise : yearOverride), rien ne change. */
+function _comYearsSpan(){
+  let mx=0;
+  (STAT.comRaw||[]).forEach(r=>{ if(r.year&&r.year>mx) mx=r.year; });
+  if(!mx) return null;
+  const depth=Math.max(1,STAT.evolDepth||3);
+  return {min:mx-depth,max:mx,depth};
+}
 function comRawFiltered(yearOverride,skipCompFilter){
   let filterDateFrom=null, filterDateTo=null;
   if(STAT.periodMode==='date'&&STAT.singleDate){
@@ -22834,6 +23865,8 @@ function comRawFiltered(yearOverride,skipCompFilter){
   }
   const targetYear=yearOverride||(STAT.year||new Date().getFullYear());
   const useAllYears=!yearOverride&&STAT.allYears;
+  const _span=useAllYears?_comYearsSpan():null;
+  const _capG=_span?_ytdMonth(_span.max):12;       // v103 : période globale = mêmes mois pour toutes les années
   return _comRawRed().filter(r=>{
     // 🔧 FIX v88 — skipCompFilter : voir sRawFiltered plus haut, même principe.
     if(!skipCompFilter && !sCompMatch(r.sym)) return false; // chips compagnie partagées avec le CA
@@ -22843,7 +23876,8 @@ function comRawFiltered(yearOverride,skipCompFilter){
       // 🔧 FIX — ce filtre par mois manquait complètement : le commentaire l'annonçait
       // mais le code ne le faisait pas, donc sélectionner un seul mois affichait quand
       // même toute l'année (P2 = année complète au lieu du mois choisi, comparaison faussée).
-      if(!useAllYears&&r.year&&r.year!==targetYear) return false;
+      if(useAllYears){ if(_span&&r.year&&r.year<_span.min) return false; if(_capG<12&&r.month&&r.month>_capG) return false; }   // v100 profondeur N-x · v103 mêmes mois
+      else if(r.year&&r.year!==targetYear) return false;
       if(STAT.folios.size>0 && r.month && !STAT.folios.has(r.month)) return false;
     } else if((STAT.periodMode==='date'||STAT.periodMode==='range')&&filterDateFrom&&filterDateTo){
       if(!r.date||r.date<filterDateFrom||r.date>filterDateTo) return false;
@@ -22902,7 +23936,7 @@ function sCAByCompany(skipCompFilter){
 // fausse), exactement le même bug que celui déjà corrigé pour sComp() et pour
 // la sélection multi-clients du Classement.
 function comAnalyze(){
-  const rows=comRawFiltered(undefined,true);
+  const rows=comRawFiltered(undefined,false);   // v98 : filtre compagnie actif → seules les compagnies filtrées (agrégats, graphiques, vues)
   // Par compagnie
   const m=new Map();
   rows.forEach(r=>{
@@ -23114,6 +24148,8 @@ function sSetQuinzaine(v,btn){
 /* Mise à jour profondeur évolution */
 function sSetEvolDepth(v){
   STAT.evolDepth=parseInt(v)||3;
+  STAT.ecDepthAll=false;   // v102 : un réglage de profondeur explicite remplace « Tout » dans l'Évolution des compagnies
+  try{ if(document.querySelector('.ec-wrap')&&typeof sEvolCie==='function') sEvolCie(document.getElementById('stat-content')); }catch(e){}
 }
 /* ══════════════════════════════════════════════════════════════════════
    VUE QUINZAINE — Analyse par quinzaine (Q1=1-15, Q2=16-fin)
@@ -25547,6 +26583,7 @@ function sConfirmReportSections(){
 }
 
 async function exportRapportWord(){
+  try{ if(STAT.comRaw&&STAT.comRaw.length) comAnalyze(); }catch(e){}   // v99 : la partie Commission suit le filtre compagnie actuel
   if(!STAT.agg.length){alert('Aucune donnée analysée. Lancez une analyse d\'abord.');return;}
 
   // ── Sélection des sections (modale "📄 Rapport Word" → sOpenReportSectionModal) ──
@@ -25606,7 +26643,7 @@ async function exportRapportWord(){
 
     // Filtres actifs
     const typeStr=STAT.type==='411'?'Agences (411 uniquement)':STAT.type==='18'?'Inter-Unité (18xxx uniquement)':'Tous types (411 + 18xxx)';
-    const compStr=STAT.comp==='ALL'?'Toutes compagnies':`Compagnie : ${STAT.comp}`;
+    const compStr=STAT.comp==='ALL'?'Toutes compagnies':`Compagnie : ${sCompLabel()}`;
     const ndcStr=STAT.ndc==='ndc'?'NDC Facture (706012) uniquement':STAT.ndc==='ebv'?'NDC EBV (7081111) uniquement':STAT.ndc==='std'?'Hors NDC':'Tout (NDC Fac + EBV + Std)';
     const redStr=STAT.redMode==='excl'?'Hors Redressements (mot-clé RED exclu)':STAT.redMode==='only'?'Redressements uniquement (mot-clé RED)':'Tout (avec Redressements)';
     // 🎯 v64 — le filtre multi-clients/agences (v53+) n'apparaissait nulle part dans le
@@ -25794,6 +26831,10 @@ async function exportRapportWord(){
     // taux d'évolution d'une année sur l'autre. Réutilisé pour le Top 20
     // clients (section 2.3) et pour le classement des compagnies (section 6). ──
     const yearsMY=[...(STAT.availableYears||[STAT.year||new Date().getFullYear()])].sort((a,b)=>a-b);
+    // v99 — profondeur N-x (réglage « Profondeur ») pour la commission : N, N-1 … N-x seulement (et non plus depuis l'année la plus ancienne)
+    const _depthMY=Math.max(1,STAT.evolDepth||3);
+    const _baseYMY=(STAT.allYears?null:STAT.year)||yearsMY[yearsMY.length-1];
+    const yearsComMY=yearsMY.filter(y=>y<=_baseYMY&&y>=_baseYMY-_depthMY);
     const rawByYearMY=new Map(); // année -> Map(clé_client -> CA)
     yearsMY.forEach(y=>{
       const m=new Map();
@@ -25805,14 +26846,14 @@ async function exportRapportWord(){
     }
     const comByYearMY=new Map(); // année -> Map(compagnie -> commission)
     if(STAT.comAgg&&STAT.comAgg.length){
-      yearsMY.forEach(y=>{
+      yearsComMY.forEach(y=>{
         const m=new Map();
         comRawFiltered(y,true).forEach(r=>{ m.set(r.sym,(m.get(r.sym)||0)+r.credit); });
         comByYearMY.set(y,m);
       });
     }
     function comYearSeries(sym){
-      return yearsMY.map(y=>({year:y,total:(comByYearMY.get(y)||new Map()).get(sym)||0}));
+      return yearsComMY.map(y=>({year:y,total:(comByYearMY.get(y)||new Map()).get(sym)||0}));
     }
     // Construit une ligne de liste "2023: 12,5M DA · 2024: 15,2M DA (+21,6%) · ..."
     function yearSeriesLine(series){
@@ -27097,26 +28138,39 @@ ${rows.join('')}</w:tbl>`;
       bodyParts.push(separator());
       bodyParts.push(para(`${compArr.length} compagnie${compArr.length>1?'s':''} active${compArr.length>1?'s':''} identifiée${compArr.length>1?'s':''} dans la période analysée. ${leadComp?`La compagnie dominante est ${leadComp[0]} avec ${fmtPct(leadComp[1]/totCAPos*100)} du CA.`:''}`,0,'374151'));
       if(rIdPieComp) bodyParts.push(imgBlock(rIdPieComp,13,6.8,'pie_compagnies'));
-      // Tableau compagnies
+      // Tableau compagnies — v111 : filtre actif → PART GLOBALE (toutes compagnies) + PART SÉLECTION (si plusieurs)
+      const _cdAT=(STAT.comp!=='ALL')?_cdAllTotals():null, _gCA=(_cdAT&&_cdAT.ca>0)?_cdAT.ca:0, _multiC=compArr.length>1;
+      const _selTot=compArr.reduce((s,[,v])=>s+(v>0?v:0),0)||1;
+      const _fp=v=>fmtPct(v);
+      const _wC=_gCA?(_multiC?[1400,2400,1300,1300,600]:[1500,2800,1400,600]):[1500,2800,1200,700];
+      const _wA=9020-_wC.reduce((a,b)=>a+b,0);
       const compTblHdr=tableRow(
-        tc('COMPAGNIE','1e40af',true,'ffffff',1500,17),
-        tc('CA (DA)','1e40af',true,'ffffff',2800,17,'right'),
-        tc('PART %','1e40af',true,'ffffff',1200,17,'center'),
-        tc('RANG','1e40af',true,'ffffff',700,17,'center'),
-        tc('ANALYSE','1e40af',true,'ffffff',2820,17)
+        tc('COMPAGNIE','1e40af',true,'ffffff',_wC[0],17),
+        tc('CA (DA)','1e40af',true,'ffffff',_wC[1],17,'right'),
+        ...(_gCA?[tc('PART GLOBALE','1e40af',true,'ffffff',_wC[2],16,'center'),...(_multiC?[tc('PART SÉLECTION','1e40af',true,'ffffff',_wC[3],16,'center')]:[])]:[tc('PART %','1e40af',true,'ffffff',_wC[2],17,'center')]),
+        tc('RANG','1e40af',true,'ffffff',_wC[_wC.length-1],17,'center'),
+        tc('ANALYSE','1e40af',true,'ffffff',_wA,17)
       );
       const compRows=[compTblHdr];
       compArr.forEach(([nm,val],i)=>{
-        const pct=val/totCAPos*100;
-        const bg=i%2===0?'ffffff':'ffffff';
+        const pctS=val/totCAPos*100, pctG=_gCA?val/_gCA*100:pctS, pct=_gCA?pctG:pctS;
+        const bg='ffffff', cc=pct>30?'dc2626':pct>15?'d97706':'059669';
         compRows.push(tableRow(
-          tc(nm,bg,true,'374151',1500,17),
-          tc(fmtDAFull(val),bg,true,'1e40af',2800,17,'right'),
-          tc(fmtPct(pct),bg,true,pct>30?'dc2626':pct>15?'d97706':'059669',1200,17,'center'),
-          tc(String(i+1),bg,false,'6b7280',700,16,'center'),
-          tc(pct>40?'Position dominante — surveiller la dépendance':pct>20?'Contribuant majeur au CA':pct>10?'Contributeur secondaire important':'Contribution marginale',bg,false,'6b7280',2820,15)
+          tc(nm,bg,true,'374151',_wC[0],17),
+          tc(fmtDAFull(val),bg,true,'1e40af',_wC[1],17,'right'),
+          ...(_gCA?[tc(_fp(pctG),bg,true,cc,_wC[2],17,'center'),...(_multiC?[tc(_fp(val/_selTot*100),bg,true,'374151',_wC[3],17,'center')]:[])]:[tc(_fp(pctS),bg,true,cc,_wC[2],17,'center')]),
+          tc(String(i+1),bg,false,'6b7280',_wC[_wC.length-1],16,'center'),
+          tc(pct>40?'Position dominante — surveiller la dépendance':pct>20?'Contribuant majeur au CA':pct>10?'Contributeur secondaire important':'Contribution marginale',bg,false,'6b7280',_wA,15)
         ));
       });
+      if(_gCA) compRows.push(tableRow(
+        tc(_multiC?'TOTAL SÉLECTION':'TOTAL','374151',true,'ffffff',_wC[0],17),
+        tc(fmtDAFull(compArr.reduce((s,[,v])=>s+v,0)),'374151',true,'ffffff',_wC[1],17,'right'),
+        tc(_fp(compArr.reduce((s,[,v])=>s+v,0)/_gCA*100),'374151',true,'ffffff',_wC[2],17,'center'),
+        ...(_multiC?[tc('100 %','374151',true,'ffffff',_wC[3],17,'center')]:[]),
+        tc('','374151',true,'ffffff',_wC[_wC.length-1],17,'center'),
+        tc('Part globale = part dans le CA de toutes les compagnies ('+fmtDAFull(_gCA)+')','374151',false,'ffffff',_wA,14)
+      ));
       bodyParts.push(tableWrap(compRows,9020));
       bodyParts.push(para(`L'analyse par compagnie complète la lecture par client : elle permet d'identifier le degré de dépendance de FWT envers ses partenaires aériens en amont de la chaîne de valeur. ${leadComp&&leadComp[1]/totCAPos>0.5?`La position très dominante de ${leadComp[0]} (${fmtPct(leadComp[1]/totCA*100)} du CA) constitue un point de vigilance : toute modification des conditions commerciales (taux de commission, accords de distribution) avec cette compagnie aurait un impact direct et significatif sur la rentabilité de l'agence.`:`La répartition entre les ${compArr.length} compagnies actives apparaît raisonnablement équilibrée, limitant le risque de dépendance unilatérale à un partenaire aérien donné.`} Il est recommandé de croiser cette lecture par compagnie avec le classement client (section 2) afin d'identifier les comptes qui concentrent l'essentiel du volume sur la compagnie dominante.`,0,'374151'));
       // 🆕 Top 3 meilleurs mois / meilleures quinzaines (CA, toutes compagnies, période active)
@@ -27154,20 +28208,27 @@ ${rows.join('')}</w:tbl>`;
             bodyParts.push(para(title,0,'1e40af',true));
             bodyParts.push(tableWrap(rows,9020));
           };
-          const compYears=(map,title)=>{
-            const keys=Ma.keys.slice(-5); if(!keys.length||!map.size) return;
-            const w=Math.floor((9020-1520-1000)/keys.length), idx=new Map(Ma.keys.map((k,i)=>[k,i]));
-            const rows=[tableRow(tc('COMPAGNIE','1e40af',true,'ffffff',1520,16),...keys.map(k=>tc(k,'1e40af',true,'ffffff',w,16,'right')),tc('VS PRÉC.','1e40af',true,'ffffff',1000,16,'right'))];
+          const _MaAll=(()=>{ if(STAT.comp==='ALL') return null; const o=STAT.comp; try{ STAT.comp='ALL'; return ecModel('annee',_nx); }catch(e){ return null; } finally{ STAT.comp=o; } })();
+          const compYears=(map,title,isCom)=>{
+            const keys=Ma.keys.slice(-5).reverse(); if(!keys.length||!map.size) return;   // v111 : année la plus récente en premier
+            const lk=keys[0], idx=new Map(Ma.keys.map((k,i)=>[k,i]));
+            const gTot=(_MaAll&&_MaAll.keys.includes(lk))?(isCom?_MaAll.comTot:_MaAll.caTot)[_MaAll.keys.indexOf(lk)]:0;
+            let sTot=0; map.forEach(mm=>{ sTot+=mm.get(lk)||0; });
+            const multi=map.size>1, hasG=gTot>0, nP=(hasG?1:0)+((hasG&&multi)?1:0)+((!hasG&&multi)?0:0);
+            const pw=900, w=Math.floor((9020-1520-1000-nP*pw)/keys.length);
+            const pf=(v,b)=>b>0?fmtPct(v/b*100):'—';
+            const rows=[tableRow(tc('COMPAGNIE','1e40af',true,'ffffff',1520,16),...keys.map(k=>tc(k,'1e40af',true,'ffffff',w,16,'right')),tc('VS PRÉC.','1e40af',true,'ffffff',1000,16,'right'),...(hasG?[tc('PART GLOB. '+lk,'1e40af',true,'ffffff',pw,14,'right')]:[]),...((hasG&&multi)?[tc('PART SÉL. '+lk,'1e40af',true,'ffffff',pw,14,'right')]:[]))];
             [...map.entries()].map(([s,mm])=>({s,mm,tot:keys.reduce((a,k)=>a+(mm.get(k)||0),0)})).sort((a,b)=>b.tot-a.tot).forEach(r=>{
-              const lk=keys[keys.length-1], pk=idx.get(lk)>0?Ma.keys[idx.get(lk)-1]:null, e=_ev(r.mm.get(lk)||0,pk?(r.mm.get(pk)||0):0);
-              rows.push(tableRow(tc(r.s,'ffffff',true,'374151',1520,16),...keys.map(k=>tc(r.mm.get(k)?fmtDAFull(r.mm.get(k)):'—','ffffff',false,'111827',w,15,'right')),tc(e.txt,'ffffff',true,e.col,1000,16,'right')));
+              const pk=idx.get(lk)>0?Ma.keys[idx.get(lk)-1]:null, e=_ev(r.mm.get(lk)||0,pk?(r.mm.get(pk)||0):0), v=r.mm.get(lk)||0;
+              rows.push(tableRow(tc(r.s,'ffffff',true,'374151',1520,16),...keys.map(k=>tc(r.mm.get(k)?fmtDAFull(r.mm.get(k)):'—','ffffff',false,'111827',w,15,'right')),tc(e.txt,'ffffff',true,e.col,1000,16,'right'),...(hasG?[tc(pf(v,gTot),'ffffff',true,'374151',pw,15,'right')]:[]),...((hasG&&multi)?[tc(pf(v,sTot),'ffffff',true,'374151',pw,15,'right')]:[])));
             });
             bodyParts.push(para(title,0,'1e40af',true));
             bodyParts.push(tableWrap(rows,9020));
+            if(hasG) bodyParts.push(para('Part globale = part dans le total de toutes les compagnies sur '+lk+(multi?' · part sélection = part dans le total des compagnies sélectionnées.':'.'),0,'6b7280',false,15));
           };
           synth(Ma,8,'ÉVOLUTION ANNUELLE — CA ET COMMISSIONS');
-          compYears(Ma.caMap,'CA PAR COMPAGNIE — '+Ma.keys.slice(-5).join(' · '));
-          compYears(Ma.comMap,'COMMISSIONS PAR COMPAGNIE — '+Ma.keys.slice(-5).join(' · '));
+          compYears(Ma.caMap,'CA PAR COMPAGNIE — '+Ma.keys.slice(-5).reverse().join(' · '),false);
+          compYears(Ma.comMap,'COMMISSIONS PAR COMPAGNIE — '+Ma.keys.slice(-5).reverse().join(' · '),true);
           synth(ecModel('sem',_nx),6,'ÉVOLUTION SEMESTRIELLE (6 derniers semestres)');
           synth(ecModel('trim',_nx),8,'ÉVOLUTION TRIMESTRIELLE (8 derniers trimestres)');
           synth(ecModel('mois',_nx),12,'ÉVOLUTION MENSUELLE (12 derniers mois)');
@@ -27185,7 +28246,7 @@ ${rows.join('')}</w:tbl>`;
       const ndcEbvCAW=sRawFiltered(null,false,true).filter(r=>sNDCSym(r)==='NDC_EBV').reduce((s,r)=>s+r.debit,0);
       const caRefForW=sym=>sym==='NDC_FAC'?ndcFacCAW:sym==='NDC_EBV'?ndcEbvCAW:(caMapW.get(sym)||0);
       const totComW=STAT.comAgg.reduce((s,o)=>s+o.total,0);
-      const totCAW=[...caMapW.values()].reduce((s,v)=>s+v,0);
+      const totCAW=_caTotSel(caMapW);
       const tauxGlobalW=totCAW>0?totComW/totCAW*100:0;
       const sortedComW=[...STAT.comAgg].sort((a,b)=>b.total-a.total);
       const topComW=sortedComW.find(o=>o.sym!=='NDC_FAC'&&o.sym!=='NDC_EBV');
@@ -27193,6 +28254,16 @@ ${rows.join('')}</w:tbl>`;
 
       // ── 6.1 : Synthèse des commissions ──────────────────────────────────────
       bodyParts.push(heading('6. ANALYSE DES COMMISSIONS — PRODUIT NET DE L\'AGENCE',1));
+      if(STAT.allYears){   // v100 — période globale : limitée par la profondeur N-x
+      const _spW=_comYearsSpan();
+      if(_spW) bodyParts.push(para(`Période globale limitée par la profondeur N-${_spW.depth} : années ${_spW.min}–${_spW.max}.`,0,'1e3a8a',true,18));
+    }
+    if(STAT.comp!=='ALL'){   // v99 — filtre compagnie actif : seules les compagnies filtrées sont analysées
+        try{
+          const _totAllW=comRawFiltered(undefined,true).reduce((t,r)=>t+r.credit,0), _totSelW=STAT.comAgg.reduce((t,o)=>t+o.total,0);
+          bodyParts.push(para(`Filtre compagnie actif : toute cette section ne porte que sur ${sCompLabel()}`+(_totAllW>0?` — soit ${(_totSelW/_totAllW*100).toFixed(1)} % de la commission totale de l'agence (toutes compagnies).`:'.'),0,'065f46',true,18));
+        }catch(e){}
+      }
       bodyParts.push(separator());
       bodyParts.push(para('6.1  VUE D\'ENSEMBLE',0,'065f46',true));
       bodyParts.push(para(`Au-delà du chiffre d'affaires facturé aux clients, le produit réel de l'agence est la commission retenue à la source par les compagnies aériennes (comptes 706/708, feuille "SUP COM"). Sur la période analysée, la commission totale s'élève à ${fmtDAFull(totComW)}, pour un CA de référence de ${fmtDAFull(totCAW)}, soit un taux de commission réel moyen de ${tauxGlobalW.toFixed(2)}% sur ${totOpsComW} opérations.${topComW?` La compagnie ${topComW.sym} est la première contributrice avec ${fmtDAFull(topComW.total)} de commission (${totComW>0?(topComW.total/totComW*100).toFixed(1):'—'}% du total).`:''}`,0,'374151'));
@@ -27219,12 +28290,17 @@ ${rows.join('')}</w:tbl>`;
 
       // ── 6.4 : Tableau détaillé commission par compagnie ────────────────────
       bodyParts.push(para('6.4  TABLEAU DÉTAILLÉ — COMMISSION × COMPAGNIE',0,'065f46',true));
+      const _cdAT2=(STAT.comp!=='ALL')?_cdAllTotals():null, _gCom=(_cdAT2&&_cdAT2.com>0)?_cdAT2.com:0, _multiK=sortedComW.length>1;
+      const _wK=_gCom?(_multiK?[1400,2000,2000,1100,1100,1100]:[1500,2200,2200,1200,1200]):[1650,2500,2500,1470];
+      const _wO=9020-_wK.reduce((a,b)=>a+b,0);
+      const _fk=v=>fmtPct(v);
       const comTblHdr=tableRow(
-        tc('COMPAGNIE','047857',true,'ffffff',1650,17),
-        tc('COMMISSION (DA)','047857',true,'ffffff',2500,17,'right'),
-        tc('CA REF (DA)','047857',true,'ffffff',2500,17,'right'),
-        tc('TAUX RÉEL','047857',true,'ffffff',1470,17,'center'),
-        tc('OPS','047857',true,'ffffff',900,17,'center')
+        tc('COMPAGNIE','047857',true,'ffffff',_wK[0],17),
+        tc('COMMISSION (DA)','047857',true,'ffffff',_wK[1],17,'right'),
+        tc('CA REF (DA)','047857',true,'ffffff',_wK[2],17,'right'),
+        tc('TAUX RÉEL','047857',true,'ffffff',_wK[3],17,'center'),
+        ...(_gCom?[tc('PART GLOBALE','047857',true,'ffffff',_wK[4],16,'center'),...(_multiK?[tc('PART SÉL.','047857',true,'ffffff',_wK[5],16,'center')]:[])]:[]),
+        tc('OPS','047857',true,'ffffff',_wO,17,'center')
       );
       const comRowsW=[comTblHdr];
       sortedComW.forEach((o,i)=>{
@@ -27232,21 +28308,24 @@ ${rows.join('')}</w:tbl>`;
         const taux=ca>0?(o.total/ca*100):null;
         const bg=i%2===0?'ffffff':'f1efe8';
         comRowsW.push(tableRow(
-          tc(o.sym,bg,true,'047857',1650,17),
-          tc(fmtDAFull(o.total),bg,true,'047857',2500,17,'right'),
-          tc(fmtDAFull(ca),bg,false,'374151',2500,17,'right'),
-          tc(taux===null?'—':taux.toFixed(2)+'%',bg,true,taux&&taux>0?'047857':'6b7280',1470,17,'center'),
-          tc(String(o.ops),bg,false,'6b7280',900,16,'center')
+          tc(o.sym,bg,true,'047857',_wK[0],17),
+          tc(fmtDAFull(o.total),bg,true,'047857',_wK[1],17,'right'),
+          tc(fmtDAFull(ca),bg,false,'374151',_wK[2],17,'right'),
+          tc(taux===null?'—':taux.toFixed(2)+'%',bg,true,taux&&taux>0?'047857':'6b7280',_wK[3],17,'center'),
+          ...(_gCom?[tc(_fk(o.total/_gCom*100),bg,true,'047857',_wK[4],17,'center'),...(_multiK?[tc(totComW>0?_fk(o.total/totComW*100):'—',bg,true,'374151',_wK[5],17,'center')]:[])]:[]),
+          tc(String(o.ops),bg,false,'6b7280',_wO,16,'center')
         ));
       });
       // Ligne Total
       comRowsW.push(tableRow(
-        tc('TOTAL','374151',true,'ffffff',1650,17),
-        tc(fmtDAFull(totComW),'374151',true,'ffffff',2500,17,'right'),
-        tc(fmtDAFull(totCAW),'374151',true,'ffffff',2500,17,'right'),
-        tc(tauxGlobalW.toFixed(2)+'%','374151',true,'ffffff',1470,17,'center'),
-        tc(String(totOpsComW),'374151',true,'ffffff',900,17,'center')
+        tc(_multiK&&_gCom?'TOTAL SÉLECTION':'TOTAL','374151',true,'ffffff',_wK[0],17),
+        tc(fmtDAFull(totComW),'374151',true,'ffffff',_wK[1],17,'right'),
+        tc(fmtDAFull(totCAW),'374151',true,'ffffff',_wK[2],17,'right'),
+        tc(tauxGlobalW.toFixed(2)+'%','374151',true,'ffffff',_wK[3],17,'center'),
+        ...(_gCom?[tc(_fk(totComW/_gCom*100),'374151',true,'ffffff',_wK[4],17,'center'),...(_multiK?[tc('100 %','374151',true,'ffffff',_wK[5],17,'center')]:[])]:[]),
+        tc(String(totOpsComW),'374151',true,'ffffff',_wO,17,'center')
       ));
+      if(_gCom) bodyParts.push(para('Part globale = part dans la commission de toutes les compagnies ('+fmtDAFull(_gCom)+')'+(_multiK?' · part sélection = part dans le total des compagnies sélectionnées.':'.'),0,'6b7280',false,16));
       bodyParts.push(tableWrap(comRowsW,9020));
       // 🔧 v66 — clarification pédagogique : le taux TOTAL n'est PAS la somme des taux
       // de chaque ligne (ça n'a mathématiquement aucun sens : les bases/CA REF diffèrent
@@ -27371,7 +28450,7 @@ ${rows.join('')}</w:tbl>`;
       // Même logique que la section 2.3 (clients) appliquée aux compagnies :
       // commission de chaque année disponible + taux d'évolution N/N-1.
       // ══════════════════════════════════════════════════════════════════════
-      if(yearsMY.length>=2){
+      if(yearsComMY.length>=2){
         // ── Détection année en cours partielle : comparer le total (partiel) de
         // la dernière année à celui (complet) de l'année précédente ferait
         // apparaître un recul artificiel par simple effet de base incomplète.
@@ -27379,8 +28458,8 @@ ${rows.join('')}</w:tbl>`;
         // N-1 calculé sur le même nombre de mois (X mois traités), et non un
         // taux d'évolution — même principe que _ficheHistory (fiches client/
         // compagnie) appliqué ici à la vue Word compagnie par compagnie.
-        const lastYearMY68=yearsMY[yearsMY.length-1];
-        const prevYearMY68=yearsMY[yearsMY.length-2];
+        const lastYearMY68=yearsComMY[yearsComMY.length-1];
+        const prevYearMY68=yearsComMY[yearsComMY.length-2];
         const ytdMonthMY68=(typeof _ytdMonth==='function')?_ytdMonth(lastYearMY68):12;
         const isPartialLastMY68=ytdMonthMY68<12;
         const comPrevCappedMY68=new Map(); // sym -> commission N-1 plafonnée aux mêmes X mois
@@ -27390,22 +28469,22 @@ ${rows.join('')}</w:tbl>`;
           });
         }
         bodyParts.push(para('6.8  ÉVOLUTION ANNÉE PAR ANNÉE — COMMISSION PAR COMPAGNIE',0,'065f46',true));
-        bodyParts.push(para(`Les données couvrent ${yearsMY.length} années (${yearsMY[0]}–${yearsMY[yearsMY.length-1]}). Pour chaque compagnie du classement, le tableau ci-dessous détaille la commission de chaque année disponible ainsi que le taux d'évolution d'une année sur l'autre (vert = hausse, rouge = baisse), pour un pilotage annuel du produit net par partenaire.${isPartialLastMY68?` ⚠️ ${lastYearMY68} étant une année en cours (${ytdMonthMY68} mois de données traités à ce jour), la comparer telle quelle à ${prevYearMY68} (année complète) ne serait pas équitable : la dernière colonne affiche donc un TAUX DE RÉALISATION vs ${prevYearMY68} calculé sur les mêmes ${ytdMonthMY68} premiers mois des deux années, et non un taux d'évolution annuel classique.`:''}`,0,'374151'));
+        bodyParts.push(para(`Profondeur d'analyse N-${_depthMY} — les données couvrent ${yearsComMY.length} années (${yearsComMY[0]}–${yearsComMY[yearsComMY.length-1]}). Pour chaque compagnie du classement, le tableau ci-dessous détaille la commission de chaque année disponible ainsi que le taux d'évolution d'une année sur l'autre (vert = hausse, rouge = baisse), pour un pilotage annuel du produit net par partenaire.${isPartialLastMY68?` ⚠️ ${lastYearMY68} étant une année en cours (${ytdMonthMY68} mois de données traités à ce jour), la comparer telle quelle à ${prevYearMY68} (année complète) ne serait pas équitable : la dernière colonne affiche donc un TAUX DE RÉALISATION vs ${prevYearMY68} calculé sur les mêmes ${ytdMonthMY68} premiers mois des deux années, et non un taux d'évolution annuel classique.`:''}`,0,'374151'));
         // 🆕 v87 — passage de la liste à puces à un vrai tableau, même principe
         // que la section 2.3 (une colonne par année).
-        const yColW68=Math.floor(6020/yearsMY.length);
+        const yColW68=Math.floor(6020/yearsComMY.length);
         const y68Hdr=tableRow(
           tc('#','065f46',true,'ffffff',400,15,'center'),
           tc('COMPAGNIE','065f46',true,'ffffff',2600,15,'left'),
-          ...yearsMY.map(y=>tc(String(y)+(isPartialLastMY68&&y===lastYearMY68?' *':''),'065f46',true,'ffffff',yColW68,15,'right'))
+          ...yearsComMY.map(y=>tc(String(y)+(isPartialLastMY68&&y===lastYearMY68?' *':''),'065f46',true,'ffffff',yColW68,15,'right'))
         );
         const y68Rows=[y68Hdr];
         sortedComW.forEach((o,i)=>{
           const series=comYearSeries(o.sym);
-          const cells=yearsMY.map((y,yi)=>{
+          const cells=yearsComMY.map((y,yi)=>{
             const pt=series[yi];
             const total=pt?pt.total:0;
-            const isLastCol68=yi===yearsMY.length-1;
+            const isLastCol68=yi===yearsComMY.length-1;
             let evo='',col='6b7280';
             if(yi>0){
               if(isLastCol68&&isPartialLastMY68){
@@ -27430,6 +28509,28 @@ ${rows.join('')}</w:tbl>`;
         if(isPartialLastMY68) bodyParts.push(para(`* ${lastYearMY68} (${ytdMonthMY68} mois traités) : taux de RÉALISATION par rapport aux ${ytdMonthMY68} mêmes mois de ${prevYearMY68} — pas un taux d'évolution annuel. 100% = même niveau que N-1 sur la période comparable ; au-delà de 100%, la compagnie est en avance sur son rythme de l'année précédente.`,0,'9ca3af',false,14));
         bodyParts.push(pageBreak());
       }
+    }
+
+    // ════════════════════════════════════════════
+    // SECTION 6.9 (v111) : DÉTAIL COMPAGNIE(S) FILTRÉE(S) — évolution selon la périodicité / l'année / la profondeur N-x choisies
+    //   (mêmes réglages que le bloc « 📈 DÉTAIL COMPAGNIE » de l'écran : STAT.cdGran / cdYear / cdDepth / cdMetric)
+    // ════════════════════════════════════════════
+    if(SECT.comp && STAT.comp!=='ALL'){
+      try{
+        const _D69=_cdModel();
+        if(_D69){
+          const _sel69=_D69.syms.length<=4?_D69.syms.join(' + '):(_D69.syms.length+' compagnies');
+          bodyParts.push(heading('6.9 DÉTAIL COMPAGNIE — '+_sel69,1));
+          bodyParts.push(separator());
+          bodyParts.push(para(`Analyse ${_D69.Y} comparée à ${_D69.cols.slice(1).join(', ')} (profondeur N-${_D69.d}) · évolution ${_CD_GL[_D69.g]}${_D69.cap<12?' · mêmes mois Jan–'+(['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'][_D69.cap-1])+' sur toutes les années':''}. Montants en DA. Les périodes les plus récentes sont présentées en premier.`,0,'374151',false,18));
+          const _A69={W:9020,SZ:15,heading:(t,l)=>heading(t,l),para:(t,c,b,s)=>para(t,0,c,b,s),bullet:(t,c)=>bullet(t,c),tc:tc,tr:tableRow,tbl:tableWrap,
+            spacer:()=>`<w:p><w:pPr><w:spacing w:before="80" w:after="0"/></w:pPr></w:p>`,
+            numTitle:(i,t)=>'6.9.'+i+' '+t,
+            img:async(svg,descr,w,h)=>{ const png=await _fwSvgToPng(svg,760,270,descr); const rId=addImgRel(png); return rId?imgBlock(rId,w,h,descr):''; }};
+          (await _cdWordBlocks(_D69,_A69)).forEach(x=>bodyParts.push(x));
+          bodyParts.push(pageBreak());
+        }
+      }catch(e){ console.error('Word 6.9 détail compagnie',e); }
     }
 
     // ════════════════════════════════════════════
@@ -29303,7 +30404,7 @@ async function statExport(){
       const taux=ca>0?Math.round(o.total/ca*10000)/100:'';
       return[o.sym,fmtN(o.total),fmtN(ca),taux,o.ops];
     });
-    rows.push(['TOTAL',fmtN(totComX),fmtN([...caMapX.values()].reduce((s,v)=>s+v,0)),'',STAT.comAgg.reduce((s,o)=>s+o.ops,0)]);
+    rows.push(['TOTAL',fmtN(totComX),fmtN(_caTotSel(caMapX)),'',STAT.comAgg.reduce((s,o)=>s+o.ops,0)]);
     const ws=XLSX.utils.aoa_to_sheet([hdrs,...rows]);
     _applyColWidths(ws,[16,18,18,16,10]);
     hdrs.forEach((_,ci)=>{const a=XLSX.utils.encode_cell({r:0,c:ci});if(ws[a])ws[a].s=_hdrStyle('047857');});
@@ -30056,10 +31157,11 @@ function printCommission(){
   // Données commission période courante — 🔧 FIX v88 : ignore le filtre compagnie
   // (skipCompFilter=true), ce rapport compare les compagnies entre elles (même
   // principe que sCommission()/comAnalyze() dans l'écran interactif).
-  const comRowsCur=comRawFiltered(undefined,true);
+  const comRowsCur=comRawFiltered(undefined,true).filter(r=>sCompMatch(r.sym));   // v98 : seules les compagnies filtrées
   const comSymsMap=new Map();
   comRowsCur.forEach(r=>{ if(r.sym) comSymsMap.set(r.sym,(comSymsMap.get(r.sym)||0)+r.credit); });
   const comTotCur=comRowsCur.reduce((s,r)=>s+r.credit,0);
+  const comTotAll=comRawFiltered(undefined,true).reduce((s,r)=>s+r.credit,0);
 
   // CA de référence
   const caMap=sCAByCompany(true);
@@ -30070,7 +31172,7 @@ function printCommission(){
   // Données N-x
   const nxData=Array.from({length:depthCom},(_,i)=>{
     const ny=curYear-(i+1);
-    const rows=comRawFiltered(ny,true).filter(r=>!isPartial||!r.month||r.month<=ytdM);
+    const rows=comRawFiltered(ny,true).filter(r=>sCompMatch(r.sym)).filter(r=>!isPartial||!r.month||r.month<=ytdM);
     const symMap=new Map();
     rows.forEach(r=>{ if(r.sym) symMap.set(r.sym,(symMap.get(r.sym)||0)+r.credit); });
     return {ny,symMap,tot:rows.reduce((s,r)=>s+r.credit,0)};
@@ -30103,7 +31205,7 @@ function printCommission(){
     return `<tr>
       <td><strong>${sym}</strong></td>
       <td style="text-align:right;font-weight:800;color:#047857">${FM(comCur)}</td>
-      <td style="text-align:center">${comTotCur>0?(comCur/comTotCur*100).toFixed(1)+'%':'—'}</td>
+      <td style="text-align:center">${comTotAll>0?(comCur/comTotAll*100).toFixed(1)+'%':'—'}</td>
       <td style="text-align:center;font-weight:700;color:${taux!==null?'#047857':'#999'}">${FP(taux)}</td>
       <td style="text-align:center">${bestM}</td>
       ${nxCells}
@@ -30167,7 +31269,7 @@ tfoot tr{background:#f1efe8;font-weight:800}
 .note{font-size:8.5px;color:#9ca3af;margin-top:4px}
 @media print{.page{padding:10px}@page{size:landscape;margin:1cm}}`;
 
-  const totCA=[...caMap.values()].reduce((s,v)=>s+v,0);
+  const totCA=_caTotSel(caMap);
   const tauxGlob=totCA>0?(comTotCur/totCA*100):0;
 
   const evoN1=(()=>{const t=nxData[0]?.tot||0;const e=t>0?((comTotCur-t)/t*100):null;return e===null?'—':(e>=0?'▲ +':'▼ ')+e.toFixed(1)+'%';})();
@@ -34132,7 +35234,7 @@ function fluxCreateEcriture() {
   const ecriture = {
     pce: GP(),
     date: document.getElementById('idat').value || new Date().toISOString().slice(0,10),
-    ref: document.getElementById('iref').value || 'OV',
+    ref: _rvRefFull() || 'OV',
     type: FLUX_CLIENT_SEL.type,
     compte: FLUX_CLIENT_SEL.code,
     libelle: FLUX_CLIENT_SEL.label,
@@ -34765,6 +35867,8 @@ function fluxCreateEcriture() {
       <div class="stat-hdr-sub" id="stat-hdr-sub">Importez un grand livre pour démarrer l'analyse</div>
     </div>
     <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <button class="stat-skin-btn" id="stat-skin-btn" onclick="statSkinToggle()" title="Basculer entre le style Pro et le style Classique">🎨 Style Pro</button>
+      <button class="stat-skin-btn" id="stat-dens-btn" onclick="statDensToggle()" title="Densité des tableaux : confortable / compacte">↕ Confort</button>
       <div class="stat-live"><span class="dot"></span>EN DIRECT</div>
       <div class="stat-period-pill" id="stat-period-pill" style="display:none"></div>
     </div>
@@ -35086,6 +36190,7 @@ function fluxCreateEcriture() {
         <span id="stat-comm-badge" style="display:none;align-items:center;gap:4px;padding:2px 7px;background:#047857;color:#fff;border-radius:12px;font-size:10px;font-weight:800;">
           ✓ COM actif
         </span>
+        <span id="stat-comm-chips" style="display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;"></span>
       </div>
 
       <!-- Toolbar recherche + tri -->
