@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FWT — Comptabilité ✈ v119</title>
+<title>FWT — Comptabilité ✈ v129</title>
 <!-- © boua.kar — Mars 2026 — Tous droits réservés -->
 <meta name="author" content="boua.kar">
 <meta name="copyright" content="© boua.kar — Mars 2026">
@@ -1738,209 +1738,6 @@ tbody td { padding: 7px 12px; vertical-align: middle; color: var(--txt2); }
 .rap-empty .big { font-size:48px;opacity:.25; }
 
 
-/* ══════════════════════════════════════════════════════════════
-   MODULE COM — Rapprochement Comptable / Commercial
-══════════════════════════════════════════════════════════════ */
-#rap-com-panel { display:none; height:calc(100vh - 56px); flex-direction:row; overflow:hidden; }
-
-/* SIDEBAR IMPORT COM */
-.com-sidebar {
-  width:300px; flex-shrink:0; background:var(--surface);
-  border-right:1.5px solid var(--bo);
-  display:flex; flex-direction:column; overflow-y:auto;
-}
-.com-sect { padding:11px 13px; border-bottom:1px solid var(--bo); }
-.com-sect-title {
-  font-size:9px; font-weight:700; letter-spacing:2px; color:var(--txt3);
-  text-transform:uppercase; margin-bottom:8px;
-  display:flex; align-items:center; gap:6px;
-}
-.com-drop {
-  border:2px dashed var(--bo2); border-radius:var(--r-md);
-  padding:13px; text-align:center; cursor:pointer;
-  transition:all .2s; background:var(--bg2); position:relative;
-}
-.com-drop:hover,.com-drop.drag { border-color:var(--sky); background:var(--sky-pale); }
-.com-drop input { display:none; }
-.com-drop .ico { font-size:22px; margin-bottom:4px; }
-.com-drop .lbl { font-size:11px; font-weight:600; color:var(--txt3); }
-.com-drop .sub { font-size:9px; color:var(--txt4); margin-top:2px; }
-
-/* CHIPS COMPAGNIES */
-.com-comp-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
-.com-comp-chip {
-  padding:4px 10px; border-radius:20px; font-size:9px; font-weight:800;
-  border:1.5px solid var(--bo); background:var(--bg2); color:var(--txt3);
-  cursor:pointer; transition:all .15s; font-family:var(--font-mono);
-  letter-spacing:.5px;
-}
-.com-comp-chip.on { background:var(--sky); border-color:var(--sky); color:#fff; }
-.com-comp-chip.has-data { border-color:var(--green); color:var(--green); background:#ecfdf5; }
-.com-comp-chip.has-data.on { background:var(--sky); border-color:var(--sky); color:#fff; }
-
-/* STATUS */
-.com-status { margin-top:7px; padding:6px 9px; border-radius:var(--r-sm); font-size:10px; font-weight:600; display:none; }
-.com-status.ok  { background:#ecfdf5; border:1px solid rgba(5,150,105,.2); color:var(--green); display:block; }
-.com-status.err { background:var(--red2); border:1px solid rgba(220,38,38,.2); color:var(--red); display:block; }
-.com-status.inf { background:var(--sky-pale); border:1px solid var(--bo-sky); color:var(--sky-deep); display:block; }
-
-/* OPTIONS */
-.com-opt-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:11px; color:var(--txt2); }
-.com-opt-row input[type=checkbox] { accent-color:var(--sky); }
-.com-score-val { font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sky-deep); min-width:30px; }
-
-/* RUN BTN */
-.com-run-btn {
-  margin:12px 13px; padding:11px;
-  background:linear-gradient(135deg,var(--sky-light),var(--sky-deep));
-  border:none; border-radius:var(--r-md); color:#fff;
-  font-family:var(--font-ui); font-size:11px; font-weight:800;
-  letter-spacing:2px; cursor:pointer; transition:all .25s;
-  box-shadow:0 4px 14px rgba(2,132,199,.25);
-}
-.com-run-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(2,132,199,.35); }
-.com-run-btn:disabled { background:var(--bg3); color:var(--txt4); cursor:not-allowed; box-shadow:none; transform:none; }
-.com-run-hint { padding:0 13px 12px; font-size:9px; color:var(--txt4); text-align:center; }
-
-/* MAIN PANEL COM */
-.com-main {
-  flex:1; display:flex; flex-direction:column; overflow:hidden; background:var(--bg2);
-}
-
-/* TOOLBAR */
-.com-toolbar {
-  padding:9px 16px; background:var(--surface); border-bottom:1px solid var(--bo);
-  display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;
-}
-.com-search-wrap { position:relative; flex:1; max-width:260px; }
-.com-search-ico { position:absolute; left:9px; top:50%; transform:translateY(-50%); font-size:12px; pointer-events:none; }
-.com-search-inp {
-  width:100%; background:var(--bg2); border:1.5px solid var(--bo);
-  border-radius:var(--r-sm); padding:6px 12px 6px 30px;
-  color:var(--txt); font-family:var(--font-ui); font-size:11px;
-  outline:none; transition:all .2s;
-}
-.com-search-inp:focus { border-color:var(--sky); background:var(--surface); box-shadow:0 0 0 3px rgba(2,132,199,.1); }
-
-/* FILTRE STATUT */
-.com-filter-grp { display:flex; gap:4px; }
-.com-fbtn {
-  padding:4px 11px; border-radius:20px; font-size:9px; font-weight:700;
-  border:1.5px solid var(--bo); background:var(--bg2); color:var(--txt3);
-  cursor:pointer; transition:all .15s; letter-spacing:.3px; text-transform:uppercase;
-}
-.com-fbtn.on { background:var(--sky); border-color:var(--sky); color:#fff; }
-.com-fbtn.green.on { background:var(--green); border-color:var(--green); }
-.com-fbtn.amber.on { background:var(--amber); border-color:var(--amber); }
-.com-fbtn.red.on   { background:var(--red);   border-color:var(--red); }
-.com-fbtn.purple.on { background:#7c3aed; border-color:#7c3aed; }
-
-/* TABS COMPAGNIES DANS MAIN */
-.com-comp-tabs { display:flex; gap:4px; margin-left:auto; }
-.com-ctab {
-  padding:4px 12px; border-radius:var(--r-sm); border:1.5px solid var(--bo);
-  font-size:9px; font-weight:800; font-family:var(--font-mono); cursor:pointer;
-  transition:all .15s; background:var(--bg2); color:var(--txt3); letter-spacing:.5px;
-}
-.com-ctab.on { background:var(--sky); border-color:var(--sky); color:#fff; }
-
-/* EXPORT BTN */
-.com-export-btn {
-  padding:5px 13px; background:linear-gradient(135deg,var(--green),#047857);
-  border:none; border-radius:var(--r-sm); color:#fff;
-  font-family:var(--font-ui); font-size:9px; font-weight:700;
-  cursor:pointer; transition:all .2s; box-shadow:0 3px 10px rgba(5,150,105,.22);
-}
-.com-export-btn:hover { transform:translateY(-1px); }
-
-/* RÉSUMÉ TOTAUX */
-.com-totaux {
-  padding:7px 16px; background:var(--surface); border-bottom:1px solid var(--bo);
-  display:flex; gap:18px; align-items:center; flex-shrink:0;
-  flex-wrap:wrap;
-}
-.com-tot-item { display:flex; flex-direction:column; align-items:center; }
-.com-tot-val { font-size:13px; font-weight:800; font-family:var(--font-mono); }
-.com-tot-lbl { font-size:10px; color:var(--txt3); text-transform:uppercase; letter-spacing:.1em; font-weight:600; }
-.com-tot-ok  { color:var(--green); }
-.com-tot-ko  { color:var(--red); }
-.com-tot-warn{ color:var(--amber); }
-.com-tot-blue{ color:var(--sky-deep); }
-.com-ecart-badge {
-  margin-left:auto; padding:5px 14px; border-radius:var(--r-sm);
-  font-size:11px; font-weight:800; font-family:var(--font-mono);
-}
-.com-ecart-badge.zero { background:#d1fae5; color:#065f46; border:1.5px solid rgba(5,150,105,.3); }
-.com-ecart-badge.nonzero { background:var(--amber2); color:#92400e; border:1.5px solid rgba(217,119,6,.3); }
-
-/* TABLE COM */
-.com-table-wrap { flex:1; overflow-y:auto; }
-.com-table { width:100%; border-collapse:collapse; font-size:11px; }
-.com-table thead { position:sticky; top:0; z-index:5; }
-.com-table thead th {
-  padding:8px 12px; text-align:left; font-size:10px; font-weight:700;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--txt3);
-  border-bottom:1.5px solid var(--bo); background:var(--surface); white-space:nowrap;
-}
-.com-table thead th.r { text-align:right; }
-.com-table tbody tr { border-bottom:1px solid var(--bg3); transition:background .1s; cursor:pointer; }
-.com-table tbody tr:hover { background:var(--sky-pale); }
-.com-table tbody tr.selected-row { background:#dbeafe; }
-.com-table tbody td { padding:6px 12px; vertical-align:middle; color:var(--txt2); }
-.com-table tbody td.r { text-align:right; }
-.com-table tbody td.mono { font-family:var(--font-mono); }
-.com-table tbody td.amt-pos { font-family:var(--font-mono); font-weight:700; color:var(--green); text-align:right; }
-.com-table tbody td.amt-neg { font-family:var(--font-mono); font-weight:700; color:var(--red); text-align:right; }
-.com-table tbody td.amt-neu { font-family:var(--font-mono); font-weight:700; color:var(--sky-deep); text-align:right; }
-.com-table tfoot td { background:var(--bg2); font-weight:700; border-top:2px solid var(--bo); padding:7px 12px; font-family:var(--font-mono); }
-
-/* BADGES COM */
-.com-badge { display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:20px; font-size:9px; font-weight:700; white-space:nowrap; }
-.com-badge.ok   { background:#d1fae5; color:#065f46; }
-.com-badge.ko   { background:var(--red2); color:#991b1b; }
-.com-badge.warn { background:var(--amber2); color:#92400e; }
-.com-badge.man  { background:#ede9fe; color:#5b21b6; }
-.com-badge.fuzzy{ background:#fef3c7; color:#92400e; }
-
-/* SCORE BAR COM */
-.com-score-bar { display:flex; align-items:center; gap:5px; }
-.com-score-bg  { width:50px; height:4px; background:var(--bg3); border-radius:3px; overflow:hidden; }
-.com-score-fill{ height:100%; border-radius:3px; }
-
-/* DIFF CELL */
-.diff-zero { color:var(--green); font-weight:700; font-family:var(--font-mono); text-align:right; }
-.diff-nonzero { color:var(--red); font-weight:700; font-family:var(--font-mono); text-align:right; }
-
-/* MODAL EDIT */
-.com-modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.45); backdrop-filter:blur(4px); z-index:700; display:none; align-items:center; justify-content:center; }
-.com-modal-overlay.on { display:flex; }
-.com-modal {
-  background:var(--surface); border:1.5px solid var(--bo); border-radius:var(--r-xl,20px);
-  padding:24px 28px; width:520px; max-width:95vw; max-height:80vh; overflow-y:auto;
-  box-shadow:0 20px 60px rgba(15,23,42,.2);
-}
-.com-modal h3 { font-size:10px; letter-spacing:2px; color:var(--sky-deep); margin-bottom:14px; font-weight:800; text-transform:uppercase; }
-.com-modal-field { margin-bottom:11px; }
-.com-modal-field label { font-size:9px; color:var(--txt3); letter-spacing:1.5px; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px; }
-.com-modal-field input {
-  width:100%; background:var(--bg2); border:1.5px solid var(--bo);
-  border-radius:var(--r-sm); padding:8px 12px; font-family:var(--font-mono);
-  font-size:13px; font-weight:700; color:var(--sky-deep); outline:none; transition:border-color .2s;
-}
-.com-modal-field input:focus { border-color:var(--sky); background:var(--surface); }
-.com-modal-field input.gl-inp { color:var(--green); }
-.com-modal-info { font-size:10px; color:var(--txt3); margin-bottom:10px; padding:7px 10px; background:var(--sky-pale); border-radius:var(--r-sm); border:1px solid var(--bo-sky); line-height:1.6; }
-.com-modal-btns { display:flex; gap:9px; margin-top:16px; justify-content:flex-end; }
-.com-modal-confirm { padding:8px 18px; background:linear-gradient(135deg,var(--sky-light),var(--sky-deep)); border:none; border-radius:var(--r-sm); color:#fff; font-size:10px; font-weight:700; cursor:pointer; }
-.com-modal-cancel  { padding:8px 18px; background:var(--bg2); border:1.5px solid var(--bo); border-radius:var(--r-sm); color:var(--txt3); font-size:10px; font-weight:600; cursor:pointer; }
-.com-modal-del     { padding:8px 18px; background:var(--red2); border:1.5px solid rgba(220,38,38,.2); border-radius:var(--r-sm); color:var(--red); font-size:10px; font-weight:700; cursor:pointer; margin-right:auto; }
-
-/* PROGRESS */
-.com-progress { height:3px; background:var(--bg3); border-radius:2px; overflow:hidden; margin-top:7px; display:none; }
-.com-progress-fill { height:100%; background:linear-gradient(90deg,var(--sky),var(--green)); border-radius:2px; transition:width .3s; }
-
-
-
 /* ══════════════════════════════════════════════════════════════════════
    MODULE STATISTIQUES — FWS Analytics Pro
 ══════════════════════════════════════════════════════════════════════ */
@@ -2671,6 +2468,116 @@ html.dark-mode #module-stat.skin-pro.skin-cdark .stat-tbl thead th{background:#0
 #module-stat.skin-pro.skin-nav .stat-tabxp{display:flex;flex-direction:column;gap:6px;margin:auto 0 0;padding-top:10px}
 #module-stat.skin-pro.skin-nav .stat-tabxp>*{width:100%;justify-content:center}
 </style>
+<style id="rap-skin-pro">
+/* ══ v129 — RAPPROCHEMENT : habillage professionnel (bandeau navy, cartes KPI, panneau d'import en cartes, tableau épuré) ══ */
+#module-rap{--sky:#0c447c;--sky-light:#4a7fb0;--sky-deep:#042c53;--bg:#f4f6fa;--bg2:#f4f6fa;--bg3:#e8edf4;--surface:#fff;--surface2:#f8fafc;--txt:#0f1b33;--txt2:#334766;--txt3:#64748b;--txt4:#94a3b8;--bo:#e2e8f0;--bo2:#cbd5e1;--sky-pale:#eef4fb;--green2:#d1fae5;--red2:#fee2e2;--amber2:#fef3c7;background:#f4f6fa;color:var(--txt)}
+#module-rap .rap-header{background:linear-gradient(120deg,#05101f,#0b1d38 55%,#0f2d52);border-bottom:2px solid #c9a227;flex-shrink:0;min-height:56px}
+#module-rap .rap-title{color:#fff;letter-spacing:3.5px}
+#module-rap .rap-sub{color:#93a9c4}
+#module-rap .rap-header .rap-collapse-btn{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#e6edf7;border-radius:99px;padding:5px 14px}
+/* Bandeau d'indicateurs */
+#module-rap .rap-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0;padding:12px 16px;flex-shrink:0;align-items:stretch}
+#module-rap .rap-chip{--kc:#0c447c;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--bo);border-top:3px solid var(--kc)!important;border-radius:10px;box-shadow:0 1px 2px rgba(15,27,51,.05),0 4px 14px rgba(15,27,51,.06);padding:9px 14px}
+#module-rap .rap-chip .rl{order:1;font-size:9.5px;letter-spacing:1px;color:var(--txt3);font-weight:800}
+#module-rap .rap-chip .rv{order:2;font-size:21px;font-weight:800;margin-top:3px}
+#module-rap .rap-chip.ok{--kc:#059669}#module-rap .rap-chip.ko{--kc:#dc2626}#module-rap .rap-chip.en{--kc:#7c3aed}
+/* Corps */
+#module-rap .rap-body{flex:1;min-height:0;height:auto;gap:12px;padding:0 16px 14px}
+#module-rap .rap-import{background:transparent;border:none;box-shadow:none;padding-right:4px}
+#module-rap .rap-import-section,#module-rap .rap-opt{background:#fff;border:1px solid var(--bo);border-radius:10px;box-shadow:0 1px 2px rgba(15,27,51,.05);margin-bottom:10px;padding:12px 14px}
+#module-rap .rap-import-title,#module-rap .rap-opt-title{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#0c447c;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+#module-rap .rap-import-title::before,#module-rap .rap-opt-title::before{content:'';width:3px;height:12px;border-radius:2px;background:#c9a227;flex-shrink:0}
+#module-rap .rap-drop{display:block;text-align:center;padding:12px 10px;cursor:pointer;margin-top:8px;border:1.5px dashed var(--bo2);border-radius:9px;background:var(--surface2)}
+#module-rap .rap-drop:hover,#module-rap .rap-drop.drag{border-color:#0c447c;background:var(--sky-pale)}
+#module-rap .rap-run-btn{border-radius:9px;background:linear-gradient(135deg,#0c3a6b,#042c53);box-shadow:0 4px 14px rgba(4,44,83,.25),inset 0 -2px 0 #c9a227;color:#fff;letter-spacing:.8px}
+#module-rap .rap-run-btn:disabled{opacity:.45;box-shadow:none}
+#module-rap .rap-results{background:#fff;border:1px solid var(--bo);border-radius:10px;box-shadow:0 1px 2px rgba(15,27,51,.05),0 4px 14px rgba(15,27,51,.06)}
+/* Barre d'outils : filtres segmentés */
+#module-rap .rap-toolbar{background:#fff;border-bottom:1px solid var(--bo);padding:10px 14px;gap:10px;flex-wrap:wrap}
+#module-rap .rap-search-inp{border-radius:8px}
+#module-rap .rap-filter-grp{flex-wrap:wrap;gap:3px;background:var(--bg3);padding:3px;border-radius:9px}
+#module-rap .rap-fbtn{border:1px solid transparent!important;background:transparent;border-radius:7px;color:var(--txt2)!important;font-weight:700;padding:5px 11px}
+#module-rap .rap-fbtn:hover{background:#fff}
+#module-rap .rap-fbtn.on{background:#0c447c!important;color:#fff!important;box-shadow:0 2px 8px rgba(4,44,83,.25)}
+#module-rap .rap-fbtn.on span{color:#fff!important}
+#module-rap .rap-export-btn,#module-rap .rap-reinit-btn{border-radius:8px}
+/* Tableau */
+#module-rap .rap-table{font-size:11.5px}
+#module-rap .rap-table thead th{background:var(--surface2);color:var(--txt3);border-bottom:1px solid var(--bo2);font-size:9.5px;font-weight:800;letter-spacing:.9px;padding:10px 12px}
+#module-rap .rap-table tbody tr{border-bottom:1px solid var(--bg3)}
+#module-rap .rap-table tbody tr:hover{background:var(--sky-pale)}
+#module-rap .rap-table tbody td{padding:8px 12px}
+#module-rap #rap-footer{background:var(--surface2)!important;border-top:2px solid #c9a227!important}
+#module-rap .rap-drop::before,#module-rap .rap-drop::after,#module-rap .rap-import-section::after,#module-rap .rap-chip::before,#module-rap .rap-chip::after{display:none!important;content:none!important}
+</style>
+<style id="jbr-skin-pro">
+/* ══ v131 — BANQUE RECETTES : même habillage que le Rapprochement ══ */
+#module-jbr{--sky:#0c447c;--sky-light:#4a7fb0;--sky-deep:#042c53;--bg:#f4f6fa;--bg2:#f4f6fa;--bg3:#e8edf4;--surface:#fff;--surface2:#f8fafc;--txt:#0f1b33;--txt2:#334766;--txt3:#64748b;--txt4:#94a3b8;--bo:#e2e8f0;--bo2:#cbd5e1;--sky-pale:#eef4fb;--green2:#d1fae5;--red2:#fee2e2;--amber2:#fef3c7;background:#f4f6fa;color:var(--txt);flex-direction:column}
+/* Bandeau navy */
+#module-jbr #top{background:linear-gradient(120deg,#05101f,#0b1d38 55%,#0f2d52);border-bottom:2px solid #c9a227;flex-shrink:0;min-height:56px;overflow-x:auto;scrollbar-width:thin}
+#module-jbr #top::after{display:none}
+#module-jbr #top>*{flex-shrink:0}
+#module-jbr .htit{color:#fff;letter-spacing:3.5px}
+#module-jbr .hfl,#module-jbr #pc-fmt{color:#93a9c4!important}
+#module-jbr #top .hfi{background:#fff;color:#0f1b33;border:1px solid #cbd5e1;border-radius:8px}
+#module-jbr #ilib-h{width:140px}
+#module-jbr #top .tabs{gap:3px;background:rgba(255,255,255,.08);padding:3px;border-radius:9px}
+#module-jbr #top .tb{background:transparent;border:1px solid transparent;border-radius:7px;color:#e6edf7}
+#module-jbr #top .tb.on{background:#fff;color:#042c53}
+#module-jbr .hst{background:#fff;border-top:3px solid #059669;border-radius:10px;padding:4px 12px}
+/* Corps en cartes */
+#module-jbr #msgbar:not(:empty){flex-shrink:0;margin:8px 16px 0}
+#module-jbr #main{flex:1;min-height:0;height:auto!important;gap:12px;padding:12px 16px 14px}
+#module-jbr #col-saisie,#module-jbr #col-releve,#module-jbr #col-ecr{background:#fff!important;border:1px solid var(--bo)!important;border-radius:10px;box-shadow:0 1px 2px rgba(15,27,51,.05),0 4px 14px rgba(15,27,51,.06);overflow:hidden;min-width:0;min-height:0}
+#module-jbr #col-saisie{overflow-y:auto;padding-top:10px}
+#module-jbr #col-ecr{display:flex;flex-direction:column}
+#module-jbr #ecr-list{flex:1;min-height:0;overflow-y:auto}
+#module-jbr .ecr-head{background:#fff;border-bottom:1px solid var(--bo)!important;padding:10px 14px;gap:8px;flex-wrap:wrap}
+#module-jbr .ecr-title{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#0c447c}
+#module-jbr .ecr-title::before{content:'';display:inline-block;width:3px;height:12px;margin-right:7px;border-radius:2px;background:#c9a227;vertical-align:-2px}
+#module-jbr .ecr-btns{flex-wrap:wrap}
+#module-jbr label[for="frv-inline"]{background:#0c447c!important;color:#fff!important;border-radius:8px}
+#module-jbr .sz-lbl,#module-jbr .ecc-title{font-weight:800;color:#0c447c}
+/* Boutons */
+#module-jbr .tybtn{border-radius:9px;background:var(--surface2);border:1px solid var(--bo2);color:var(--txt2)}
+#module-jbr .tybtn[class*="on"]{background:#0c447c;border-color:#0c447c;color:#fff;box-shadow:0 2px 8px rgba(4,44,83,.25)}
+#module-jbr .saisie-footer{background:var(--surface2);border-top:2px solid #c9a227;margin-top:auto;flex-shrink:0}
+#module-jbr .saisie-footer>button:first-child{border-radius:9px;background:linear-gradient(135deg,#0c3a6b,#042c53);color:#fff;box-shadow:inset 0 -2px 0 #c9a227}
+#module-jbr .saisie-footer>button:first-child:disabled{background:#c3ccda;color:#33415c;box-shadow:none;opacity:1}
+#module-jbr .card{border:1px solid var(--bo);border-radius:10px}
+#module-jbr #pan-releve .card>label:first-of-type{display:block;text-align:center;border:1.5px dashed var(--bo2);border-radius:9px;background:var(--surface2);padding:12px;margin-bottom:10px;cursor:pointer}
+#module-jbr #pan-releve .card>label:first-of-type *{border:0}
+#module-jbr .tbl thead th{background:var(--surface2);color:var(--txt3);border-bottom:1px solid var(--bo2);font-weight:800}
+#module-jbr .opan{flex:1;min-height:0;height:auto;width:100%}
+#module-jbr #pan-flux{flex:1;min-height:0;height:auto!important}
+@media (max-width:900px){#module-jbr #main{grid-template-columns:1fr!important;overflow-y:auto}
+  #module-jbr #col-saisie,#module-jbr #col-releve,#module-jbr #col-ecr{min-height:420px}}
+</style>
+<style id="screen-skin-pro">
+/* ══ v132 — CHOIX DU MODULE : même habillage navy / or ══ */
+#module-screen{background:#f4f6fa;--txt:#0f1b33;--txt3:#64748b;--sky:#0c447c}
+#module-screen .mod-side{background:linear-gradient(180deg,#05101f,#0b1d38 55%,#0f2d52);border-right:2px solid #c9a227}
+#module-screen .mod-side-name{letter-spacing:1.8px}
+#module-screen .mod-side-brand{border-bottom:1px solid rgba(201,162,39,.45)}
+#module-screen .mod-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;flex-shrink:0;transition:background .2s,border-color .2s}
+#module-screen .mod-item:hover,#module-screen .mod-item:focus-within{background:rgba(255,255,255,.09);border-color:#c9a227}
+#module-screen .mod-item .mod-item-head{border:0!important;border-radius:0;padding:11px 12px;background:transparent}
+#module-screen .mod-item-ico{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;background:rgba(255,255,255,.1);font-size:17px;filter:none!important}
+#module-screen .mod-item-lbl{font-weight:800;letter-spacing:1.1px;font-size:11.5px}
+#module-screen .mod-item-choices{flex-direction:row;padding:0 12px 11px 56px;gap:6px}
+#module-screen .mod-choice{text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:7px;color:#e6edf7;font-weight:700}
+#module-screen .mod-choice:hover,#module-screen .mod-choice:focus-visible{background:#fff;color:#042c53}
+#module-screen .mod-choice--danger:hover{background:#dc2626;color:#fff}
+#module-screen .mod-side-logout{border-radius:99px;color:#e6edf7;flex-shrink:0}
+#module-screen .mod-main{background:#f4f6fa}
+#module-screen .mod-main::before{display:none}
+#module-screen .mod-eyebrow{color:#0c447c}
+#module-screen .mod-eyebrow .sep{background:#c9a227}
+#module-screen .mod-title{color:#042c53;padding-bottom:12px;background:linear-gradient(#c9a227,#c9a227) left bottom/64px 3px no-repeat}
+@media (max-width:768px){#module-screen .mod-side{border-right:0;border-bottom:2px solid #c9a227;overflow-x:auto}
+  #module-screen .mod-item-choices{padding:0 8px 8px}
+  #module-screen .mod-title{background-position:center bottom}}
+</style>
 </head>
 <body>
 <!-- ══ SPLASH PLEIN ÉCRAN ══════════════════════════════════════════ -->
@@ -3070,10 +2977,6 @@ document.addEventListener('keydown',function(e){
           <div class="mod-item-head" onclick="openModule('rap')">
             <span class="mod-item-ico">⚖️</span>
             <span class="mod-item-lbl">RAPPROCHEMENT</span>
-          </div>
-          <div class="mod-item-choices">
-            <button class="mod-choice" onclick="event.stopPropagation();openModule('rap');if(typeof rapSetTab==='function')rapSetTab('bna');">RELEVÉ</button>
-            <button class="mod-choice mod-choice--alt" onclick="event.stopPropagation();openModule('rap');if(typeof rapSetTab==='function')rapSetTab('com');">EBV</button>
           </div>
         </div>
 
@@ -4060,7 +3963,7 @@ function openModule(mod){
     if(ndcfDate&&!ndcfDate.value) ndcfDate.value=new Date().toISOString().split('T')[0];
   }
   if(mod==='jbr'){
-    document.getElementById('module-jbr').style.display='block';
+    document.getElementById('module-jbr').style.display='flex';
     try{
       document.getElementById('idat').value=new Date().toISOString().split('T')[0];
       updPC();updFolio();updRVB();setType('411');
@@ -4068,7 +3971,7 @@ function openModule(mod){
       setTimeout(()=>document.getElementById('imt').focus(),200);
     }catch(e){console.error('JBR:',e);}
   }else if(mod==='rap'){
-    document.getElementById('module-rap').style.display='block';
+    document.getElementById('module-rap').style.display='flex';
     try{if(typeof rapInit==='function')rapInit();}catch(e){console.error('RAP:',e);}
   }else if(mod==='stat'){
     document.getElementById('module-stat').style.display='flex';
@@ -12008,26 +11911,14 @@ function rapToggleImportPanel(){
   const btn  = document.getElementById('rap-import-toggle-btn');
   if(!body) return;
   const collapsed = body.classList.toggle('rap-import-collapsed');
+  const h = document.getElementById('rap-slide-handle');
+  if(h){ h.textContent = collapsed ? '›' : '‹'; h.setAttribute('aria-expanded', String(!collapsed)); }
   if(btn){
     btn.textContent = collapsed ? '▶ Afficher import' : '◀ Réduire import';
     btn.classList.toggle('on', collapsed);
   }
 }
 
-// ══ GESTION ONGLETS RAPPROCHEMENT ════════════════════════════════════════════
-function rapSetTab(t){
-  document.querySelectorAll('.rap-tab').forEach(b=>b.classList.remove('on'));
-  document.getElementById('rap-tab-'+t).classList.add('on');
-  // Toggle panels
-  const bna = document.getElementById('rap-bna-panel');
-  const com = document.getElementById('rap-com-panel');
-  if(bna) bna.style.display = t==='bna' ? 'flex' : 'none';
-  if(com) com.style.display = t==='com' ? 'flex' : 'none';
-  // Update header subtitle
-  const sub = document.querySelector('.rap-sub');
-  if(sub) sub.textContent = t==='bna' ? 'Grand Livre 512214 · Relevé BNA' : 'Planning Commercial · Grand Livre Compagnies';
-  if(t==='com') comUpdateStats();
-}
 
 // 🎯 FILTRAGE PAR TYPE D'OPÉRATION (Recettes / Dépenses)
 function rapSetOperationFilter(filter){
@@ -12072,6 +11963,30 @@ function rapStripGeneriquesAgence(s){
   return stripped.length > 0 ? stripped.join(' ') : s; // garder l'original si tout est générique
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   v128 — CRITÈRE DE MATCHING « DATE DE LA RÉFÉRENCE » (RECETTES, OV / VRS)
+   Dans le Grand Livre, la colonne RÉFÉRENCE d'une recette contient le type puis la DATE de l'opération au relevé :
+     « VRS 01/12/2026 » · « OV 24/12/2026 »   (la date de l'écriture, elle, est la date de saisie comptable)
+   Cochable (option « 📅 Date OV/VRS de la référence »). Effets, recettes uniquement :
+   • Phase 2 : GL et RV de même montant ET de même date (référence = date relevé) sont appariés directement quand
+     le rapprochement est sans ambiguïté (1 GL ↔ 1 RV ; n ↔ n départagés par le client/libellé).
+   • Phase 2B / N:N : un GL qui porte une date de référence ne peut plus être apparié à une opération du relevé d'une AUTRE date.
+   • Rapprochement unique par montant : conservé, mais signalé « ⚠ DATE » si la date de la référence diffère de celle du relevé.
+   ══════════════════════════════════════════════════════════════════════ */
+function rapNormDateStr(v){                       // → 'jj/mm/aaaa' ou ''
+  if(v instanceof Date&&!isNaN(v)) return String(v.getDate()).padStart(2,'0')+'/'+String(v.getMonth()+1).padStart(2,'0')+'/'+v.getFullYear();
+  if(typeof v==='number'&&v>20000&&v<80000){ const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000); return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear(); }
+  const t=String(v==null?'':v).trim();
+  let m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})(?!\d)/.exec(t);
+  if(m){ const y=m[3].length===2?('20'+m[3]):m[3]; return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+y; }
+  m=/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec(t);
+  return m?(m[3].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+m[1]):'';
+}
+function rapRefDate(gl){                          // date portée par la référence « OV|VRS jj/mm/aaaa » du GL ('' si absente)
+  const m=/^\s*(OV|VRS)\s*[:\-]?\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})/i.exec(String((gl&&gl.ref)||''));
+  return m?rapNormDateStr(m[2]):'';
+}
+
 function rapLancer(){
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -12089,6 +12004,9 @@ function rapLancer(){
   const optTol   = document.getElementById('opt-tolerance').checked;
   const optLib   = document.getElementById('opt-libelle').checked;
   const optRib   = document.getElementById('opt-rib').checked;
+  const _elDR = document.getElementById('opt-dateref');
+  const optDateRef = !!(_elDR && _elDR.checked);    // v128 : critère « date OV/VRS de la référence »
+  RAP._optDateRef = optDateRef;
   const minScore = parseInt(document.getElementById('opt-score').value)/100;
   // 🔧 FIX v47 (demande utilisateur) — ZERO TOLÉRANCE MONTANT pour tout rapprochement,
   // même automatique. L'ancienne tolérance ±1 DA (case opt-tolerance) est désactivée :
@@ -12249,17 +12167,55 @@ function rapLancer(){
       rapGetPaymentType(r.libelle)!=='cheque'
     );
 
+    // ── v128 : CRITÈRE DATE (recettes) — appariement par (montant, date de la référence OV/VRS = date relevé) ──
+    const dateMatchedGL = new Set();
+    if(optDateRef && !isDep){
+      const kAD=(amt,d)=>Math.round(amt*100)+'|'+d;
+      const glG=new Map(), rvG=new Map();
+      glVir.forEach(gl=>{ const d=rapRefDate(gl); if(!d) return; const k=kAD(glAmt(gl),d); if(!glG.has(k)) glG.set(k,[]); glG.get(k).push(gl); });
+      rvVirAvailFn().forEach(rv=>{ const d=rapNormDateStr(rv.dateOp); if(!d) return; const k=kAD(rvAmt(rv),d); if(!rvG.has(k)) rvG.set(k,[]); rvG.get(k).push(rv); });
+      const pushDateMatch=(gl,rv)=>{
+        groupCounter++;
+        rv['_used'+sens]=true; rv.groupId=groupCounter;
+        dateMatchedGL.add(gl);
+        localResults.push({
+          ...gl, date:rapFormatDate(gl.date), _sens:sens,
+          status:'ok', score:0.97,
+          rvIdx:RAP.rv.indexOf(rv), rvIdxList:[RAP.rv.indexOf(rv)],
+          manual:false, matchBy:'date_ref',
+          groupId:groupCounter,
+          glLignes:[gl], rvLignes:[rv], solde:0,
+          clientIdentifieRV:rv.clientIdentifie||''
+        });
+      };
+      glG.forEach((gls,k)=>{
+        const rvs=rvG.get(k); if(!rvs||!rvs.length||gls.length!==rvs.length) return;   // ambigu (effectifs différents) → phases suivantes
+        if(gls.length===1){ pushDateMatch(gls[0],rvs[0]); return; }
+        // n GL ↔ n RV (même montant, même date) : on apparie par ressemblance du client / libellé, seulement si elle est nette
+        const pairs=[];
+        gls.forEach(gl=>rvs.forEach(rv=>{
+          const sc=Math.max(rapTrigramScore(rapNorm(gl.libelle||''),rapNorm(rv.libelle||'')), rv.clientIdentifie?rapTrigramScore(rapNorm(gl.libelle||''),rapNorm(rv.clientIdentifie)):0);
+          pairs.push({gl,rv,sc});
+        }));
+        pairs.sort((a,b)=>b.sc-a.sc);
+        const usedG=new Set(), usedR=new Set(), take=[];
+        for(const p of pairs){ if(usedG.has(p.gl)||usedR.has(p.rv)) continue; if(p.sc<0.35) break; usedG.add(p.gl); usedR.add(p.rv); take.push(p); }
+        if(take.length===gls.length) take.forEach(p=>pushDateMatch(p.gl,p.rv));         // tout ou rien : jamais d'appariement partiel douteux
+      });
+    }
+
     const rvAmtCount = ()=>{
       const m={};
       rvVirAvailFn().forEach(r=>{ const k=Math.round(rvAmt(r)); m[k]=(m[k]||0)+1; });
       return m;
     };
     const glAmtCount = {};
-    glVir.forEach(g=>{ const k=Math.round(glAmt(g)); glAmtCount[k]=(glAmtCount[k]||0)+1; });
+    glVir.filter(g=>!dateMatchedGL.has(g)).forEach(g=>{ const k=Math.round(glAmt(g)); glAmtCount[k]=(glAmtCount[k]||0)+1; });
 
     const multiPendingSens = [];
 
     glVir.forEach(gl=>{
+      if(dateMatchedGL.has(gl)) return;                 // v128 : déjà apparié par la date de la référence
       const amt=Math.round(glAmt(gl));
       const rvm=rvAmtCount();
       const rvCount=rvm[amt]||0;
@@ -12295,7 +12251,8 @@ function rapLancer(){
           manual:false, matchBy:'unique_v16',
           groupId:groupCounter,
           glLignes:[gl], rvLignes:[rv], solde:0,
-          clientIdentifieRV:rv.clientIdentifie||''
+          clientIdentifieRV:rv.clientIdentifie||'',
+          dateRefEcart:(()=>{ if(!optDateRef||isDep) return false; const dr=rapRefDate(gl), dv=rapNormDateStr(rv.dateOp); return !!(dr&&dv&&dr!==dv); })()   // v128
         });
       } else {
         multiPendingSens.push({gl, sens});
@@ -12473,6 +12430,8 @@ function rapLancer(){
     // v47 — ignoreAmount=true : utilisé uniquement pour DÉTECTER un client identifié
     // malgré un montant différent (afin de le signaler en Suspens), jamais pour auto-matcher.
     if(!ignoreAmount && Math.abs(rAmt - glAmt) > TOL) return false;           // montant différent
+    // v128 — CRITÈRE DATE (recettes) : la référence « OV/VRS jj/mm/aaaa » du GL fixe la date de l'opération au relevé
+    if(!ignoreAmount && RAP._optDateRef && !isDep){ const _dr=rapRefDate(gl), _dv=rapNormDateStr(rv.dateOp); if(_dr && _dv && _dr!==_dv) return false; }
     if(!rv.clientIdentifie || rv.clientIdentifie==='—') return false; // RV non identifié
 
     const rvClient = (rv.clientIdentifie||'').toUpperCase().trim();
@@ -13948,6 +13907,7 @@ function rapRenderResults(){
     'verrou_1a1'  :'<span style="font-size:10px;background:#d1fae5;color:#065f46;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">🔐 1:1</span>',
     'ecart_libelle':'<span style="font-size:10px;background:#fee2e2;color:#991b1b;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">🔐 ÉCART</span>',
     // v16
+    'date_ref'    :'<span title="Rapproché par montant + date de la référence OV/VRS" style="font-size:10px;background:#dbeafe;color:#1e3a8a;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">📅 DATE</span>',
     'unique_v16'  :'<span style="font-size:10px;background:#d1fae5;color:#065f46;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">⚡ UNIQUE</span>',
     'multi_manuel':'<span style="font-size:10px;background:#ede9fe;color:#5b21b6;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">🔀 MANUEL</span>',
     'p2b_client_certain':'<span style="font-size:10px;background:#d1fae5;color:#065f46;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">🔐 CLIENT ✓</span>',
@@ -13961,7 +13921,7 @@ function rapRenderResults(){
   filtered.forEach((r,i)=>{
     const rv=r.rvIdx>=0?RAP.rv[r.rvIdx]:null;
     const badgeKey=r.manual?'man':r.status;
-    const methodBadge=matchByBadge[r.matchBy||'']||'';
+    const methodBadge=(matchByBadge[r.matchBy||'']||'')+(r.dateRefEcart?'<span title="La date de la référence OV/VRS du GL ne correspond pas à la date de l\'opération au relevé" style="font-size:10px;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;">⚠ DATE</span>':'');
     const isMultiRV=(r.rvIdxList?.length||0)>1;
     const isMultiGL=(r.glLignes?.length||0)>1;
     const groupBg=isMultiRV||isMultiGL
@@ -14066,8 +14026,7 @@ function rapUpdateStats(){
   const multiGroups=new Set(mainLines.filter(r=>(r.rvIdxList?.length||0)>1||(r.glLignes?.length||0)>1).map(r=>r.groupId)).size;
   document.getElementById('rstat-tot').textContent=mainLines.length;
   document.getElementById('rstat-ok').textContent=ok;
-  document.getElementById('rstat-par').textContent=par;
-  document.getElementById('rstat-ko').textContent=ko;
+    document.getElementById('rstat-ko').textContent=ko;
   // 🔐 Afficher le compteur Écart Libellé si présent
   const ecartEl=document.getElementById('rstat-ecart');
   if(ecartEl){
@@ -16612,780 +16571,6 @@ function rapUpdateBtn(){
 
 
 // ══════════════════════════════════════════════════════════════════════════
-//  MODULE COM — Rapprochement Comptable / Commercial
-// ══════════════════════════════════════════════════════════════════════════
-
-// ── État ──────────────────────────────────────────────────────────────────
-const COM = {
-  planData: {},  // {client: {TK:montant, V7:montant, VY:montant, IB:montant, ...}}
-  glData:   {},  // {sheetName: [{libelle, debit, matched, manualAmt, manualLib}]}
-  results:  {},  // {glSheet: [ligne résultat]}
-  curComp:  'TK',
-  filter:   'all',
-  search:   '',
-  editIdx:  null,
-
-  // ── MAPPING STRICT 1:1 ──────────────────────────────────────────────────
-  // Colonne Planning Header  →  Nom Feuille GL (PNTG)
-  // RÈGLE : chaque colonne du planning est rapprochée UNIQUEMENT avec la
-  // feuille GL portant le MÊME code compagnie. Pas d'alias croisé.
-  // V7 (Volotea) ≠ VY (Vueling) — deux compagnies totalement distinctes.
-  planToGL: {
-    'TK'    : 'TK',
-    'V7'    : 'V7',
-    'IB'    : 'IB',
-    'TO'    : 'TO',
-    'AC'    : 'AC',
-    'VY'    : 'VY',
-    'BJ'    : 'BJ',
-    'NDC TK': 'NDC TK',
-    'BA'    : 'BA',
-  },
-
-  planCols: {},  // {planColHeader: colIndex}  ex: {'TK':3,'V7':4,'IB':5,...}
-  hasPlan:  false,
-  hasGL:    false,
-};
-
-// ── Normalisation libellé ─────────────────────────────────────────────────
-// ══ NORMALISATION & SCORING ══════════════════════════════════════════════
-
-// Normalise un nom : majuscules, sans accents, espaces normalisés
-function comNorm(s){
-  return String(s||'').toUpperCase()
-    .replace(/[ÉÈÊËE]/g,c=>c==='E'?'E':'E').replace(/É|È|Ê|Ë/g,'E')
-    .replace(/À|Â|Ä|Ã/g,'A').replace(/Ù|Û|Ü|Ú/g,'U')
-    .replace(/Î|Ï|Í/g,'I').replace(/Ô|Ö|Ó/g,'O').replace(/Ç/g,'C')
-    .replace(/[^A-Z0-9]/g,' ').replace(/\s+/g,' ').trim();
-}
-
-// Extraire les mots significatifs (longueur ≥ 3)
-function comWords(s){
-  return new Set(comNorm(s).split(' ').filter(w=>w.length>=3));
-}
-
-// Score de similarité hybride : trigrammes Jaccard + mots partagés
-// Conçu pour résister aux troncatures, abréviations, espaces doubles
-function comScore(a, b){
-  const na = comNorm(a), nb = comNorm(b);
-  if(!na || !nb) return 0;
-  if(na === nb)  return 1.0;
-  // Inclusion directe (l'un contient l'autre)
-  if(na.startsWith(nb) || nb.startsWith(na)) return 0.92;
-  if(na.includes(nb)   || nb.includes(na))   return 0.85;
-
-  // Trigrammes Jaccard
-  const tri = s => { const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
-  const ta=tri(na), tb=tri(nb);
-  let inter=0; ta.forEach(g=>{ if(tb.has(g)) inter++; });
-  const jacc = ta.size+tb.size > 0 ? (2*inter)/(ta.size+tb.size) : 0;
-
-  // Mots partagés (bonus fort car très discriminant)
-  const wa=comWords(na), wb=comWords(nb);
-  let wMatch=0; wa.forEach(w=>{ if(wb.has(w)) wMatch++; });
-  const maxW = Math.max(wa.size, wb.size, 1);
-  const wordScore = wMatch / maxW;
-
-  // Combinaison : 40% Jaccard + 60% mots
-  return Math.min(0.40*jacc + 0.60*wordScore, 1.0);
-}
-
-// ── Import Planning ────────────────────────────────────────────────────────
-function comDropPlan(e){
-  e.preventDefault(); document.getElementById('com-plan-drop').classList.remove('drag');
-  const f=e.dataTransfer.files[0]; if(f) comParsePlan(f);
-}
-function comLoadPlan(inp){ const f=inp.files[0]; if(f) comParsePlan(f); inp.value=''; }
-
-function comParsePlan(file){
-  comSetStatus('com-plan','inf','⏳ Lecture planning...');
-  comShowProg('com-plan');
-  const r=new FileReader();
-  r.onload=e=>{
-    try{
-      const wb=XLSX.read(e.target.result,{type:'array'});
-      // Chercher la feuille principale (PLANNING DE RECEPTION)
-      const shName = wb.SheetNames.find(n=>n.toUpperCase().includes('PLANNING'))||wb.SheetNames[0];
-      const ws=wb.Sheets[shName];
-      const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
-
-      // Trouver ligne entête (contient TK, VY, IB...)
-      const COMPS=['TK','V7','IB','TO','AC','VY','BJ','NDC TK','BA'];
-      let hdrRow=-1, colMap={};
-      for(let i=0;i<Math.min(rows.length,12);i++){
-        const r2=rows[i].map(v=>String(v||'').trim().toUpperCase());
-        if(COMPS.some(c=>r2.includes(c))){
-          hdrRow=i;
-          COMPS.forEach(comp=>{ const idx=r2.indexOf(comp); if(idx>=0) colMap[comp]=idx; });
-          break;
-        }
-      }
-      if(hdrRow<0){ comSetStatus('com-plan','err','❌ Entête Planning non trouvée'); comHideProg('com-plan'); return; }
-      COM.planCols=colMap;
-
-      // Lire données
-      const planData={};
-      for(let i=hdrRow+1;i<rows.length;i++){
-        const row=rows[i];
-        const client=String(row[0]||'').trim();
-        if(!client) continue;
-        const entry={};
-        let hasVal=false;
-        Object.entries(colMap).forEach(([comp,ci])=>{
-          const raw=String(row[ci]||'').trim().toUpperCase();
-          if(raw===''||raw==='NEANT') return;
-          const v=parseFloat(String(row[ci]).replace(/\s/g,'').replace(',','.'));
-          if(!isNaN(v)&&v!==0){ entry[comp]=v; hasVal=true; }
-        });
-        if(hasVal){
-          if(!planData[client]) planData[client]={};
-          Object.entries(entry).forEach(([comp,v])=>{
-            planData[client][comp]=(planData[client][comp]||0)+v;
-          });
-        }
-      }
-      COM.planData=planData;
-      COM.hasPlan=true;
-      const n=Object.keys(planData).length;
-      const compsFound=Object.keys(colMap).join(', ');
-      comSetStatus('com-plan','ok',`✅ ${n} clients · Compagnies: ${compsFound}`);
-      comHideProg('com-plan'); comUpdateBtn(); comBuildCtabs();
-    }catch(err){ comSetStatus('com-plan','err','❌ '+err.message); comHideProg('com-plan'); }
-  };
-  r.readAsArrayBuffer(file);
-}
-
-// ── Import GL PNTG ─────────────────────────────────────────────────────────
-function comDropGL(e){
-  e.preventDefault(); document.getElementById('com-gl-drop').classList.remove('drag');
-  const f=e.dataTransfer.files[0]; if(f) comParseGL(f);
-}
-function comLoadGL(inp){ const f=inp.files[0]; if(f) comParseGL(f); inp.value=''; }
-
-function comParseGL(file){
-  comSetStatus('com-gl','inf','⏳ Lecture PNTG...');
-  comShowProg('com-gl');
-  const r=new FileReader();
-  r.onload=e=>{
-    try{
-      const wb=XLSX.read(e.target.result,{type:'array'});
-      const glData={};
-      wb.SheetNames.forEach(sh=>{
-        const ws=wb.Sheets[sh];
-        const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
-        const data=[];
-        // Chercher entête LIBELLE / DEBIT
-        let hdr=-1;
-        for(let i=0;i<Math.min(rows.length,5);i++){
-          const r2=rows[i].map(v=>String(v).toUpperCase());
-          if(r2.some(v=>v.includes('LIBELLE')||v.includes('LIBELLÉ'))){ hdr=i; break; }
-        }
-        const start=hdr>=0?hdr+1:1;
-        rows.slice(start).forEach(row=>{
-          const lib=String(row[1]||'').trim();
-          const rawD=row[2];
-          if(!lib) return;
-          const deb=parseFloat(String(rawD||0).replace(/\s/g,'').replace(',','.'));
-          if(!isNaN(deb)) data.push({libelle:lib, debit:deb, matched:false, manualLib:null, manualAmt:null});
-        });
-        if(data.length) glData[sh]=data;
-      });
-      COM.glData=glData;
-      COM.hasGL=true;
-      const sheets=Object.keys(glData);
-      comSetStatus('com-gl','ok',`✅ ${sheets.length} feuilles: ${sheets.join(', ')}`);
-      comHideProg('com-gl');
-      // Chips compagnies
-      const chips=document.getElementById('com-comp-chips');
-      chips.innerHTML=sheets.map(sh=>
-        `<span class="com-comp-chip has-data">${sh}</span>`
-      ).join('');
-      comUpdateBtn(); comBuildCtabs();
-    }catch(err){ comSetStatus('com-gl','err','❌ '+err.message); comHideProg('com-gl'); }
-  };
-  r.readAsArrayBuffer(file);
-}
-
-// ── Onglets compagnies ─────────────────────────────────────────────────────
-function comBuildCtabs(){
-  // Onglets = union des feuilles GL chargées ET des colonnes planning détectées
-  // Dans l'ordre naturel des compagnies
-  const ORDER = ['TK','V7','IB','TO','AC','VY','BJ','NDC TK','BA'];
-  const inGL   = new Set(Object.keys(COM.glData));
-  const inPlan = new Set(Object.keys(COM.planCols));
-  const present = ORDER.filter(c => inGL.has(c) || inPlan.has(c));
-  // Ajouter celles qui ne sont pas dans ORDER (feuilles GL non standards)
-  Object.keys(COM.glData).forEach(k=>{ if(!ORDER.includes(k)) present.push(k); });
-
-  const tabs = document.getElementById('com-ctabs');
-  tabs.innerHTML = present.map(c => {
-    const hasGL   = inGL.has(c)   ? '✓GL' : '—';
-    const hasPlan = inPlan.has(c) ? '✓PL' : '—';
-    const cls = 'com-ctab' + (c === COM.curComp ? ' on' : '');
-    return `<button class="${cls}" onclick="comSetComp('${c}')" title="GL:${hasGL} · Planning:${hasPlan}">${c}</button>`;
-  }).join('');
-}
-function comSetComp(comp){
-  COM.curComp=comp;
-  document.querySelectorAll('.com-ctab').forEach(b=>b.classList.remove('on'));
-  const btn=Array.from(document.querySelectorAll('.com-ctab')).find(b=>b.textContent===comp);
-  if(btn) btn.classList.add('on');
-  comRenderTable();
-}
-
-// ══ MOTEUR RAPPROCHEMENT ═══════════════════════════════════════════════════
-
-// ── Base EBV : index tripartite Planning / GL / Comptable ─────────────────
-//
-// La base EBV (BUILTIN_DB) contient pour chaque compagnie la liste des
-// clients avec leur NOM COMMERCIAL de référence (ex: "ABIMOU VOYAGE").
-// Le planning utilise ce nom commercial.
-// Le GL utilise un nom comptable souvent tronqué ou légèrement différent.
-// On construit un index qui permet de relier les trois :
-//   PLAN "ABIMOU VOYAGE" ←→ EBV "ABIMOU VOYAGE" ←→ GL "ABIMOU VOY"
-//   PLAN "ANOUAR EL SABAH" ←→ EBV "ANOUAR EL SABAH" ←→ GL "ANOUAR ESSABAH"
-//
-// L'index normalisé permet de trouver rapidement le client EBV le plus
-// proche d'un nom planning OU d'un libellé GL.
-
-function comBuildEBVIndex(comp){
-  const db = (typeof BUILTIN_DB !== 'undefined') ? BUILTIN_DB : {};
-  const clients = db[comp] || [];
-
-  // Index normalisé → client EBV
-  const byNorm = {};
-  // Index par mots clés (mots ≥ 3 lettres) → clients possibles
-  const byWord = {};
-
-  clients.forEach(cl => {
-    const n = comNorm(cl.client);
-    byNorm[n] = cl;
-    // Index sur chaque mot significatif
-    comWords(cl.client).forEach(w => {
-      if(!byWord[w]) byWord[w] = [];
-      byWord[w].push(cl);
-    });
-  });
-
-  return { clients, byNorm, byWord };
-}
-
-// ── Résolution triangulaire Plan ↔ EBV ↔ GL ──────────────────────────────
-//
-// Pour un nom planning donné et un libellé GL :
-// 1. Score direct Plan→GL
-// 2. Pour chaque client EBV :
-//    - Score Plan→EBV  (est-ce que le planning nomme ce client ?)
-//    - Score EBV→GL    (est-ce que le GL nomme ce client ?)
-//    - Si les deux scores sont > seuil → correspondance triangulaire validée
-//
-// Exemples réels :
-//  Plan "ABIMOU VOYAGE" → EBV "ABIMOU VOYAGE" (score 1.0)
-//                       → GL  "ABIMOU VOY"    (score 0.75 → inclusion)
-//  Plan "ANOUAR EL SABAH" → EBV (1.0) → GL "ANOUAR ESSABAH" (0.65)
-//  Plan "ATLAS VOYAGES ORAN" → EBV (1.0) → GL "ATLAS VOYAGES" (0.85)
-
-function comScoreTriangulaire(planName, glLib, ebvIdx){
-  // Score direct (sans EBV)
-  let best = comScore(planName, glLib);
-  let matchedEBV = null;
-
-  // Accélération : chercher d'abord les clients EBV partageant
-  // des mots avec le nom planning (évite O(n) brute-force)
-  const planWordsSet = comWords(planName);
-  const candidates = new Set();
-  planWordsSet.forEach(w => {
-    (ebvIdx.byWord[w] || []).forEach(cl => candidates.add(cl));
-  });
-  // Si aucun candidat par mots → fallback sur tous les clients EBV
-  const pool = candidates.size > 0 ? Array.from(candidates) : ebvIdx.clients;
-
-  pool.forEach(cl => {
-    const sP = comScore(planName, cl.client); // Plan ↔ EBV
-    if(sP < 0.40) return; // Ce client EBV ne correspond pas au planning
-
-    const sG = comScore(cl.client, glLib);   // EBV ↔ GL
-    if(sG < 0.35) return; // Ce client EBV ne correspond pas au GL
-
-    // Score triangulaire : moyenne harmonique des deux scores × bonus
-    const tri = 2 * sP * sG / (sP + sG + 0.001);
-    const boosted = Math.min(tri * 1.20, 1.0);
-    if(boosted > best){
-      best = boosted;
-      matchedEBV = cl.client;
-    }
-  });
-
-  return { score: best, ebvName: matchedEBV };
-}
-
-function comLancer(){
-  if(!COM.hasPlan || !COM.hasGL){
-    alert('Chargez le Planning et le GL PNTG avant de lancer.');
-    return;
-  }
-  const minScore = parseInt(document.getElementById('com-score-range').value) / 100;
-  const strict   = document.getElementById('com-opt-strict').checked;
-  COM.results = {};
-
-  // ═══════════════════════════════════════════════════════════════════
-  // RÈGLE FONDAMENTALE DE MAPPING :
-  // Feuille GL "TK"  ←→ Colonne planning "TK"  (Turkish)
-  // Feuille GL "VY"  ←→ Colonne planning "VY"  (Vueling) ← PAS V7 !
-  // Feuille GL "V7"  ←→ Colonne planning "V7"  (Volotea) ← PAS VY !
-  // Feuille GL "IB"  ←→ Colonne planning "IB"  (Iberia)
-  // Feuille GL "AC"  ←→ Colonne planning "AC"  (Air Canada)
-  // Feuille GL "BJ"  ←→ Colonne planning "BJ"  (Nouvelair)
-  // Feuille GL "TO"  ←→ Colonne planning "TO"  (Transavia)
-  // Feuille GL "BA"  ←→ Colonne planning "BA"  (British Airways)
-  // Chaque feuille GL est rapprochée UNIQUEMENT avec sa colonne planning.
-  // ═══════════════════════════════════════════════════════════════════
-
-  // Itérer sur chaque feuille GL du PNTG
-  Object.entries(COM.glData).forEach(([glSheet, glRows]) => {
-
-    // ── 1. Trouver la colonne planning = même code compagnie ────────────
-    const planColName = Object.keys(COM.planCols).find(k => k === glSheet);
-
-    if(!planColName){
-      // Feuille GL sans colonne planning correspondante → orphelines
-      COM.results[glSheet] = glRows.map((gl,i) => ({
-        planClient:'— [Absent du planning]', planAmt:0,
-        glLib: gl.manualLib || gl.libelle, glAmt: gl.debit,
-        diff: -gl.debit, score:0, glIdx:i,
-        status:'ko', isFuzzy:false, manual:false, isOrphan:true,
-        ebvName:'', origPlanAmt:0, origGLAmt:gl.debit, origGLLib:gl.libelle,
-      }));
-      return;
-    }
-
-    // ── 2. Construire liste planning pour cette compagnie ───────────────
-    const planList = [];
-    Object.entries(COM.planData).forEach(([client, vals]) => {
-      const v = vals[planColName];
-      if(v !== undefined && v !== 0 && !isNaN(v))
-        planList.push({ client, montant: v });
-    });
-
-    // ── 3. Index EBV pour cette compagnie ───────────────────────────────
-    // Utilise BUILTIN_DB[glSheet] = liste clients EBV de la compagnie
-    const ebvIdx = comBuildEBVIndex(glSheet);
-
-    // ── 4. Index GL par montant arrondi (accès O(1)) ────────────────────
-    const glByAmt = {};
-    glRows.forEach((gl, i) => {
-      gl.matched = false;
-      const k = Math.round(gl.debit);
-      if(!glByAmt[k]) glByAmt[k] = [];
-      glByAmt[k].push(i);
-    });
-
-    // ── 5. Passer 1 : rapprochement montant EXACT + libellé ─────────────
-    // Pour chaque client planning, chercher dans GL les lignes
-    // avec le même montant, puis choisir par meilleur score libellé.
-    const lines = [];
-
-    planList.forEach(plan => {
-      const planAmtR = Math.round(plan.montant);
-
-      // Candidats GL avec montant exact
-      const exactCands = (glByAmt[planAmtR] || []).filter(i => !glRows[i].matched);
-
-      let bestScore = 0, bestGLIdx = -1, bestEBV = '';
-
-      if(exactCands.length === 1){
-        // Un seul GL avec ce montant → match direct
-        const res = comScoreTriangulaire(plan.client, glRows[exactCands[0]].libelle, ebvIdx);
-        bestGLIdx  = exactCands[0];
-        // Montant exact = confiance élevée, score libellé est bonus
-        bestScore  = Math.max(res.score, 0.60);
-        bestEBV    = res.ebvName || '';
-
-      } else if(exactCands.length > 1){
-        // Plusieurs GL avec même montant → départager par score libellé+EBV
-        exactCands.forEach(i => {
-          const res = comScoreTriangulaire(plan.client, glRows[i].libelle, ebvIdx);
-          if(res.score > bestScore){
-            bestScore = res.score; bestGLIdx = i; bestEBV = res.ebvName || '';
-          }
-        });
-        // Fallback si score trop faible : prendre le premier (montant = OK)
-        if(bestGLIdx < 0){
-          bestGLIdx = exactCands[0]; bestScore = 0.45;
-        }
-      }
-
-      // Stocker le résultat du passe 1 (provisoire si pas de match)
-      plan._bestScore = bestScore;
-      plan._bestGLIdx = bestGLIdx;
-      plan._bestEBV   = bestEBV;
-      plan._hasExact  = exactCands.length > 0;
-    });
-
-    // ── 6. Passe 2 : rapprochement par libellé seul (sans montant exact) ──
-    // Pour les clients planning sans match montant, chercher par libellé
-    // dans toutes les lignes GL non encore utilisées.
-    if(!strict){
-      planList.filter(plan => plan._bestGLIdx < 0).forEach(plan => {
-        let bestScore = 0, bestGLIdx = -1, bestEBV = '';
-        glRows.forEach((gl, i) => {
-          if(gl.matched) return;
-          const res = comScoreTriangulaire(plan.client, gl.libelle, ebvIdx);
-          if(res.score > bestScore){
-            bestScore = res.score; bestGLIdx = i; bestEBV = res.ebvName || '';
-          }
-        });
-        if(bestScore >= minScore){
-          plan._bestScore = bestScore;
-          plan._bestGLIdx = bestGLIdx;
-          plan._bestEBV   = bestEBV;
-        }
-      });
-    }
-
-    // ── 7. Valider les matchs et construire les lignes résultats ──────────
-    // Trier par score décroissant pour éviter les conflits (meilleur match en premier)
-    planList.sort((a,b) => b._bestScore - a._bestScore);
-
-    planList.forEach(plan => {
-      let { _bestScore:score, _bestGLIdx:gIdx, _bestEBV:ebvName } = plan;
-
-      // Vérifier que la ligne GL n'est pas déjà prise
-      if(gIdx >= 0 && glRows[gIdx].matched){
-        // Chercher une alternative parmi les montants exacts restants
-        const altCands = (glByAmt[Math.round(plan.montant)] || []).filter(i => !glRows[i].matched);
-        if(altCands.length > 0){
-          let altBest = 0;
-          altCands.forEach(i => {
-            const res = comScoreTriangulaire(plan.client, glRows[i].libelle, ebvIdx);
-            if(res.score > altBest){ altBest = res.score; gIdx = i; ebvName = res.ebvName||''; }
-          });
-          score = Math.max(altBest, 0.45);
-        } else {
-          gIdx = -1; score = 0; ebvName = '';
-        }
-      }
-
-      const gl    = gIdx >= 0 ? glRows[gIdx] : null;
-      if(gl) gl.matched = true;
-
-      const glAmt = gl ? (gl.manualAmt ?? gl.debit)  : 0;
-      const glLib = gl ? (gl.manualLib || gl.libelle) : '';
-      const diff  = plan.montant - glAmt;
-      // isFuzzy = match trouvé mais montant différent (match libellé seul)
-      const isFuzzy = gIdx >= 0 && Math.round(plan.montant) !== Math.round(glAmt);
-      const status  = !gl ? 'ko' : Math.abs(diff) < 1 ? 'ok' : 'ko';
-
-      lines.push({
-        planClient: plan.client,
-        planAmt:    plan.montant,
-        glLib, glAmt, diff, score, glIdx: gIdx,
-        status, isFuzzy, manual: false,
-        ebvName,
-        origPlanAmt: plan.montant,
-        origGLAmt:   gl?.debit    || 0,
-        origGLLib:   gl?.libelle  || '',
-      });
-    });
-
-    // ── 8. GL non matchés → lignes orphelines comptables ─────────────────
-    glRows.forEach((gl, i) => {
-      if(!gl.matched){
-        lines.push({
-          planClient: '— [Non dans planning]',
-          planAmt: 0,
-          glLib:   gl.manualLib || gl.libelle,
-          glAmt:   gl.debit,
-          diff:    -gl.debit,
-          score: 0, glIdx: i,
-          status: 'ko', isFuzzy: false, manual: false,
-          isOrphan: true, ebvName: '',
-          origPlanAmt: 0, origGLAmt: gl.debit, origGLLib: gl.libelle,
-        });
-      }
-    });
-
-    // Trier résultats : rapprochés en haut, orphelines en bas
-    lines.sort((a,b) => {
-      if(a.isOrphan && !b.isOrphan) return 1;
-      if(!a.isOrphan && b.isOrphan) return -1;
-      return b.score - a.score;
-    });
-
-    COM.results[glSheet] = lines;
-  });
-
-  // ── 9. Colonnes planning sans feuille GL dans PNTG ──────────────────────
-  Object.keys(COM.planCols).forEach(planCol => {
-    if(COM.results[planCol]) return;
-    const noGLLines = [];
-    Object.entries(COM.planData).forEach(([client, vals]) => {
-      const v = vals[planCol];
-      if(v && v !== 0 && !isNaN(v)){
-        noGLLines.push({
-          planClient: client, planAmt: v,
-          glLib: '— [Feuille GL absente du PNTG]', glAmt: 0,
-          diff: v, score: 0, glIdx: -1,
-          status:'ko', isFuzzy:false, manual:false, isOrphan:false,
-          ebvName:'', origPlanAmt:v, origGLAmt:0, origGLLib:'',
-        });
-      }
-    });
-    if(noGLLines.length) COM.results[planCol] = noGLLines;
-  });
-
-  // ── Affichage ─────────────────────────────────────────────────────────────
-  document.getElementById('com-empty-state').style.display = 'none';
-  document.getElementById('com-table').style.display = '';
-  document.getElementById('com-totaux').style.display = 'flex';
-
-  // Activer le premier onglet disponible
-  const ORDER = ['TK','V7','IB','TO','AC','VY','BJ','NDC TK','BA'];
-  const firstComp = ORDER.find(c => COM.results[c]) || Object.keys(COM.results)[0];
-  if(firstComp){ COM.curComp = firstComp; comBuildCtabs(); }
-  comRenderTable(); comUpdateStats();
-}
-
-
-// ══ RENDU TABLE ════════════════════════════════════════════════════════════
-function comRenderTable(){
-  const comp=COM.curComp;
-  const lines=(COM.results[comp]||[]);
-  const q=(COM.search||'').toLowerCase();
-  const flt=COM.filter;
-  const fmt=n=>n!==0?Math.round(Math.abs(n)).toLocaleString('fr-DZ')+(n<0?' DA (-)':' DA'):'0 DA';
-  const fmtS=n=>Math.round(n).toLocaleString('fr-DZ')+' DA';
-  const scoreColor=s=>s>=.75?'var(--green)':s>=.45?'var(--amber)':'var(--red)';
-
-  const filtered=lines.filter(l=>{
-    if(flt==='ok'    &&(l.status!=='ok'||l.manual)) return false;
-    if(flt==='ko'    &&l.status!=='ko') return false;
-    if(flt==='fuzzy' &&!l.isFuzzy&&!l.manual) return false;
-    if(flt==='man'   &&!l.manual) return false;
-    if(q&&!l.planClient.toLowerCase().includes(q)&&!l.glLib.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  const badges={
-    ok:'<span class="com-badge ok">✅ Rapproché</span>',
-    ko:'<span class="com-badge ko">❌ Écart</span>',
-  };
-
-  document.getElementById('com-tbody').innerHTML=filtered.map((l,i)=>{
-    const pct=Math.round(l.score*100);
-    const scoreBar=l.glIdx>=0?`
-      <div class="com-score-bar">
-        <div class="com-score-bg"><div class="com-score-fill" style="width:${pct}%;background:${scoreColor(l.score)};"></div></div>
-        <span style="font-size:9px;font-family:var(--font-mono);color:${scoreColor(l.score)};font-weight:700;">${pct}%</span>
-      </div>`:'—';
-
-    const diffClass=Math.abs(l.diff)<1?'diff-zero':'diff-nonzero';
-    const diffVal=Math.abs(l.diff)<1?'= 0':'Δ '+Math.round(Math.abs(l.diff)).toLocaleString('fr-DZ');
-    const rowClass=l.status==='ok'?'':(l.isOrphan?'style="background:#fff5f5"':'');
-    const badgeKey=l.manual?'<span class="com-badge man">🔵 Modifié</span>':l.isFuzzy?'<span class="com-badge fuzzy">🟡 Fuzzy</span>':badges[l.status];
-
-    return `<tr ${rowClass} onclick="comOpenModal(${lines.indexOf(l)})">
-      <td class="mono" style="color:var(--txt4);font-size:10px;">${i+1}</td>
-      <td style="font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.planClient}">${l.isOrphan?'<span style="color:var(--txt4);font-style:italic;">'+l.planClient+'</span>':l.planClient}</td>
-      <td>${badgeKey}</td>
-      <td>${scoreBar}</td>
-      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.glLib}${l.ebvName?' [EBV:'+l.ebvName+']':''}">
-        <span style="font-size:10px;color:var(--txt3);">${l.glLib||'<span style="color:var(--txt4);">—</span>'}</span>
-        ${l.ebvName&&l.ebvName!==l.planClient?`<br><span style="font-size:10px;color:var(--sky-deep);font-weight:700;">✓ EBV: ${l.ebvName}</span>`:''}
-      </td>
-      <td class="${l.planAmt>0?'amt-pos':l.planAmt<0?'amt-neg':'mono'}">${l.planAmt!==0?fmtS(l.planAmt):'—'}</td>
-      <td class="${l.glAmt>0?'amt-pos':l.glAmt<0?'amt-neg':'mono'}">${l.glAmt!==0?fmtS(l.glAmt):'—'}</td>
-      <td class="${diffClass}">${diffVal}</td>
-      <td><button onclick="event.stopPropagation();comOpenModal(${lines.indexOf(l)})" style="background:var(--sky-pale);border:1.5px solid var(--bo-sky);border-radius:var(--r-sm);padding:3px 9px;color:var(--sky-deep);font-size:9px;font-weight:700;cursor:pointer;font-family:var(--font-ui);">✏️</button></td>
-    </tr>`;
-  }).join('');
-
-  // Footer totaux
-  const totPlan=filtered.reduce((s,l)=>s+l.planAmt,0);
-  const totGL  =filtered.reduce((s,l)=>s+l.glAmt,0);
-  const totDiff=totPlan-totGL;
-  document.getElementById('com-tfoot').innerHTML=`
-    <tr>
-      <td colspan="5" style="text-align:right;font-size:10px;color:var(--txt3);">TOTAL ${filtered.length} lignes</td>
-      <td class="mono" style="text-align:right;color:var(--sky-deep);">${fmtS(totPlan)}</td>
-      <td class="mono" style="text-align:right;color:var(--green);">${fmtS(totGL)}</td>
-      <td class="${Math.abs(totDiff)<1?'diff-zero':'diff-nonzero'}">${Math.abs(totDiff)<1?'= 0':'Δ '+Math.round(Math.abs(totDiff)).toLocaleString('fr-DZ')}</td>
-      <td></td>
-    </tr>`;
-}
-
-// ══ STATS ══════════════════════════════════════════════════════════════════
-function comUpdateStats(){
-  const comp = COM.curComp;
-  const lines = COM.results[comp] || [];
-  const totPlan=lines.reduce((s,l)=>s+l.planAmt,0);
-  const totGL  =lines.reduce((s,l)=>s+l.glAmt,0);
-  const ok=lines.filter(l=>l.status==='ok').length;
-  const ko=lines.filter(l=>l.status==='ko').length;
-  const ecart=Math.round(Math.abs(totPlan-totGL));
-  const fmt=n=>Math.round(n).toLocaleString('fr-DZ')+' DA';
-  document.getElementById('ctot-clients').textContent=lines.length;
-  document.getElementById('ctot-ok').textContent=ok;
-  document.getElementById('ctot-ko').textContent=ko;
-  document.getElementById('ctot-plan-total').textContent=fmt(totPlan);
-  document.getElementById('ctot-gl-total').textContent=fmt(totGL);
-  const badge=document.getElementById('ctot-ecart-badge');
-  badge.textContent=ecart<1?'✅ Équilibré':'Écart : '+ecart.toLocaleString('fr-DZ')+' DA';
-  badge.className='com-ecart-badge '+(ecart<1?'zero':'nonzero');
-}
-
-// ══ FILTRES ═══════════════════════════════════════════════════════════════
-function comSetFilter(f){
-  COM.filter=f;
-  document.querySelectorAll('.com-fbtn').forEach(b=>b.classList.remove('on'));
-  document.getElementById('cfb-'+f).classList.add('on');
-  comRenderTable();
-}
-function comFilterTable(){
-  COM.search=document.getElementById('com-search').value;
-  comRenderTable();
-}
-
-// ══ MODAL EDIT ════════════════════════════════════════════════════════════
-function comOpenModal(lineIdx){
-  const comp=COM.curComp;
-  const lines=COM.results[comp]||[];
-  const l=lines[lineIdx];
-  if(!l) return;
-  COM.editIdx=lineIdx;
-  const fmt=n=>Math.round(n);
-  document.getElementById('com-modal-title').textContent='✏️ Correction — '+l.planClient;
-  document.getElementById('com-modal-info').innerHTML=
-    `<b>Compagnie :</b> ${comp}&nbsp;&nbsp;|&nbsp;&nbsp;<b>Statut :</b> ${l.status==='ok'?'✅ Rapproché':'❌ Écart'}<br>
-     <b>Libellé GL :</b> ${l.origGLLib||'—'}<br>
-     <b>Différence actuelle :</b> <span style="color:${Math.abs(l.diff)<1?'var(--green)':'var(--red)'};">${Math.round(l.diff).toLocaleString('fr-DZ')} DA</span>`;
-  document.getElementById('com-inp-plan').value=fmt(l.planAmt)||'';
-  document.getElementById('com-inp-gl').value=fmt(l.glAmt)||'';
-  document.getElementById('com-inp-lib').value=l.glLib||'';
-  document.getElementById('com-modal').classList.add('on');
-}
-function comModalClose(){
-  document.getElementById('com-modal').classList.remove('on');
-  COM.editIdx=null;
-}
-function comModalReset(){
-  const comp=COM.curComp;
-  const l=COM.results[comp]?.[COM.editIdx];
-  if(!l) return;
-  l.planAmt=l.origPlanAmt; l.glAmt=l.origGLAmt; l.glLib=l.origGLLib;
-  l.diff=l.planAmt-l.glAmt; l.manual=false;
-  l.status=Math.abs(l.diff)<1?'ok':'ko';
-  if(l.glIdx>=0&&COM.glData[comp]?.[l.glIdx]){ COM.glData[comp][l.glIdx].manualAmt=null; COM.glData[comp][l.glIdx].manualLib=null; }
-  comModalClose(); comRenderTable(); comUpdateStats();
-}
-function comModalConfirm(){
-  const comp=COM.curComp;
-  const l=COM.results[comp]?.[COM.editIdx];
-  if(!l) return;
-  const newPlan=parseFloat(document.getElementById('com-inp-plan').value)||0;
-  const newGL  =parseFloat(document.getElementById('com-inp-gl').value)||0;
-  const newLib =document.getElementById('com-inp-lib').value.trim();
-  l.planAmt=newPlan; l.glAmt=newGL;
-  l.glLib=newLib||l.glLib;
-  l.diff=newPlan-newGL;
-  l.status=Math.abs(l.diff)<1?'ok':'ko';
-  l.manual=true;
-  if(l.glIdx>=0&&COM.glData[comp]?.[l.glIdx]){
-    COM.glData[comp][l.glIdx].manualAmt=newGL;
-    COM.glData[comp][l.glIdx].manualLib=newLib||null;
-  }
-  comModalClose(); comRenderTable(); comUpdateStats();
-}
-
-// ══ RESET RÉSULTATS ═══════════════════════════════════════════════════════
-function comReset(){
-  if(!Object.keys(COM.results).length) return;
-  if(!confirm('Réinitialiser tous les résultats de rapprochement ? (les fichiers restent chargés)')) return;
-  COM.results={};
-  Object.values(COM.glData).forEach(rows=>rows.forEach(r=>{r.matched=false;r.manualAmt=null;r.manualLib=null;}));
-  document.getElementById('com-empty-state').style.display='flex';
-  document.getElementById('com-table').style.display='none';
-  document.getElementById('com-totaux').style.display='none';
-  document.getElementById('com-tbody').innerHTML='';
-  document.getElementById('com-tfoot').innerHTML='';
-}
-
-// ══ EXPORT ════════════════════════════════════════════════════════════════
-function comExport(){
-  if(!Object.keys(COM.results).length){ alert('Aucun résultat.'); return; }
-  const wb=XLSX.utils.book_new(); wb.Props={Author:'boua.kar',Company:'Four Winds Travels',Title:'FWT Analytics Pro',Comments:'© boua.kar — Mars 2026'};
-  const fmtN=n=>Math.round(n);
-
-  Object.entries(COM.results).forEach(([comp,lines])=>{
-    const headers=['#','CLIENT PLANNING','NOM GL','STATUT','SCORE %','PLANNING (DA)','GL (DA)','ÉCART (DA)','MODIFIÉ'];
-    const rows=[headers];
-    lines.forEach((l,i)=>{
-      const statusLbl=l.manual?'Modifié':l.status==='ok'?'Rapproché':'Écart';
-      rows.push([i+1,l.planClient,l.glLib,statusLbl,Math.round(l.score*100),fmtN(l.planAmt),fmtN(l.glAmt),fmtN(l.diff),l.manual?'OUI':'NON']);
-    });
-    rows.push([]);
-    const totPlan=lines.reduce((s,l)=>s+l.planAmt,0);
-    const totGL  =lines.reduce((s,l)=>s+l.glAmt,0);
-    rows.push(['','','TOTAL','',fmtN(totPlan),'',fmtN(totGL),fmtN(totPlan-totGL),'']);
-    const ws=XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols']=[{wch:4},{wch:36},{wch:36},{wch:12},{wch:8},{wch:14},{wch:14},{wch:14},{wch:8}];
-    XLSX.utils.book_append_sheet(wb,ws,comp.replace(/\s/g,'_').substring(0,31));
-  });
-
-  // Feuille récap
-  const recapRows=[['COMPAGNIE','NB CLIENTS','RAPPROCHÉS','ÉCARTS','TOTAL PLANNING','TOTAL GL','ÉCART NET']];
-  Object.entries(COM.results).forEach(([comp,lines])=>{
-    const ok=lines.filter(l=>l.status==='ok').length;
-    const ko=lines.filter(l=>l.status==='ko').length;
-    const totP=lines.reduce((s,l)=>s+l.planAmt,0);
-    const totG=lines.reduce((s,l)=>s+l.glAmt,0);
-    recapRows.push([comp,lines.length,ok,ko,Math.round(totP),Math.round(totG),Math.round(totP-totG)]);
-  });
-  const wsR=XLSX.utils.aoa_to_sheet(recapRows);
-  wsR['!cols']=[{wch:12},{wch:10},{wch:12},{wch:8},{wch:16},{wch:16},{wch:14}];
-  XLSX.utils.book_append_sheet(wb,wsR,'RECAP');
-
-  XLSX.writeFile(wb,'RAP_COM_'+new Date().toISOString().slice(0,10)+'.xlsx');
-}
-
-// ══ UTILITAIRES ═══════════════════════════════════════════════════════════
-function comSetStatus(id,type,msg){
-  const el=document.getElementById(id+'-status');
-  if(!el) return;
-  el.className='com-status '+type; el.textContent=msg;
-}
-function comShowProg(id){
-  const p=document.getElementById(id+'-prog'); if(p) p.style.display='block';
-  let w=0; const iv=setInterval(()=>{ w=Math.min(w+12,85); const f=document.getElementById(id+'-prog-fill'); if(f) f.style.width=w+'%'; if(w>=85) clearInterval(iv); },80);
-}
-function comHideProg(id){
-  const f=document.getElementById(id+'-prog-fill'); if(f) f.style.width='100%';
-  setTimeout(()=>{ const p=document.getElementById(id+'-prog'); if(p) p.style.display='none'; },400);
-}
-function comUpdateBtn(){
-  const btn=document.getElementById('com-run-btn');
-  const hint=document.getElementById('com-run-hint');
-  btn.disabled=!(COM.hasPlan&&COM.hasGL);
-  if(!COM.hasPlan&&!COM.hasGL) hint.textContent='Chargez le Planning et le GL PNTG';
-  else if(!COM.hasPlan) hint.textContent='⚠️ Planning manquant';
-  else if(!COM.hasGL)   hint.textContent='⚠️ GL PNTG manquant';
-  else {
-    const glSheets  = Object.keys(COM.glData);
-    const planCols  = Object.keys(COM.planCols);
-    const paired    = glSheets.filter(s => planCols.includes(s));
-    const onlyGL    = glSheets.filter(s => !planCols.includes(s));
-    const onlyPlan  = planCols.filter(s => !glSheets.includes(s));
-    let msg = `✅ Prêt — ${Object.keys(COM.planData).length} clients · ${paired.length} paires (${paired.join(', ')})`;
-    if(onlyGL.length)   msg += ` · GL seul: ${onlyGL.join(', ')}`;
-    if(onlyPlan.length) msg += ` · Plan seul: ${onlyPlan.join(', ')}`;
-    hint.textContent = msg;
-  }
-}
-
-
-
-
-// ══════════════════════════════════════════════════════════════════════════
 //  MODULE STATISTIQUES — FWS Analytics Pro
 //  Source libellés : BASE (plan comptable JBR/EBV, types 411·165·181)
 //  Colonnes fichier : JOURNAL|FOLIO|N°LIGNE|DATE|COMPTE|AUXILIAIRE|
@@ -17412,9 +16597,11 @@ function isNDCFac(r){
 function sNDCSym(r){
   // Résout le sous-type d'une ligne journal 26-1 ('TK NDC')
   const base=SJMAP[r.journal];
+  if(STAT.ndc==='tk'&&(base==='TK'||base==='TK NDC')) return 'TK';   // v124 : TK combiné = UNE seule compagnie
   if(base!=='TK NDC') return base;
   return isNDCFac(r)?'NDC_FAC':'NDC_EBV';
 }
+function _sNDCRaw(r){ const base=SJMAP[r.journal]; return base!=='TK NDC'?base:(isNDCFac(r)?'NDC_FAC':'NDC_EBV'); }   // sous-type réel (canal)
 const SCOL={
   BA:'#002050',VY:'#fdb913',BJ:'#e3000f',AC:'#f01428',
   V7:'#ff6900',TK:'#e3000f','TK NDC':'#00b3e0',
@@ -18100,13 +17287,17 @@ function statEvoHTML(pct){
 /* ── Filtre Compagnie — supporte la SÉLECTION MULTIPLE ───────────────
    STAT.comp peut désormais valoir : 'ALL' (toutes) | 'VY' (1 compagnie,
    compat. historique) | Set{'VY','TK',...} (plusieurs compagnies). */
+/* v125 — test d'appartenance à une sélection de compagnies : en mode ★ TK COMBINÉ, TK (GDS + NDC) est toujours inclus */
+function _compHas(f,s){ if(!f||f==='ALL') return true; if(STAT.ndc==='tk'&&(s==='NDC_EBV'||s==='NDC_FAC')) s='TK'; return f instanceof Set?f.has(s):s===f; }
 function sCompMatch(sym){
   if(STAT.comp==='ALL') return true;
+  if(STAT.ndc==='tk'&&(sym==='NDC_EBV'||sym==='NDC_FAC')) sym='TK';   // v126 : les canaux NDC suivent la puce TK
   if(STAT.comp instanceof Set) return STAT.comp.has(sym);
   return sym===STAT.comp;
 }
 function sCompLabel(){
   if(STAT.comp==='ALL') return 'Toutes compagnies';
+  if(STAT.ndc==='tk'){ if(STAT.comp==='ALL') return '★ TK combiné · toutes compagnies'; const o=[...((STAT.comp instanceof Set)?STAT.comp:[STAT.comp])].filter(x=>!['TK','NDC_EBV','NDC_FAC'].includes(x)).sort(); return ['★ TK combiné',...o].join(' + '); }
   if(STAT.comp instanceof Set){
     const arr=[...STAT.comp].sort();
     return arr.length<=3 ? arr.join(' + ') : `${arr.length} compagnies (${arr.slice(0,2).join(', ')}…)`;
@@ -18160,9 +17351,22 @@ function sSetComp(c,el){
 
 /* ── NDC ────────────────────────────────────────────────────────────── */
 function sSetNDC(v,btn){
+  // v126 — ★ TK COMBINÉ : 1er clic = sélectionne TK (coché dans les puces, d'autres compagnies peuvent s'ajouter) ; 2e clic = désélectionne
+  if(v==='tk'&&STAT.ndc==='tk'){ v='all'; btn=document.querySelector('.stat-ndc-btn'); }
+  const was=STAT.ndc;
   STAT.ndc=v;
+  if(v==='tk'&&was!=='tk'){
+    const set=(STAT.comp instanceof Set)?new Set(STAT.comp):new Set(STAT.comp&&STAT.comp!=='ALL'?[STAT.comp]:[]);
+    STAT._tkAdded=!set.has('TK'); set.delete('NDC_FAC'); set.delete('NDC_EBV'); set.add('TK'); STAT.comp=set;
+  }else if(was==='tk'&&v!=='tk'){
+    if(STAT.comp instanceof Set){ if(STAT._tkAdded) STAT.comp.delete('TK'); if(!STAT.comp.size) STAT.comp='ALL'; }
+    STAT._tkAdded=false;
+  }
+  try{ sRefreshCompChips(); }catch(e){}
   document.querySelectorAll('.stat-ndc-btn').forEach(b=>b.classList.remove('on'));
   if(btn) btn.classList.add('on');
+  // v120 : ★ TK COMBINÉ → ré-analyse et ouvre la statistique dédiée
+  if(STAT.raw&&STAT.raw.length){ try{ statAnalyze(); }catch(e){ console.warn('TK combiné :',e); } }
 }
 
 /* ── REDRESSEMENTS — détection par mot-clé uniquement, sans seuil de montant ──
@@ -18586,14 +17790,18 @@ function _redEntitiesComps(comps){return comps.map(c=>{const sym=(typeof c==='st
    donnait donc pas ses propres statistiques. La fiche ci-dessous les détaille pour la sélection,
    à fenêtre identique N / N-1 (jamais année complète vs année partielle, même avec tous les mois cochés).
    ══════════════════════════════════════════════════════════════════════ */
-function _commSelSyms(){ return (STAT.comp instanceof Set)?[...STAT.comp]:((STAT.comp&&STAT.comp!=='ALL')?[STAT.comp]:[]); }
+function _commSelSyms(){
+  let a=(STAT.comp instanceof Set)?[...STAT.comp]:((STAT.comp&&STAT.comp!=='ALL')?[STAT.comp]:[]);
+  if(STAT.ndc==='tk'&&a.length) a=['TK',...a.filter(x=>!['TK','NDC_EBV','NDC_FAC'].includes(x))];
+  return a;
+}
 function _commCARows(sym,yo,inWin){            // lignes de CA d'une compagnie (BA/TO : vente centralisée, compte inter-unité)
-  const oT=STAT.type,oC=STAT.comp;
+  const oT=STAT.type,oC=STAT.comp,oN=STAT.ndc;
   try{
     if(sym==='BA'||sym==='TO') STAT.type='all';
-    STAT.comp=new Set([sym]);
+    STAT.comp=new Set([sym]); if(oN==='tk') STAT.ndc='all';
     return sRawFiltered(yo,true).filter(inWin);
-  } finally { STAT.type=oT; STAT.comp=oC; }
+  } finally { STAT.type=oT; STAT.comp=oC; STAT.ndc=oN; }
 }
 function _commFicheData(){
   const syms=_commSelSyms();
@@ -18856,7 +18064,7 @@ function _cdModel(){
   const rateTot=cols.map((y,i)=>ca.tot[i]>0?com.tot[i]/ca.tot[i]*100:null);
   let gCA=null,gCom=null;
   { const oC=STAT.comp;
-    try{ STAT.comp='ALL'; const MG=ecModel(g,1), gSl=[...new Set(MG.keys.map(k=>k.slice(4)))];
+    try{ STAT.comp='ALL'; const MG=_noNdc(()=>ecModel(g,1)), gSl=[...new Set(MG.keys.map(k=>k.slice(4)))];
       const gs=(map,y)=>{ let t=0; map.forEach(mm=>{ gSl.forEach(s=>{ t+=mm.get(y+s)||0; }); }); return t; };
       gCA=cols.map(y=>gs(MG.caMap,y)); gCom=cols.map(y=>gs(MG.comMap,y));
     }catch(e){ gCA=null; gCom=null; } finally{ STAT.comp=oC; } }
@@ -19019,8 +18227,8 @@ function printCompDetail(){
    A = adaptateur d'écriture : {W,SZ,heading(t,l),para(t,color,bold,size),bullet(t,c),tc,tr,tbl,spacer,img(svg,descr,wCm,hCm)->Promise<xml>,numTitle(i,t)} */
 function _cdAllTotals(){
   const o=STAT.comp; let ca=0,com=0;
-  try{ STAT.comp='ALL'; const m=sCAByCompany(true); m.forEach(v=>{ ca+=v; }); }catch(e){ ca=0; } finally{ STAT.comp=o; }
-  try{ com=comRawFiltered(undefined,true).reduce((t,r)=>t+r.credit,0); }catch(e){ com=0; }
+  try{ STAT.comp='ALL'; _noNdc(()=>sRawFiltered(undefined,false,true)).forEach(r=>{ ca+=r.debit; }); /* v123 : MÊME PÉRIODE (plus toutes les années) */ }catch(e){ ca=0; } finally{ STAT.comp=o; }
+  try{ com=_noNdc(()=>comRawFiltered(undefined,true)).reduce((t,r)=>t+r.credit,0); }catch(e){ com=0; }
   return {ca,com};
 }
 async function _cdWordBlocks(D,A){
@@ -19102,7 +18310,7 @@ async function exportRapportCompagnieDetail(){
     const bp=[];
     bp.push(_fwHeading('RAPPORT DÉTAILLÉ — '+selTxt,1));
     bp.push(_fwPara(`Analyse ${D.Y} comparée à ${D.cols.slice(1).join(', ')} (profondeur N-${D.d}) · évolution ${_CD_GL[g]} · ${typeof sPeriodLabel==='function'?sPeriodLabel():''}${D.cap<12?' · mêmes mois Jan–'+SMOIS[D.cap-1]+' sur toutes les années':''}`,'6b7280',false,18));
-    bp.push(_fwPara(`Filtres actifs : ${STAT.type==='all'?'tous comptes':'compte '+STAT.type} · NDC : ${STAT.ndc||'all'} · redressements : ${STAT.redMode||'all'}${STAT.selectedClients&&STAT.selectedClients.length?' · '+STAT.selectedClients.length+' client(s) filtré(s) (CA seulement)':''}. Montants en DA.`,'6b7280',false,16));
+    bp.push(_fwPara(`Filtres actifs : ${STAT.type==='all'?'tous comptes':'compte '+STAT.type} · NDC : ${STAT.ndc==='tk'?'TK combiné':(STAT.ndc||'all')} · redressements : ${STAT.redMode||'all'}${STAT.selectedClients&&STAT.selectedClients.length?' · '+STAT.selectedClients.length+' client(s) filtré(s) (CA seulement)':''}. Montants en DA.`,'6b7280',false,16));
     const blocks=await _cdWordBlocks(D,A); blocks.forEach(x=>bp.push(x));
     try{ bp.push(..._redWordBlock(_redHFw(),redScopeData({syms:D.syms},null),{num:(blocks.filter(x=>0).length+8)+'.',kind:'comp',W:W,sz:SZ,hasRef:true,refName:'de la compagnie'})); }catch(e){ console.warn('Redressements :',e); }
     bp.push(_fwSpacer(200));
@@ -19117,7 +18325,7 @@ async function exportRapportCompagnieDetail(){
 /* v114 — SKIN PRO + NAVIGATION LATÉRALE (icônes SVG par vue) — préférences mémorisées (localStorage protégé) */
 (function(){
   const P={home:'M3 11l9-8 9 8v10H3z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M4 20V10M10 20V4M16 20v-8M22 20H2',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z',alert:'M12 3l10 18H2zM12 10v5M12 18h.01',user:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',pie:'M21 12A9 9 0 1 1 12 3v9zM15 3.5A9 9 0 0 1 20.5 9H15z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',plane:'M2 16l20-8-8 14-3-6z',brief:'M3 7h18v13H3zM8 7V4h8v3',trend:'M3 17l6-6 4 4 8-8',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',calc:'M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',tool:'M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',cols:'M5 20V8M12 20V4M19 20v-9'};
-  const M={dash:'home',rank:'list',chart:'chart',top:'star',mv:'star',alertes:'alert',hausses:'trend',clievol:'user',cliperf:'target',segment:'pie',anciennete:'clock',pareto:'chart',comp:'plane',commission:'brief',evolcie:'trend',folio:'cal',quinz:'cal',evol:'trend',heat:'grid',compare:'cols',stats:'calc',red:'tool',redress:'tool',insights:'bulb'};
+  const M={dash:'home',rank:'list',chart:'chart',top:'star',mv:'star',alertes:'alert',hausses:'trend',tkc:'plane',clievol:'user',cliperf:'target',segment:'pie',anciennete:'clock',pareto:'chart',comp:'plane',commission:'brief',evolcie:'trend',folio:'cal',quinz:'cal',evol:'trend',heat:'grid',compare:'cols',stats:'calc',red:'tool',redress:'tool',insights:'bulb'};
   function get(k,d){ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }
   function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function icons(){
@@ -19258,8 +18466,7 @@ function statAnalyze(){
     // réduire à la sélection déjà en cours (sinon impossible d'ajouter un autre client
     // une fois qu'un premier est sélectionné → "manque de nom client").
     const rowsGlobal = STAT.raw.filter(r=>{
-      if(STAT.type==='411'&&!r.compte.startsWith('411')) return false;
-      if(STAT.type==='18' &&!r.compte.startsWith('18'))  return false;
+      // v121 : base GLOBALE du portefeuille → le filtre « type de compte » (411 / 18xxx) n'est volontairement PAS appliqué ici
       const sym=sNDCSym(r)||(r.journal?'AUT':null);
       if(!sCompMatch(sym)) return false;
       if(STAT.ndc!=='all'){
@@ -19297,7 +18504,7 @@ function statAnalyze(){
     });
     STAT.aggAll=[...mapG.values()].map(o=>({...o, name:sResolveName(o.aux,o.compte,o.libFichier)})).sort((a,b)=>b.total-a.total);
     STAT.rankGlobalTotal = STAT.aggAll.length;
-    if(STAT.selectedClients && STAT.selectedClients.length>0){
+    if((STAT.selectedClients && STAT.selectedClients.length>0)||STAT.type!=='all'){
       const rankByKey=new Map();
       STAT.aggAll.forEach((o,i)=>rankByKey.set(o.compte+'|'+o.aux, i+1));
       STAT.agg.forEach(o=>{
@@ -19333,7 +18540,7 @@ function statAnalyze(){
       }
       const ct=sCompLabel();
       const tt=STAT.type==='all'?'411+18xx':STAT.type==='411'?'Agences 411':'Unités 18xx';
-      const nt=STAT.ndc==='ndc'?'· NDC Facture':STAT.ndc==='ebv'?'· NDC EBV':STAT.ndc==='std'?'· Hors NDC':'';
+      const nt=STAT.ndc==='tk'?'· TK combiné':STAT.ndc==='ndc'?'· NDC Facture':STAT.ndc==='ebv'?'· NDC EBV':STAT.ndc==='std'?'· Hors NDC':'';
       const rt=STAT.redMode==='excl'?'· Sans Redress.':STAT.redMode==='only'?'· Redress. seuls':'';
       const qt=STAT.quinzaine!=='all'?`· Q${STAT.quinzaine} (${STAT.quinzaine==='1'?'1-15':'16-fin'})`:'';
       pill.textContent=`${ft} · ${ct} · ${tt} ${nt} ${rt} ${qt}`.replace(/\s+/g,' ').trim();
@@ -19401,7 +18608,7 @@ function sRenderFilterBar(){
   // Compagnie (= aussi le cross-filter posé en cliquant un graphique)
   if(STAT.comp!=='ALL') chips.push({k:'comp',lbl:`✈️ ${sCompLabel()}`,xfilter:true});
   // NDC
-  if(STAT.ndc!=='all') chips.push({k:'ndc',lbl:`🔍 ${STAT.ndc==='ndc'?'NDC Facture (706012)':STAT.ndc==='ebv'?'NDC EBV (7081111)':'Hors NDC'}`});
+  if(STAT.ndc!=='all') chips.push({k:'ndc',lbl:`🔍 ${STAT.ndc==='tk'?'★ TK combiné':STAT.ndc==='ndc'?'NDC Facture (706012)':STAT.ndc==='ebv'?'NDC EBV (7081111)':'Hors NDC'}`});
   if(STAT.redMode!=='excl') chips.push({k:'red',lbl:`⚖ ${STAT.redMode==='all'?'Avec Redressements':'Redressements seuls'}`});
 
   if(!chips.length){w.classList.remove('on');w.innerHTML='';return;}
@@ -20489,6 +19696,7 @@ function _ecBars(keys,vals,g,color,title){
 }
 /* ── Impression générique (fenêtre dédiée) ── */
 function _statPrintWin(title,bodyHTML,landscape){
+  bodyHTML=_pdmIntoHtml(bodyHTML);
   const css=`body{font-family:Arial,sans-serif;color:#111;margin:14px;font-size:9px}h1{font-size:15px;margin:0 0 2px;color:#05101f}.sub{font-size:9px;color:#6b7280;margin-bottom:10px}
   table{border-collapse:collapse;width:100%;margin:4px 0 12px}th{background:#05101f;color:#fff;padding:4px 5px;font-size:8px;text-align:left;letter-spacing:.3px}th.r,td.r{text-align:right}
   td{padding:3px 5px;border-bottom:1px solid #e5e7eb;vertical-align:top}tfoot td{background:#05101f;color:#fff;font-weight:800}.ec-evo{font-size:7px;font-weight:800;line-height:1.15}
@@ -21018,6 +20226,211 @@ function printHausses(){
   _statPrintWin('Hausses — agences & compagnies',`<h1>📈 Hausses — agences &amp; compagnies</h1><div class="sub">${R.A.Y} vs ${R.A.P} — ${R.A.lbl} · hausse ≥ ${R.th.pct} % et ≥ ${SFM(R.th.min)} · ${new Date().toLocaleDateString('fr-FR')}</div>`+_huBody(R,true),true);
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   v120 — TK COMBINÉ (Turkish Airlines) : TK (GDS) + TK NDC EBV + TK NDC-F = UNE seule compagnie pour le CHIFFRE D'AFFAIRES,
+   mais la COMMISSION distingue NDC-F (méthode de calcul différente) : « GDS + NDC EBV » d'un côté, « NDC-F » de l'autre.
+   Sélecteur latéral « ★ TK COMBINÉ » (STAT.ndc='tk') : restreint toutes les vues à la famille TK et s'affiche dans tous les rapports.
+   ══════════════════════════════════════════════════════════════════════ */
+const _TK_K=['TK','NDC_EBV','NDC_FAC'];
+const _TK_LBL={TK:'TK GDS',NDC_EBV:'TK NDC EBV',NDC_FAC:'TK NDC-F'};
+const _TK_COL={TK:'#e3000f',NDC_EBV:'#0891b2',NDC_FAC:'#7c3aed'};
+function _tkFam(s){ return s==='TK'||s==='NDC_EBV'||s==='NDC_FAC'; }
+const _TK_LABEL='TK combiné (GDS + NDC EBV + NDC-F)';
+function _tkWith(fn){ const o=STAT.ndc; STAT.ndc='tk'; try{ return fn(); } finally{ STAT.ndc=o; } }
+function tkModel(){
+  if(!STAT.raw||!STAT.raw.length) return null;
+  const Y=STAT.year||new Date().getFullYear(), P=Y-1, hasP=!STAT.allYears;
+  const mo=()=>Array.from({length:12},()=>({TK:0,NDC_EBV:0,NDC_FAC:0}));
+  const agg=(rows,isCom)=>{ const a=mo(); rows.forEach(r=>{ const s=isCom?r.sym:(_sNDCRaw(r)||''); if(!_tkFam(s)) return;
+    const m=r.month||r.folio||(r.date?r.date.getMonth()+1:0); if(m>=1&&m<=12) a[m-1][s]+=isCom?(r.credit||0):(r.debit||0); }); return a; };
+  const rowsY=_tkWith(()=>sRawFiltered(Y,false,true)), rowsP=hasP?_tkWith(()=>sRawFiltered(P,false,true)):[];
+  const comY=_tkWith(()=>comRawFiltered(Y,true)), comP=hasP?_tkWith(()=>comRawFiltered(P,true)):[];
+  const caY=agg(rowsY),caP=agg(rowsP),cmY=agg(comY,true),cmP=agg(comP,true);
+  const tot=a=>{ const t={TK:0,NDC_EBV:0,NDC_FAC:0}; a.forEach(m=>_TK_K.forEach(k=>t[k]+=m[k])); t.all=t.TK+t.NDC_EBV+t.NDC_FAC; t.gds=t.TK+t.NDC_EBV; return t; };
+  const tCaY=tot(caY),tCaP=tot(caP),tCmY=tot(cmY),tCmP=tot(cmP);
+  const months=[]; for(let i=0;i<12;i++){ const s=m=>m.TK+m.NDC_EBV+m.NDC_FAC; if(s(caY[i])||s(caP[i])||s(cmY[i])||s(cmP[i])) months.push(i); }
+  const ag=new Map(); rowsY.forEach(r=>{ const s=_sNDCRaw(r); if(!_tkFam(s)) return; const k=r.compte+'|'+(r.aux||r.compte); let o=ag.get(k); if(!o){ o={key:k,name:sResolveName(r.aux,r.compte,r.libelle),TK:0,NDC_EBV:0,NDC_FAC:0}; ag.set(k,o); } o[s]+=r.debit||0; });
+  // v121 — BASE GLOBALE : toutes compagnies (TK combiné = 1 compagnie), tous types de compte et clients, mêmes période/NDC ignoré
+  const gRows=y=>{ const o=STAT.ndc; STAT.ndc='all'; try{ return sRawFiltered(y,true,true,true); } finally{ STAT.ndc=o; } };
+  const gAgg=rows=>{ const cie=new Map(),cli=new Map(),mon=Array(12).fill(0); let tot=0;
+    rows.forEach(r=>{ let s=sNDCSym(r)||(r.journal?'AUT':null); if(!s) return; if(s==='NDC_FAC'||s==='NDC_EBV') s='TK'; const d=r.debit||0; tot+=d; cie.set(s,(cie.get(s)||0)+d);
+      const m=r.month||r.folio||(r.date?r.date.getMonth()+1:0); if(m>=1&&m<=12) mon[m-1]+=d; const k=r.compte+'|'+(r.aux||r.compte); cli.set(k,(cli.get(k)||0)+d); });
+    const cr=[...cie.entries()].sort((a,b)=>b[1]-a[1]), kr=[...cli.entries()].sort((a,b)=>b[1]-a[1]);
+    return {tot,mon,nCie:cr.length,rankTK:cr.findIndex(e=>e[0]==='TK')+1,cliRank:new Map(kr.map((e,i)=>[e[0],i+1])),nCli:kr.length}; };
+  const gY=gAgg(gRows(Y)), gP=hasP?gAgg(gRows(P)):{tot:0,mon:Array(12).fill(0),nCie:0,rankTK:0,cliRank:new Map(),nCli:0};
+  const agencies=[...ag.values()].map(o=>({...o,all:o.TK+o.NDC_EBV+o.NDC_FAC,gRank:gY.cliRank.get(o.key)||0})).filter(o=>o.all>0).sort((a,b)=>b.all-a.all);
+  return {Y,P,hasP,gY,gP,caY,caP,cmY,cmP,tCaY,tCaP,tCmY,tCmP,months,agencies,hasCom:(tCmY.TK+tCmY.NDC_EBV+tCmY.NDC_FAC+tCmP.TK+tCmP.NDC_EBV+tCmP.NDC_FAC)>0};
+}
+const _tkEv=(v,p)=>p>0?((v-p)/p*100):null;
+const _tkEvTxt=e=>e===null?'—':((e>=0?'▲ +':'▼ ')+e.toFixed(1).replace('.',',')+' %');
+const _tkEvCol=e=>e===null?'#9ca3af':(e>=0?'#059669':'#dc2626');
+const _tkPct=(v,b)=>b>0?(v/b*100).toFixed(1).replace('.',',')+' %':'—';
+function _tkSvg(M,exp){
+  const P=exp?{t:'#334155',g:'#e2e8f0'}:{t:'var(--txt2)',g:'var(--bo)'}, E=_fwSvgEsc;
+  if(!M.months.length) return '';
+  const W=800,H=320,PL=70,PR=16,PT=36,PB=34,iw=W-PL-PR,ih=H-PT-PB, gw=iw/M.months.length, bw=Math.min(44,gw*.62);
+  const sum=m=>m.TK+m.NDC_EBV+m.NDC_FAC, mx=Math.max(1,...M.months.map(i=>Math.max(sum(M.caY[i]),sum(M.caP[i]))));
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">`;
+  _TK_K.forEach((k,i)=>{ s+=`<rect x="${PL+i*110}" y="10" width="10" height="10" fill="${_TK_COL[k]}"/><text x="${PL+i*110+14}" y="19" font-size="10" style="fill:${P.t}">${E(_TK_LBL[k])}</text>`; });
+  if(M.hasP) s+=`<line x1="${PL+340}" x2="${PL+362}" y1="15" y2="15" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/><text x="${PL+367}" y="19" font-size="10" style="fill:${P.t}">Total ${M.P}</text>`;
+  for(let i=0;i<=4;i++){ const y=PT+ih-ih*i/4; s+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" style="stroke:${P.g}"/><text x="${PL-6}" y="${y+3}" font-size="9" text-anchor="end" style="fill:${P.t}">${_gxAx(mx*i/4)}</text>`; }
+  M.months.forEach((mi,i)=>{ const cx=PL+gw*i+gw/2; let y0=PT+ih;
+    _TK_K.forEach(k=>{ const h=M.caY[mi][k]/mx*ih; if(h>0){ y0-=h; s+=`<rect x="${cx-bw/2}" y="${y0}" width="${bw}" height="${h}" fill="${_TK_COL[k]}"><title>${E(SMOIS[mi]+' '+_TK_LBL[k]+' : '+SFM(M.caY[mi][k]))}</title></rect>`; } });
+    s+=`<text x="${cx}" y="${H-14}" font-size="10" text-anchor="middle" style="fill:${P.t}">${SMOIS[mi]}</text>`; });
+  if(M.hasP){ const pts=M.months.map((mi,i)=>`${PL+gw*i+gw/2},${PT+ih-sum(M.caP[mi])/mx*ih}`).join(' '); s+=`<polyline fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5,3" points="${pts}"/>`; }
+  return s+'</svg>';
+}
+function _tkBody(M,exp){
+  const E=_redEsc, sum=m=>m.TK+m.NDC_EBV+m.NDC_FAC;
+  const kpi=(l,v,s,c)=>`<div style="flex:1;min-width:170px;border:1px solid #e5e7eb;border-top:3px solid ${c};border-radius:8px;padding:8px 11px;background:var(--surface,#fff)"><div style="font-size:9px;color:#6b7280;font-weight:800;letter-spacing:.8px">${l}</div><div style="font-size:15px;font-weight:900;color:var(--txt,#111827);margin-top:2px">${v}</div><div style="font-size:9.5px;color:#6b7280;margin-top:2px">${s}</div></div>`;
+  const ev=(c,p)=>M.hasP?`<span style="color:${_tkEvCol(_tkEv(c,p))};font-weight:800">${_tkEvTxt(_tkEv(c,p))}</span> vs ${M.P}`:'';
+  const rate=(c,a)=>a>0?(c/a*100).toFixed(2).replace('.',',')+' %':'—';
+  let h=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">`
+   +kpi('✈️ CA TK COMBINÉ '+M.Y,SFM(M.tCaY.all),ev(M.tCaY.all,M.tCaP.all),'#e3000f')
+   +_TK_K.map(k=>kpi('dont '+_TK_LBL[k].toUpperCase(),SFM(M.tCaY[k]),_tkPct(M.tCaY[k],M.tCaY.all)+' du CA TK',_TK_COL[k])).join('');
+  const pg=_tkPct(M.tCaY.all,M.gY.tot), pgp=M.hasP&&M.gP.tot>0?(M.tCaP.all/M.gP.tot*100):null, pgy=M.gY.tot>0?M.tCaY.all/M.gY.tot*100:null;
+  h+=kpi('🌍 PART DE MARCHÉ TK vs TOUTES CIES (MÊME PÉRIODE)',pg,(M.gY.rankTK?'n°'+M.gY.rankTK+' sur '+M.gY.nCie+' compagnies':'')+(pgp!==null&&pgy!==null?' · '+((pgy-pgp)>=0?'+':'')+(pgy-pgp).toFixed(2).replace('.',',')+' pt vs '+M.P:'')+'<br>global : '+SFM(M.gY.tot),'#c9a227');
+  if(M.hasCom) h+=kpi('💼 COMMISSION TK (GDS + NDC EBV)',SFM(M.tCmY.gds),'taux '+rate(M.tCmY.gds,M.tCaY.gds)+' · '+ev(M.tCmY.gds,M.tCmP.gds),'#059669')
+    +kpi('💼 COMMISSION NDC-F (méthode distincte)',SFM(M.tCmY.NDC_FAC),'taux '+rate(M.tCmY.NDC_FAC,M.tCaY.NDC_FAC)+' · '+ev(M.tCmY.NDC_FAC,M.tCmP.NDC_FAC),'#7c3aed');
+  h+=`</div><div style="font-size:9.5px;color:var(--txt3,#6b7280);margin-bottom:10px">Le chiffre d'affaires de TK GDS, TK NDC EBV et TK NDC-F est présenté comme <b>une seule compagnie</b> (Turkish Airlines). La <b>commission NDC-F est toujours distinguée</b> car sa méthode de calcul est différente.</div>`;
+  h+=`<div style="background:var(--surface,#fff);border:1px solid var(--bo,#e5e7eb);border-radius:10px;padding:12px 14px;margin-bottom:12px;overflow-x:auto">${_tkSvg(M,exp)}</div>`;
+  // canaux
+  const rowsC=_TK_K.map(k=>{ const c=M.tCaY[k],p=M.tCaP[k],m=M.tCmY[k],mp=M.tCmP[k]; return `<tr><td style="font-weight:800;color:${_TK_COL[k]}">${_TK_LBL[k]}</td><td class="r m">${SFM(c)}</td>${M.hasP?`<td class="r m">${SFM(p)}</td><td class="r m" style="font-weight:800;color:${_tkEvCol(_tkEv(c,p))}">${_tkEvTxt(_tkEv(c,p))}</td>`:''}<td class="r m">${_tkPct(c,M.tCaY.all)}</td><td class="r m">${_tkPct(c,M.gY.tot)}</td>${M.hasCom?`<td class="r m">${SFM(m)}</td>${M.hasP?`<td class="r m">${SFM(mp)}</td>`:''}<td class="r m">${rate(m,c)}</td>`:''}<td style="font-size:9.5px;color:#6b7280">${k==='NDC_FAC'?'commission 706012 — méthode distincte':k==='NDC_EBV'?'commission 7081111':'commission 708111'}</td></tr>`; }).join('');
+  const hd=`<tr><th>CANAL DE VENTE</th><th class="r">CA ${M.Y}</th>${M.hasP?`<th class="r">CA ${M.P}</th><th class="r">ÉVOL.</th>`:''}<th class="r">PART SÉLECTION (CA TK)</th><th class="r">PART GLOBALE</th>${M.hasCom?`<th class="r">COMMISSION ${M.Y}</th>${M.hasP?`<th class="r">COMM. ${M.P}</th>`:''}<th class="r">TAUX</th>`:''}<th>CALCUL</th></tr>`;
+  const ft=`<tr><td>TK COMBINÉ</td><td class="r">${SFM(M.tCaY.all)}</td>${M.hasP?`<td class="r">${SFM(M.tCaP.all)}</td><td class="r">${_tkEvTxt(_tkEv(M.tCaY.all,M.tCaP.all))}</td>`:''}<td class="r">100 %</td><td class="r">${_tkPct(M.tCaY.all,M.gY.tot)}</td>${M.hasCom?`<td class="r">${SFM(M.tCmY.all)}</td>${M.hasP?`<td class="r">${SFM(M.tCmP.all)}</td>`:''}<td class="r">${rate(M.tCmY.all,M.tCaY.all)}</td>`:''}<td></td></tr>`;
+  h+=`<div style="font-size:11px;font-weight:900;color:#e3000f;margin:6px 0 4px">CANAUX DE VENTE TK — CA combiné, commission distinguée</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hd}</thead><tbody>${rowsC}</tbody><tfoot>${ft}</tfoot></table></div>`;
+  // mensuel
+  const hm=`<tr><th>MOIS</th><th class="r">CA TK ${M.Y}</th>${M.hasP?`<th class="r">CA TK ${M.P}</th><th class="r">ÉVOL.</th>`:''}<th class="r">PART GLOBALE</th><th class="r">GDS</th><th class="r">NDC EBV</th><th class="r">NDC-F</th>${M.hasCom?'<th class="r">COM. GDS+EBV</th><th class="r">COM. NDC-F</th><th class="r">TAUX</th>':''}</tr>`;
+  const bm=M.months.slice().reverse().map(i=>{ const c=sum(M.caY[i]),p=sum(M.caP[i]),cg=M.cmY[i].TK+M.cmY[i].NDC_EBV,cf=M.cmY[i].NDC_FAC;
+    return `<tr><td style="font-weight:700">${SMOIS[i]}</td><td class="r m"><b>${SFM(c)}</b></td>${M.hasP?`<td class="r m">${SFM(p)}</td><td class="r m" style="font-weight:800;color:${_tkEvCol(_tkEv(c,p))}">${_tkEvTxt(_tkEv(c,p))}</td>`:''}<td class="r m">${_tkPct(c,M.gY.mon[i])}</td><td class="r m">${SFM(M.caY[i].TK)}</td><td class="r m">${SFM(M.caY[i].NDC_EBV)}</td><td class="r m">${SFM(M.caY[i].NDC_FAC)}</td>${M.hasCom?`<td class="r m">${SFM(cg)}</td><td class="r m">${SFM(cf)}</td><td class="r m">${rate(cg+cf,c)}</td>`:''}</tr>`; }).join('');
+  h+=`<div style="font-size:11px;font-weight:900;color:#0c447c;margin:14px 0 4px">ÉVOLUTION MENSUELLE (mois le plus récent en premier)</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hm}</thead><tbody>${bm}</tbody></table></div>`;
+  // agences
+  const top=M.agencies.slice(0,15);
+  h+=`<div style="font-size:11px;font-weight:900;color:#0c447c;margin:14px 0 4px">TOP ${top.length} AGENCES — CA TK combiné ${M.Y}</div><div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead><tr><th>RANG TK</th><th>AGENCE</th><th class="r">CA TK COMBINÉ</th><th class="r">PART SÉLECTION</th><th class="r">PART GLOBALE</th><th class="r">RANG GLOBAL</th><th class="r">GDS</th><th class="r">NDC EBV</th><th class="r">NDC-F</th></tr></thead><tbody>${top.map((a,i)=>`<tr><td>${i+1}</td><td style="font-weight:700">${E(a.name)}</td><td class="r m"><b>${SFM(a.all)}</b></td><td class="r m">${_tkPct(a.all,M.tCaY.all)}</td><td class="r m">${_tkPct(a.all,M.gY.tot)}</td><td class="r m">${a.gRank?a.gRank+' / '+M.gY.nCli:'—'}</td><td class="r m">${SFM(a.TK)}</td><td class="r m">${SFM(a.NDC_EBV)}</td><td class="r m">${SFM(a.NDC_FAC)}</td></tr>`).join('')}</tbody></table></div><div style="font-size:9px;color:var(--txt3,#6b7280);margin-top:4px">Part sélection = part dans le CA TK combiné · Part globale = part dans le CA de toutes les compagnies (${SFM(M.gY.tot)}) · Rang global = rang de l'agence selon son CA total toutes compagnies.</div>`;
+  return h;
+}
+function sTKC(c){
+  let M; try{ M=tkModel(); }catch(e){ console.warn('TK combiné :',e); c.innerHTML=`<div class="stat-empty"><div class="big">✈️</div><div class="msg">Erreur : ${_redEsc(e.message)}</div></div>`; return; }
+  if(!M||(!M.tCaY.all&&!M.tCaP.all&&!M.hasCom)){ c.innerHTML=`<div class="stat-empty"><div class="big">✈️</div><div class="msg">Aucune donnée TK (GDS / NDC EBV / NDC-F) sur la période</div></div>`; return; }
+  c.innerHTML=`<div style="height:100%;overflow-y:auto;padding:12px 16px 24px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><div style="font-size:13px;font-weight:800">✈️ TK — Turkish Airlines combiné <span style="font-size:9px;color:var(--txt3);font-weight:600">· ${M.Y}${M.hasP?' vs '+M.P:''} · GDS + NDC EBV + NDC-F</span></div>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="stat-topmode-btn" onclick="printTKC()">🖨️ Imprimer</button><button class="stat-topmode-btn" style="background:#1d4ed8;color:#fff;border-color:#1d4ed8" onclick="exportTKCWord()">📄 Rapport Word</button></span></div>${_tkBody(M,false)}</div>`;
+}
+function printTKC(){
+  let M; try{ M=tkModel(); }catch(e){ M=null; } if(!M){ alert('❌ Aucune donnée'); return; }
+  _statPrintWin('TK combiné',`<h1>✈️ TK — Turkish Airlines combiné (GDS + NDC EBV + NDC-F)</h1><div class="sub">${_redEsc(typeof sPeriodLabel==='function'?sPeriodLabel():'')} · CA combiné — commission NDC-F distinguée · ${new Date().toLocaleDateString('fr-FR')}</div>`+_tkBody(M,true),true);
+}
+async function _tkWordBlocks(M,A){
+  const W=A.W,SZ=A.SZ,bp=[], sum=m=>m.TK+m.NDC_EBV+m.NDC_FAC;
+  const colsW=ps=>{const t=ps.reduce((a,b)=>a+b,0);const w=ps.map(p=>Math.floor(W*p/t));w[w.length-1]+=W-w.reduce((a,b)=>a+b,0);return w;};
+  const hdr=(arr,w)=>A.tr(...arr.map((t,i)=>A.tc(String(t),'1e40af',true,'ffffff',w[i],SZ,i?'right':'left')));
+  const row=(arr,w,colr,bold)=>A.tr(...arr.map((t,i)=>A.tc(String(t),bold?'dbeafe':null,i===0||!!bold,(colr&&colr[i])||'111827',w[i],SZ,i?'right':'left')));
+  const nf=v=>v?_cdNf(v):'—', rate=(c,a)=>a>0?(c/a*100).toFixed(2).replace('.',',')+' %':'—', evc=e=>e===null?'9ca3af':(e>=0?'059669':'dc2626');
+  let n=0; const H=t=>bp.push(A.heading(A.numTitle(++n,t),2));
+  bp.push(A.para('Le CA de TK GDS, TK NDC EBV et TK NDC-F est présenté comme une seule compagnie (Turkish Airlines). La commission NDC-F est distinguée : sa méthode de calcul est différente. Montants en DA.','6b7280',false,16));
+  H('Canaux de vente TK — CA combiné et commission distinguée');
+  const cols=['Canal','CA '+M.Y,...(M.hasP?['CA '+M.P,'Évol.']:[]),'Part sél.','Part glob.',...(M.hasCom?['Comm. '+M.Y,'Taux']:[])];
+  const w=colsW([20,...Array(cols.length-1).fill(80/(cols.length-1))]); const t=[hdr(cols,w)];
+  _TK_K.forEach(k=>{ const c=M.tCaY[k],p=M.tCaP[k],e=_tkEv(c,p); t.push(row([_TK_LBL[k],nf(c),...(M.hasP?[nf(p),_tkEvTxt(e)]:[]),_tkPct(c,M.tCaY.all),_tkPct(c,M.gY.tot),...(M.hasCom?[nf(M.tCmY[k]),rate(M.tCmY[k],c)]:[])],w,M.hasP?[null,null,null,evc(e)]:null)); });
+  const e0=_tkEv(M.tCaY.all,M.tCaP.all);
+  t.push(row(['TK COMBINÉ',nf(M.tCaY.all),...(M.hasP?[nf(M.tCaP.all),_tkEvTxt(e0)]:[]),'100 %',_tkPct(M.tCaY.all,M.gY.tot),...(M.hasCom?[nf(M.tCmY.all),rate(M.tCmY.all,M.tCaY.all)]:[])],w,null,true));
+  bp.push(A.tbl(t,W));
+  bp.push(A.spacer()); bp.push(A.para(`Part de marché TK ${M.Y} (par rapport au CA global de toutes les compagnies, ${_cdNf(M.gY.tot)} DA) : ${_tkPct(M.tCaY.all,M.gY.tot)}${M.gY.rankTK?' — n°'+M.gY.rankTK+' sur '+M.gY.nCie+' compagnies':''}.`,'111827',true,18));
+  if(M.hasCom){ bp.push(A.spacer()); bp.push(A.para(`Commission ${M.Y} : GDS + NDC EBV = ${_cdNf(M.tCmY.gds)} DA (taux ${rate(M.tCmY.gds,M.tCaY.gds)}) · NDC-F = ${_cdNf(M.tCmY.NDC_FAC)} DA (taux ${rate(M.tCmY.NDC_FAC,M.tCaY.NDC_FAC)}).`,'111827',true,18)); }
+  const svg=_tkSvg(M,true); if(svg){ const x=await A.img(svg,'TK combiné par mois',16,16*320/800); if(x) bp.push(x); }
+  H('Évolution mensuelle (mois le plus récent en premier)');
+  const c2=['Mois','CA TK '+M.Y,...(M.hasP?['CA TK '+M.P,'Évol.']:[]),'Part glob.','GDS','NDC EBV','NDC-F',...(M.hasCom?['Com. GDS+EBV','Com. NDC-F']:[])];
+  const w2=colsW([10,...Array(c2.length-1).fill(90/(c2.length-1))]); const t2=[hdr(c2,w2)];
+  M.months.slice().reverse().forEach(i=>{ const c=sum(M.caY[i]),p=sum(M.caP[i]),e=_tkEv(c,p);
+    t2.push(row([SMOIS[i],nf(c),...(M.hasP?[nf(p),_tkEvTxt(e)]:[]),_tkPct(c,M.gY.mon[i]),nf(M.caY[i].TK),nf(M.caY[i].NDC_EBV),nf(M.caY[i].NDC_FAC),...(M.hasCom?[nf(M.cmY[i].TK+M.cmY[i].NDC_EBV),nf(M.cmY[i].NDC_FAC)]:[])],w2,M.hasP?[null,null,null,evc(e)]:null)); });
+  bp.push(A.tbl(t2,W));
+  H('Top agences — CA TK combiné '+M.Y);
+  const w3=colsW([24,16,10,10,10,10,10,10]); const t3=[hdr(['Agence','CA TK combiné','Part sél.','Part glob.','Rang glob.','GDS','NDC EBV','NDC-F'],w3)];
+  M.agencies.slice(0,15).forEach(a=>t3.push(row([a.name,nf(a.all),_tkPct(a.all,M.tCaY.all),_tkPct(a.all,M.gY.tot),a.gRank?a.gRank+'/'+M.gY.nCli:'—',nf(a.TK),nf(a.NDC_EBV),nf(a.NDC_FAC)],w3)));
+  bp.push(A.tbl(t3,W));
+  return bp;
+}
+async function exportTKCWord(){
+  try{
+    const M=tkModel(); if(!M){ alert('❌ Aucune donnée'); return; }
+    const W=9350,SZ=15, imgRel=[]; let ridN=100; const idc={n:1000};
+    const A={W,SZ,heading:_fwHeading,para:_fwPara,tc:_fwTc,tr:_fwTr,tbl:_fwTable,spacer:()=>_fwSpacer(80),numTitle:(i,t)=>i+'. '+t,
+      img:async(svg,descr,w,h)=>{ const png=await _fwSvgToPng(svg,800,320,descr); if(!png) return ''; const rId='rId'+(ridN++); imgRel.push({rId,pngB64:png}); return _fwImgBlock(rId,w,h,descr,idc); }};
+    const bp=[_fwHeading('TK — TURKISH AIRLINES COMBINÉ',1),_fwPara(`${M.Y}${M.hasP?' vs '+M.P:''} · GDS + NDC EBV + NDC-F · ${typeof sPeriodLabel==='function'?sPeriodLabel():''}`,'6b7280',false,18)];
+    (await _tkWordBlocks(M,A)).forEach(x=>bp.push(x));
+    bp.push(_fwSpacer(200)); bp.push(_fwPara('FWT Comptabilité — TK combiné — '+new Date().toLocaleString('fr-FR'),'9ca3af',false,16));
+    const blob=await _fwBuildDocx('★ FWT — TK COMBINÉ',bp,imgRel);
+    _fwSaveDocx(blob,`TK_Combine_${M.Y}_${new Date().toISOString().slice(0,10)}.docx`);
+  }catch(e){ console.error('exportTKCWord',e); alert('⚠ Erreur génération : '+(e&&e.message?e.message:e)); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v127 — PARTS DE MARCHÉ DISTINGUÉES, partout : (1) part DANS LA SÉLECTION et (2) part dans le PORTEFEUILLE GÉNÉRAL
+   (toutes compagnies, tous clients et types, MÊME PÉRIODE). Panneau en tête des vues + impressions + Word + Excel.
+   Affiché dès qu'un filtre restreint la sélection (compagnie, TK combiné / NDC, type de compte, clients).
+   ══════════════════════════════════════════════════════════════════════ */
+function _pdmModel(){
+  if(!STAT.raw||!STAT.raw.length) return null;
+  const cl=(STAT.selectedClients&&STAT.selectedClients.length)||0;
+  if(STAT.comp==='ALL'&&STAT.ndc==='all'&&STAT.type==='all'&&!cl) return null;
+  const tk=STAT.ndc==='tk';
+  const add=rows=>{ const m=new Map(); let t=0; rows.forEach(r=>{ let s=sNDCSym(r)||(r.journal?'AUT':null); if(!s) return; if(tk&&(s==='NDC_FAC'||s==='NDC_EBV')) s='TK'; m.set(s,(m.get(s)||0)+r.debit); t+=r.debit; }); return {m,t}; };
+  const S=add(sRawFiltered()), G=add(_noNdc(()=>sRawFiltered(undefined,true,true,true)));
+  if(!G.t) return null;
+  const rows=[...S.m.entries()].sort((a,b)=>b[1]-a[1]).map(([s,v])=>({s,v,ps:S.t>0?v/S.t:0,pg:v/G.t}));
+  const lbl=[sCompLabel(),STAT.type==='411'?'Agences 411':STAT.type==='18'?'Inter-Unité 18xxx':'',(STAT.ndc!=='all'&&!tk)?'NDC : '+STAT.ndc:'',cl?cl+' client(s)':''].filter(Boolean).join(' · ');
+  return {sel:S.t,gen:G.t,rows,lbl,per:typeof sPeriodLabel==='function'?sPeriodLabel():''};
+}
+const _pdmP=x=>(x*100).toFixed(1).replace('.',',')+' %';
+function _pdmHtml(print){
+  let M; try{ M=_pdmModel(); }catch(e){ console.warn('Parts de marché :',e); return ''; }
+  if(!M) return '';
+  const td='padding:3px 8px;border-bottom:1px solid #e5e7eb;', r=td+'text-align:right;';
+  const tbl=`<table style="border-collapse:collapse;width:100%;font-size:${print?'9px':'10.5px'};margin:6px 0 0"><tr><td style="${td}font-weight:800">COMPAGNIE</td><td style="${r}font-weight:800">CA SÉLECTION (DA)</td><td style="${r}font-weight:800">PART DANS LA SÉLECTION</td><td style="${r}font-weight:800">PART DANS LE PORTEFEUILLE GÉNÉRAL</td></tr>${M.rows.map(x=>`<tr><td style="${td}font-weight:700">${_redEsc(x.s)}</td><td style="${r}">${_cdNf(x.v)}</td><td style="${r}">${_pdmP(x.ps)}</td><td style="${r}font-weight:800">${_pdmP(x.pg)}</td></tr>`).join('')}<tr><td style="${td}font-weight:900">TOTAL SÉLECTION</td><td style="${r}font-weight:900">${_cdNf(M.sel)}</td><td style="${r}font-weight:900">100,0 %</td><td style="${r}font-weight:900">${_pdmP(M.sel/M.gen)}</td></tr></table>`;
+  const head=`PARTS DE MARCHÉ — ${_redEsc(M.lbl)} : ${_cdNf(M.sel)} DA = <b>${_pdmP(M.sel/M.gen)}</b> du portefeuille général (${_cdNf(M.gen)} DA, même période)`;
+  return print
+    ? `<div class="pdm-panel" style="border:1px solid #c9a227;border-radius:6px;padding:6px 10px;margin:4px 0 12px;font-size:10px">${head}${tbl}</div>`
+    : `<details class="pdm-panel" style="border:1px solid var(--bo);border-left:4px solid #c9a227;border-radius:8px;padding:7px 12px;margin:8px 14px;background:var(--surface);color:var(--txt)"${STAT.pdmClosed?'':' open'} ontoggle="STAT.pdmClosed=!this.open"><summary style="cursor:pointer;font-size:11px">${head}</summary><div style="max-height:220px;overflow:auto">${tbl}</div></details>`;
+}
+function _pdmIntoHtml(h){
+  if(typeof h!=='string'||h.indexOf('pdm-panel')>=0) return h;
+  const p=_pdmHtml(true); if(!p) return h;
+  let i=h.indexOf('</h1>'); if(i>=0) return h.slice(0,i+5)+p+h.slice(i+5);
+  const m=h.match(/<body[^>]*>/i); return m?h.slice(0,m.index+m[0].length)+p+h.slice(m.index+m[0].length):p+h;
+}
+/* Blocs Word — H = {para, tc, tr, tbl} */
+function _pdmWordBlocks(H){
+  let M; try{ M=_pdmModel(); }catch(e){ return []; }
+  if(!M) return [];
+  const W=9020, w=[2420,2400,2000,2200];
+  const row=(a,bg,col,b)=>H.tr(...a.map((t,i)=>H.tc(String(t),bg,b||i===0,col,w[i],16,i?'right':'left')));
+  return [
+    H.para(`PARTS DE MARCHÉ — ${M.lbl} : ${_cdNf(M.sel)} DA = ${_pdmP(M.sel/M.gen)} du portefeuille général (${_cdNf(M.gen)} DA, même période ${M.per})`,'1e40af',true,20),
+    H.tbl([row(['Compagnie','CA sélection (DA)','Part dans la sélection','Part dans le portefeuille général'],'1e40af','ffffff',true),
+      ...M.rows.map(x=>row([x.s,_cdNf(x.v),_pdmP(x.ps),_pdmP(x.pg)],null,'111827')),
+      row(['TOTAL SÉLECTION',_cdNf(M.sel),'100,0 %',_pdmP(M.sel/M.gen)],'dbeafe','111827',true)],W),
+    H.para(' ','111827',false,10)
+  ];
+}
+function _pdmSheet(wb){
+  try{ const M=_pdmModel(); if(!M) return;
+    const aoa=[['PARTS DE MARCHÉ — sélection vs portefeuille général (même période)'],[M.lbl+' · '+M.per],[],['Compagnie','CA sélection (DA)','Part dans la sélection','Part dans le portefeuille général'],
+      ...M.rows.map(x=>[x.s,x.v,_pdmP(x.ps),_pdmP(x.pg)]),['TOTAL SÉLECTION',M.sel,'100,0 %',_pdmP(M.sel/M.gen)],['PORTEFEUILLE GÉNÉRAL',M.gen,'','100,0 %']];
+    const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:26},{wch:20},{wch:22},{wch:32}]; XLSX.utils.book_append_sheet(wb,ws,'Parts_de_Marche');
+  }catch(e){ console.warn('Excel parts de marché :',e); }
+}
+function _pdmInject(){
+  const c=document.getElementById('stat-content'); if(!c||c.querySelector('.pdm-panel')||c.querySelector('.stat-empty')) return;
+  const h=_pdmHtml(false); if(!h) return;
+  const host=(c.children.length===1&&c.firstElementChild.tagName==='DIV')?c.firstElementChild:c;
+  host.insertAdjacentHTML('afterbegin',h);
+}
+(function(){
+  let pend=false;
+  const start=()=>{ const c=document.getElementById('stat-content'); if(!c||!window.MutationObserver) return;
+    new MutationObserver(()=>{ if(pend) return; pend=true; setTimeout(()=>{ pend=false; _pdmInject(); },60); }).observe(c,{childList:true,subtree:true}); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+
 function sAlertes(c){
   const R=alModel();
   if(!R){ c.innerHTML=`<div class="stat-empty"><div class="big">🚨</div><div class="msg">Aucune donnée à analyser</div></div>`; return; }
@@ -21492,6 +20905,7 @@ function statSetView(v){
   else if(v==='dash') sDash(c);
   else if(v==='alertes') sAlertes(c);
   else if(v==='hausses') sHausses(c);
+  else if(v==='tkc') sTKC(c);
 }
 /* ── Vue Quinzaine en mode COMMISSION ── */
 function sQuinzaineCommission(c){
@@ -21651,16 +21065,15 @@ function sRank(c){
   // compagnie / type / NDC / redressement / période reste lui appliqué : la part
   // de marché reste relative au même périmètre "métier" que celui affiché à l'écran,
   // seule la restriction à UN OU PLUSIEURS clients précis est neutralisée ici.
-  const totCA=(STAT.selectedClients&&STAT.selectedClients.length>0)
-    ? sRawFiltered(null,true).reduce((s,r)=>s+r.debit,0)
-    : STAT.agg.reduce((s,r)=>s+r.total,0);
-  let h=`<div class="stat-tw">${STAT.selectedClients&&STAT.selectedClients.length>0?`<div class="stat-drill-hint" style="color:#1d4ed8;">🎯 Filtre actif — ${STAT.selectedClients.length} client(s) sélectionné(s). La colonne <b>#</b> montre le classement dans la sélection ; le badge <b>🌐</b> montre le classement général sur l'ensemble des ${STAT.rankGlobalTotal||'—'} clients (mêmes autres filtres).</div>`:''}<div class="stat-drill-hint">🔎 Cliquez une ligne pour ouvrir la fiche client (drill-through)</div><table class="stat-tbl">
+  const totSel=STAT.agg.reduce((s,r)=>s+r.total,0);
+  const totCA=_pctBaseCA(totSel);   // v121 : part de marché GLOBALE (ignore filtres client ET type de compte) + part dans la sélection
+  let h=`<div class="stat-tw">${_pctBanner(totSel,totCA)}${STAT.selectedClients&&STAT.selectedClients.length>0?`<div class="stat-drill-hint" style="color:#1d4ed8;">🎯 Filtre actif — ${STAT.selectedClients.length} client(s) sélectionné(s). La colonne <b>#</b> montre le classement dans la sélection ; le badge <b>🌐</b> montre le classement général sur l'ensemble des ${STAT.rankGlobalTotal||'—'} clients (mêmes autres filtres).</div>`:''}<div class="stat-drill-hint">🔎 Cliquez une ligne pour ouvrir la fiche client (drill-through)</div><table class="stat-tbl">
   <thead><tr>
     <th style="width:34px">#</th>
     <th>COMPTE</th><th>AUXILIAIRE</th>
     <th>LIBELLÉ (Plan Comptable FWS)</th>
     <th>CIE(S)</th><th>MOIS</th>
-    <th style="min-width:130px">PART MARCHÉ</th>
+    <th style="min-width:130px">${totCA>totSel*1.0000001?'PART DE MARCHÉ GLOBAL · SÉL.':'PART MARCHÉ'}</th>
     <th class="r" style="min-width:130px">DÉBIT (DA)</th>
     <th class="r">OPS</th>
   </tr></thead><tbody>`;
@@ -21669,8 +21082,9 @@ function sRank(c){
     const rc=rk===1?'r1':rk===2?'r2':rk===3?'r3':'rn';
     const pctMax=Math.round(r.total/maxCA*100);
     const pctTot=totCA>0?(r.total/totCA*100).toFixed(1):'0.0';
+    const pctSel=totSel>0?(r.total/totSel*100).toFixed(1):'0.0', dualP=totCA>totSel*1.0000001;
     // 🎯 v54 — badge Classement Général (position parmi TOUS les clients, filtre client mis à part)
-    const rgBadge = r.rankGlobal ? `<span title="Classement général : #${r.rankGlobal} sur ${r.rankGlobalTotal} clients (toutes sélections confondues)" style="display:block;margin-top:2px;font-size:8px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1px 4px;">🌐#${r.rankGlobal}</span>` : '';
+    const rgBadge = r.rankGlobal ? `<span title="Classement global : #${r.rankGlobal} sur ${r.rankGlobalTotal} clients (tous types de compte et toutes sélections confondus)" style="display:block;margin-top:2px;font-size:8px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1px 4px;">🌐#${r.rankGlobal}</span>` : '';
     // 🆕 v51 — Compagnies triées par CA réel (compagnie qui génère le plus de CA pour ce client en 1er, avec badge 👑)
     const topJ=statTopJournals(r,3);
     const badges=topJ.map(([j,amt],idx)=>{
@@ -21687,7 +21101,7 @@ function sRank(c){
       <td style="font-weight:700;font-size:10px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${r.name}">${r.name}</td>
       <td>${badges}</td>
       <td style="font-size:8.5px;color:var(--txt4)">${foTxt||'—'}</td>
-      <td><div class="stat-bw"><div class="stat-bb"><div class="stat-bf" style="width:${pctMax}%;background:${col}"></div></div><span class="stat-pct">${pctTot}%</span></div></td>
+      <td><div class="stat-bw"><div class="stat-bb"><div class="stat-bf" style="width:${pctMax}%;background:${col}"></div></div><span class="stat-pct">${pctTot}%${dualP?`<span style="display:block;font-size:8px;color:var(--txt4);font-weight:600">sél. ${pctSel}%</span>`:''}</span></div></td>
       <td class="r m" style="font-weight:800;color:var(--sky-deep)">${SFM(r.total)}</td>
       <td class="r m">${SFN(r.ops)}</td>
     </tr>`;
@@ -21803,8 +21217,8 @@ function _gxTableHtml(M){
     return `<div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead>${hd}</thead><tbody>${body}</tbody></table></div>`;
   }
   let cum=0; const all=M.other?M.items.concat([M.other]):M.items;
-  const body=all.map((r,i)=>{ cum+=r.v; return `<tr><td>${r.k==='_o'?'':i+1}</td><td style="font-weight:700">${E(r.label)}</td><td class="r m">${M.fmt(r.v)}</td><td class="r m">${pc(r.v)}</td><td class="r m">${M.base>0?(cum/M.base*100).toFixed(1).replace('.',',')+' %':'—'}</td></tr>`; }).join('');
-  return `<div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead><tr><th>#</th><th>${M.dim==='cie'?'COMPAGNIE':'CLIENT'}</th><th class="r">${M.mes==='ops'?'OPÉRATIONS':'CA (DA)'}</th><th class="r">% ${M.isG?'DU GLOBAL':'DU TOTAL'}</th><th class="r">% CUMULÉ</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  const body=all.map((r,i)=>{ cum+=r.v; return `<tr><td>${r.k==='_o'?'':i+1}</td><td style="font-weight:700">${E(r.label)}</td><td class="r m">${M.fmt(r.v)}</td><td class="r m">${pc(r.v)}</td>${M.isG?`<td class="r m">${M.selTot>0?(r.v/M.selTot*100).toFixed(2).replace('.',',')+' %':'—'}</td>`:''}<td class="r m">${M.base>0?(cum/M.base*100).toFixed(1).replace('.',',')+' %':'—'}</td></tr>`; }).join('');
+  return `<div class="ec-wrap" style="overflow-x:auto"><table class="stat-tbl ec-tbl"><thead><tr><th>#</th><th>${M.dim==='cie'?'COMPAGNIE':'CLIENT'}</th><th class="r">${M.mes==='ops'?'OPÉRATIONS':'CA (DA)'}</th><th class="r">% ${M.isG?'PORTEFEUILLE GÉNÉRAL':'DU TOTAL'}</th>${M.isG?'<th class="r">% SÉLECTION</th>':''}<th class="r">% CUMULÉ</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function _gxTitle(M){ return (M.dim==='cli'?'Top '+M.g.n+' clients':M.dim==='cie'?'Compagnies — Top '+M.g.n:'Évolution mensuelle '+M.Y+(M.hasPrev?' vs '+(M.Y-1):''))+' — '+(M.mes==='ops'?'Opérations':'CA débit'); }
 function _gxBody(M,exp){
@@ -21858,13 +21272,17 @@ function sComp(c){
   // NDC/redressement reste, lui, appliqué : seule la restriction compagnie est
   // neutralisée pour ce graphique dont la vocation même est de comparer les
   // compagnies entre elles.
-  const cm=new Map();
-  sRawFiltered(null,false,true).forEach(r=>{
-    const sym=sNDCSym(r)||(r.journal?'AUT':null);
-    if(!cm.has(sym)) cm.set(sym,0);
-    cm.set(sym,cm.get(sym)+r.debit);
-  });
-  const tot=[...cm.values()].reduce((s,v)=>s+v,0);
+  // v122 — PART DE MARCHÉ : base = CA de TOUTES les compagnies sur la MÊME PÉRIODE (le filtre NDC / TK ne réduit plus la base) ;
+  // la part dans la SÉLECTION est affichée à côté. ★ TK COMBINÉ : GDS + NDC EBV + NDC-F = 1 seule compagnie « TK ».
+  const _tkMode=STAT.ndc==='tk';
+  const _byCie=(merge)=>{ const m=new Map(); sRawFiltered(null,false,true).forEach(r=>{ let sym=sNDCSym(r)||(r.journal?'AUT':null); if(merge&&(sym==='NDC_FAC'||sym==='NDC_EBV')) sym='TK'; m.set(sym,(m.get(sym)||0)+r.debit); }); return m; };
+  const cmSel=_byCie(false);                                              // sélection (filtre NDC appliqué)
+  const cmAll=STAT.ndc==='all'?cmSel:_noNdc(()=>_byCie(_tkMode));         // toutes les compagnies, même période
+  const cm=_tkMode?cmAll:cmSel;
+  const cmRaw=_tkMode?_noNdc(()=>_byCie(false)):cmSel, totTK=_TK_K.reduce((s,k)=>s+(cmRaw.get(k)||0),0);
+  const tot=[...cmAll.values()].reduce((s,v)=>s+v,0);
+  const totSel=[...cmSel.values()].reduce((s,v)=>s+v,0);
+  const _pc=(v,b)=>b>0?(v/b*100).toFixed(1)+'%':'—';
   if(!tot){c.innerHTML=`<div class="stat-empty"><div class="big">✈️</div><div class="msg">Aucune donnée</div></div>`;return;}
   const compFilterNotice=(STAT.comp!=='ALL')?`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#1e3a8a;font-weight:700">🔎 Filtre compagnie actif : détail de <b>${sCompLabel()}</b> (la part reste exprimée sur le CA de toutes les compagnies). Cliquez TOUT dans la barre latérale pour revenir à toutes les compagnies.</div>`:'';
   const depth=STAT.evolDepth||3;
@@ -21872,7 +21290,8 @@ function sComp(c){
   const sz=180,cx=90,cy=90,ro=78,ri=50;
   let a=-Math.PI/2,paths='';
   const _selOnly=(STAT.comp!=='ALL');                       // v108 : filtre compagnie actif → seules les compagnies filtrées sont listées
-  const ents=[...cm.entries()].filter(([k])=>!_selOnly||sCompMatch(k)).sort((a,b)=>b[1]-a[1]);   // (la PART reste exprimée sur le CA de TOUTES les compagnies)
+  const ents=[...cm.entries()].filter(([k])=>!_selOnly||sCompMatch(k)).sort((a,b)=>b[1]-a[1]);
+  const _sumE=ents.reduce((s,e)=>s+e[1],0), _dual=_sumE<tot*0.9999999;   // part dans la sélection utile seulement si la sélection < tout   // (la PART reste exprimée sur le CA de TOUTES les compagnies)
 
   // ── Donut chart ──
   ents.forEach(([comp,val])=>{
@@ -21892,7 +21311,7 @@ function sComp(c){
       <div class="stat-ld" style="background:${SCOL[comp]||'#6b7280'}"></div>
       <span class="stat-ln">${comp}</span>
       <span class="stat-lv">${SFM(val)}</span>
-      <span class="stat-lp">${(val/tot*100).toFixed(1)}%</span>
+      <span class="stat-lp" title="Part parmi toutes les compagnies (même période)">${_pc(val,tot)}${_dual?` <span style="font-size:8px;color:var(--txt4)">· sél. ${_pc(val,_sumE)}</span>`:''}</span>
     </div>`).join('');
 
   // ── Tableau évolution compagnies ──
@@ -21910,14 +21329,14 @@ function sComp(c){
   ents.forEach(([comp,ca],rank)=>{
     const nxCells=Array.from({length:Math.min(depth,3)},(_,i)=>{
       const ny=curYear-(i+1);
-      const nca=_sCompCAYTD(comp,ny,ytdM);
+      const nca=_tkMode?_noNdc(()=>comp==='TK'?_TK_K.reduce((s,k)=>s+_sCompCAYTD(k,ny,ytdM),0):_sCompCAYTD(comp,ny,ytdM)):_sCompCAYTD(comp,ny,ytdM);
       return `<td class="r m" style="font-size:9px;color:var(--txt3)">${nca>0?SFM(nca):'—'}</td><td class="r">${_evoBadge(nca,ca,true)}</td>`;
     }).join('');
     // Meilleur mois pour cette compagnie (avec année précise, respecte le filtre année actif)
     const bestMonth=((mm)=>{
       const yrOK=STAT.allYears?null:(STAT.year||new Date().getFullYear());
       const bmap=new Map();
-      STAT.raw.filter(r=>(sNDCSym(r)||(r.journal?'AUT':null))===comp&&r.month&&r.year&&(!yrOK||r.year===yrOK))
+      STAT.raw.filter(r=>(x=>_tkMode&&(x==='NDC_FAC'||x==='NDC_EBV')?'TK':x)(sNDCSym(r)||(r.journal?'AUT':null))===comp&&r.month&&r.year&&(!yrOK||r.year===yrOK))
         .forEach(r=>{ const k=r.year+'-'+r.month; bmap.set(k,(bmap.get(k)||0)+r.debit); });
       if(!bmap.size) return '—';
       const best=[...bmap.entries()].sort((a,b)=>b[1]-a[1])[0];
@@ -21927,7 +21346,7 @@ function sComp(c){
     compRows+=`<tr>
       <td><span class="sbdg" style="background:${SCOL[comp]||'#6b7280'};color:#fff">${comp}</span></td>
       <td class="r m" style="color:var(--sky-deep);font-weight:800;font-size:10px">${SFM(ca)}</td>
-      <td class="r" style="color:var(--txt3);font-size:9.5px">${(ca/tot*100).toFixed(1)}%</td>
+      <td class="r" style="color:var(--txt3);font-size:9.5px;font-weight:800">${_pc(ca,tot)}</td>${_dual?`<td class="r" style="color:var(--txt4);font-size:9.5px">${_pc(ca,_sumE)}</td>`:''}
       <td class="r" style="font-size:9px;color:var(--txt4)">${bestMonth}</td>
       ${nxCells}
     </tr>`;
@@ -21935,8 +21354,8 @@ function sComp(c){
 
   const nxTotCells=Array.from({length:Math.min(depth,3)},(_,i)=>{
     const ny=curYear-(i+1);
-    const nTot=_sCAYTD(ny,ytdM);
-    return `<td class="r m">${nTot>0?SFM(nTot):'—'}</td><td class="r">${_evoBadge(nTot,tot,true)}</td>`;
+    const nTot=_tkMode?_noNdc(()=>_sCAYTD(ny,ytdM)):_sCAYTD(ny,ytdM);
+    return `<td class="r m">${nTot>0?SFM(nTot):'—'}</td><td class="r">${_evoBadge(nTot,_tkMode?tot:totSel,true)}</td>`;
   }).join('');
 
   const ytdNotice=isYtdPartial?`<div style="background:#fff7ed;border:1px solid #f97316;border-radius:7px;padding:5px 10px;margin-bottom:10px;font-size:8.5px;color:#7c2d12;font-weight:700">
@@ -21948,6 +21367,9 @@ function sComp(c){
     ${ytdNotice}
     ${_compFicheHtml(tot)}
     ${_cdBoxHtml()}
+    ${_tkMode?(()=>{ const tk=cmAll.get('TK')||0, rk=[...cmAll.entries()].sort((a,b)=>b[1]-a[1]).findIndex(e=>e[0]==='TK')+1;
+      return `<div style="border:1px solid var(--bo);border-left:4px solid #c9a227;border-radius:8px;padding:10px 14px;margin-bottom:12px;background:var(--surface)"><div style="font-size:11px;font-weight:900;margin-bottom:6px">★ TK COMBINÉ : ${SFM(tk)} — ${_pc(tk,tot)} du CA de toutes les compagnies sur la période${rk?' · n°'+rk+' sur '+cmAll.size:''}</div>
+      <table class="stat-tbl ec-tbl" style="width:100%"><thead><tr><th>CANAL TK</th><th class="r">CA (DA)</th><th class="r">PART DANS TK</th><th class="r">PART vs TOUTES CIES</th></tr></thead><tbody>${_TK_K.map(k=>`<tr><td style="font-weight:800;color:${_TK_COL[k]}">${_TK_LBL[k]}</td><td class="r m">${SFM(cmRaw.get(k)||0)}</td><td class="r m">${_pc(cmRaw.get(k)||0,totTK)}</td><td class="r m">${_pc(cmRaw.get(k)||0,tot)}</td></tr>`).join('')}</tbody></table></div>`; })():''}
     <!-- Donut + légende -->
     <div class="stat-dw" style="padding:0 0 14px">
       <div class="stat-dt" style="display:flex;align-items:center;gap:8px">✈️ Répartition CA par Compagnie <span class="stat-cs" style="font-size:9px">Cliquez une part pour cross-filter</span>
@@ -21974,15 +21396,15 @@ function sComp(c){
           <thead><tr>
             <th style="text-align:left">COMPAGNIE</th>
             <th class="r">${curYear}${ytdLabel} (DA)</th>
-            <th class="r">PART</th>
+            <th class="r">${_dual?'PART vs TOUTES CIES':'PART'}</th>${_dual?'<th class="r">PART SÉLECTION</th>':''}
             <th class="r">BEST MOIS</th>
             ${nxTh}
           </tr></thead>
           <tbody>${compRows}</tbody>
           <tfoot><tr>
             <td>${_selOnly?'TOTAL TOUTES CIES':'TOTAL'}</td>
-            <td class="r m">${SFM(tot)}</td>
-            <td class="r">100%</td>
+            <td class="r m">${SFM(_sumE)}</td>
+            <td class="r">${_pc(_sumE,tot)}</td>${_dual?'<td class="r">100%</td>':''}
             <td class="r">—</td>
             ${nxTotCells}
           </tr></tfoot>
@@ -23356,7 +22778,7 @@ function _mvAgg(year,month,quinzaine,compFilter,skipClientFilter){
   if(compFilter&&compFilter!=='ALL'){
     rows=rows.filter(r=>{
       const s=sNDCSym(r)||(r.journal?'AUT':null);
-      return compFilter instanceof Set?compFilter.has(s):s===compFilter;
+      return _compHas(compFilter,s);
     });
   }
   const map=new Map();
@@ -23409,7 +22831,7 @@ function _mvAggYTD(year,maxMonth,compFilter,skipClientFilter){
   if(compFilter&&compFilter!=='ALL'){
     rows=rows.filter(r=>{
       const s=sNDCSym(r)||(r.journal?'AUT':null);
-      return compFilter instanceof Set?compFilter.has(s):s===compFilter;
+      return _compHas(compFilter,s);
     });
   }
   const map=new Map();
@@ -23445,7 +22867,7 @@ function _mvClientCAYTD(compte,aux,year,maxMonth,compFilter){
     if(r.compte!==compte||(r.aux||r.compte)!==(aux||compte)) return false;
     if(compFilter&&compFilter!=='ALL'){
       const sym=sNDCSym(r)||(r.journal?'AUT':null);
-      if(compFilter instanceof Set?!compFilter.has(sym):sym!==compFilter) return false;
+      if(!_compHas(compFilter,sym)) return false;
     }
     return true;
   }).reduce((s,r)=>s+r.debit,0);
@@ -23489,7 +22911,7 @@ function _mvAggRange(year,mStart,mEnd,compFilter,skipClientFilter){
   if(compFilter&&compFilter!=='ALL'){
     rows=rows.filter(r=>{
       const s=sNDCSym(r)||(r.journal?'AUT':null);
-      return compFilter instanceof Set?compFilter.has(s):s===compFilter;
+      return _compHas(compFilter,s);
     });
   }
   const map=new Map();
@@ -23526,7 +22948,7 @@ function _mvClientCARange(compte,aux,year,mStart,mEnd,compFilter){
     if(r.compte!==compte||(r.aux||r.compte)!==(aux||compte)) return false;
     if(compFilter&&compFilter!=='ALL'){
       const sym=sNDCSym(r)||(r.journal?'AUT':null);
-      if(compFilter instanceof Set?!compFilter.has(sym):sym!==compFilter) return false;
+      if(!_compHas(compFilter,sym)) return false;
     }
     return true;
   }).reduce((s,r)=>s+r.debit,0);
@@ -23603,7 +23025,7 @@ function _mvClientCA(compte,aux,year,month,quinzaine,compFilter){
     if(r.compte!==compte||(r.aux||r.compte)!==(aux||compte)) return false;
     if(compFilter&&compFilter!=='ALL'){
       const sym=sNDCSym(r)||(r.journal?'AUT':null);
-      if(compFilter instanceof Set?!compFilter.has(sym):sym!==compFilter) return false;
+      if(!_compHas(compFilter,sym)) return false;
     }
     return true;
   }).reduce((s,r)=>s+r.debit,0);
@@ -23734,7 +23156,7 @@ function sMeilleursVendeurs(c){
         // 🔧 FIX v42 — mvComp peut être un Set (multi-sélection compagnies) ;
         // l'ancienne comparaison stricte sym!==mvComp excluait TOUJOURS les
         // lignes dès qu'une sélection multi-compagnies était active.
-        if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return;
+        if(!_compHas(mvComp,sym)) return;
       }
       const aux=r.aux||r.compte;
       const ck=r.compte+'|'+aux;
@@ -23758,7 +23180,7 @@ function sMeilleursVendeurs(c){
         // 🔧 FIX v42 — mvComp peut être un Set (multi-sélection compagnies) ;
         // l'ancienne comparaison stricte sym!==mvComp excluait TOUJOURS les
         // lignes dès qu'une sélection multi-compagnies était active.
-        if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return;
+        if(!_compHas(mvComp,sym)) return;
       }
       if(!r.date) return;
       const aux=r.aux||r.compte;
@@ -23790,7 +23212,7 @@ function sMeilleursVendeurs(c){
         // 🔧 FIX v42 — mvComp peut être un Set (multi-sélection compagnies) ;
         // l'ancienne comparaison stricte sym!==mvComp excluait TOUJOURS les
         // lignes dès qu'une sélection multi-compagnies était active.
-        if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return;
+        if(!_compHas(mvComp,sym)) return;
       }
       if(!r.date) return;
       const qq=_dateQ(r.date);
@@ -24023,16 +23445,18 @@ function sMeilleursVendeurs(c){
 /* v116 — BASE DE POURCENTAGE GLOBALE : quand un filtre « type de compte » (agences 411 / inter-unité 18xxx) ou « client(s) » est actif,
    les % du CA (Segmentation, Pareto, exports) sont rapportés au CA GLOBAL du portefeuille (mêmes filtres période / compagnie / NDC /
    redressement, mais SANS filtre type ni client) et non plus à la sélection — sinon la sélection apparaissait à « 100 % du CA ». */
+function _noNdc(fn){ const o=STAT.ndc; STAT.ndc='all'; try{ return fn(); } finally{ STAT.ndc=o; } }
 function _pctBaseCA(sel){
   try{
-    if(STAT.type==='all'&&!(STAT.selectedClients&&STAT.selectedClients.length)) return sel;
-    let g=0; sRawFiltered(undefined,true,false,true).forEach(r=>{ g+=r.debit; });
+    if(STAT.type==='all'&&STAT.ndc==='all'&&STAT.comp==='ALL'&&!(STAT.selectedClients&&STAT.selectedClients.length)) return sel;
+    // v122 : MÊME PÉRIODE, toutes compagnies (filtre compagnie + NDC / TK combiné ignorés), tous types et clients
+    let g=0; _noNdc(()=>sRawFiltered(undefined,true,true,true)).forEach(r=>{ g+=r.debit; });
     return g>sel?g:sel;
   }catch(e){ return sel; }
 }
 function _pctBanner(sel,glb){
   if(!(glb>sel*1.0000001)) return '';
-  return `<div style="font-size:10px;margin:0 0 10px;padding:7px 10px;border-radius:8px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.4);color:var(--txt2)">ℹ️ Filtre actif — les pourcentages « % du CA » sont calculés par rapport au <b>CA global</b> (${SFM(glb)}) ; la sélection pèse <b>${(sel/glb*100).toFixed(1).replace('.',',')} %</b> du CA global.</div>`;
+  return `<div style="font-size:10px;margin:0 0 10px;padding:7px 10px;border-radius:8px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.4);color:var(--txt2)">ℹ️ Filtre actif — les pourcentages « % du CA » sont calculés par rapport au <b>CA de toutes les compagnies sur la même période</b> (${SFM(glb)}) ; la sélection pèse <b>${(sel/glb*100).toFixed(1).replace('.',',')} %</b> du CA global.</div>`;
 }
 /* ══════════════════════════════════════════════════════════════════════
    HELPER — sRawFiltered(yearOverride?)
@@ -24176,7 +23600,7 @@ function comRawFiltered(yearOverride,skipCompFilter){
 function sCAByCompany(skipCompFilter){
   const m=new Map();
   STAT.raw.forEach(r=>{
-    const sym=sNDCSym(r)||(r.journal?'AUT':null);
+    const sym=_sNDCRaw(r)||(r.journal?'AUT':null);
     // 🔧 FIX — BA et TO : vente centralisée FWT Birkhadem (compte inter-unité
     // 181146). Le CA de ces compagnies doit toujours être compté, même si le
     // filtre TYPE DE COMPTE exclut les comptes non-411 — sinon leur "taux réel"
@@ -24760,7 +24184,7 @@ function printQuinzaine(){
     </table>
     <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
     const w=window.open('','_blank');
-    w.document.write(html);
+    w.document.write(_pdmIntoHtml(html));
     w.document.close();
     w.focus();
     setTimeout(()=>w.print(),500);
@@ -26923,7 +26347,7 @@ async function exportRapportWord(){
     // Filtres actifs
     const typeStr=STAT.type==='411'?'Agences (411 uniquement)':STAT.type==='18'?'Inter-Unité (18xxx uniquement)':'Tous types (411 + 18xxx)';
     const compStr=STAT.comp==='ALL'?'Toutes compagnies':`Compagnie : ${sCompLabel()}`;
-    const ndcStr=STAT.ndc==='ndc'?'NDC Facture (706012) uniquement':STAT.ndc==='ebv'?'NDC EBV (7081111) uniquement':STAT.ndc==='std'?'Hors NDC':'Tout (NDC Fac + EBV + Std)';
+    const ndcStr=STAT.ndc==='tk'?_TK_LABEL+' = 1 compagnie ('+sCompLabel()+'), commission NDC-F distinguée':STAT.ndc==='ndc'?'NDC Facture (706012) uniquement':STAT.ndc==='ebv'?'NDC EBV (7081111) uniquement':STAT.ndc==='std'?'Hors NDC':'Tout (NDC Fac + EBV + Std)';
     const redStr=STAT.redMode==='excl'?'Hors Redressements (mot-clé RED exclu)':STAT.redMode==='only'?'Redressements uniquement (mot-clé RED)':'Tout (avec Redressements)';
     // 🎯 v64 — le filtre multi-clients/agences (v53+) n'apparaissait nulle part dans le
     // rapport Word : un lecteur ne pouvait pas savoir que TOUT le document (classement,
@@ -26960,7 +26384,7 @@ async function exportRapportWord(){
 
     // Compagnies
     const cm=new Map();
-    sRawFiltered().forEach(r=>{const sym=sNDCSym(r)||(r.journal?r.journal:'AUT');cm.set(sym,(cm.get(sym)||0)+r.debit);});
+    sRawFiltered().forEach(r=>{let sym=sNDCSym(r)||(r.journal?r.journal:'AUT'); if(STAT.ndc==='tk'&&(sym==='NDC_FAC'||sym==='NDC_EBV')) sym='TK'; cm.set(sym,(cm.get(sym)||0)+r.debit);});
     const compArr=[...cm.entries()].sort((a,b)=>b[1]-a[1]);
     const leadComp=compArr[0];
 
@@ -27979,6 +27403,7 @@ ${rows.join('')}</w:tbl>`;
     // ════════════════════════════════════════════
     // SOMMAIRE EXÉCUTIF (KPIs)
     // ════════════════════════════════════════════
+    _pdmWordBlocks({para:(x,c,b,s)=>para(x,0,c,b,s),tc:tc,tr:tableRow,tbl:tableWrap}).forEach(x=>bodyParts.push(x));
     bodyParts.push(heading('1. SYNTHÈSE EXÉCUTIVE — INDICATEURS CLÉS',1));
     bodyParts.push(separator());
     bodyParts.push(para(`Période analysée : ${periodeStr}`,0,'1e40af',true));
@@ -28074,7 +27499,7 @@ ${rows.join('')}</w:tbl>`;
       const ndcEbvPct=totCA>0?(ndcEbvCA/totCA*100):0;
       const ndcFacTaux=ndcFacCA>0&&ndcFacCom?(ndcFacCom.total/ndcFacCA*100):null;
       const ndcEbvTaux=ndcEbvCA>0&&ndcEbvCom?(ndcEbvCom.total/ndcEbvCA*100):null;
-      const filtreModeLabel=STAT.ndc==='ndc'?'NDC Facture uniquement':STAT.ndc==='ebv'?'NDC EBV uniquement':STAT.ndc==='std'?'Hors NDC (données standard uniquement)':'Tous flux confondus (NDC Facture + NDC EBV + Standard)';
+      const filtreModeLabel=STAT.ndc==='tk'?_TK_LABEL+' = 1 compagnie ('+sCompLabel()+'), commission NDC-F distinguée':STAT.ndc==='ndc'?'NDC Facture uniquement':STAT.ndc==='ebv'?'NDC EBV uniquement':STAT.ndc==='std'?'Hors NDC (données standard uniquement)':'Tous flux confondus (NDC Facture + NDC EBV + Standard)';
 
       bodyParts.push(heading('1.2 RÉFÉRENTIEL NDC — PARAMÉTRAGE ET LOGIQUE COMPTABLE',2));
       bodyParts.push(separator());
@@ -28418,7 +27843,7 @@ ${rows.join('')}</w:tbl>`;
       bodyParts.push(para(`${compArr.length} compagnie${compArr.length>1?'s':''} active${compArr.length>1?'s':''} identifiée${compArr.length>1?'s':''} dans la période analysée. ${leadComp?`La compagnie dominante est ${leadComp[0]} avec ${fmtPct(leadComp[1]/totCAPos*100)} du CA.`:''}`,0,'374151'));
       if(rIdPieComp) bodyParts.push(imgBlock(rIdPieComp,13,6.8,'pie_compagnies'));
       // Tableau compagnies — v111 : filtre actif → PART GLOBALE (toutes compagnies) + PART SÉLECTION (si plusieurs)
-      const _cdAT=(STAT.comp!=='ALL')?_cdAllTotals():null, _gCA=(_cdAT&&_cdAT.ca>0)?_cdAT.ca:0, _multiC=compArr.length>1;
+      const _cdAT=(STAT.comp!=='ALL'||STAT.ndc!=='all')?_cdAllTotals():null, _gCA=(_cdAT&&_cdAT.ca>0)?_cdAT.ca:0, _multiC=compArr.length>1;
       const _selTot=compArr.reduce((s,[,v])=>s+(v>0?v:0),0)||1;
       const _fp=v=>fmtPct(v);
       const _wC=_gCA?(_multiC?[1400,2400,1300,1300,600]:[1500,2800,1400,600]):[1500,2800,1200,700];
@@ -28487,7 +27912,7 @@ ${rows.join('')}</w:tbl>`;
             bodyParts.push(para(title,0,'1e40af',true));
             bodyParts.push(tableWrap(rows,9020));
           };
-          const _MaAll=(()=>{ if(STAT.comp==='ALL') return null; const o=STAT.comp; try{ STAT.comp='ALL'; return ecModel('annee',_nx); }catch(e){ return null; } finally{ STAT.comp=o; } })();
+          const _MaAll=(()=>{ if(STAT.comp==='ALL'&&STAT.ndc==='all') return null; const o=STAT.comp; try{ STAT.comp='ALL'; return _noNdc(()=>ecModel('annee',_nx)); }catch(e){ return null; } finally{ STAT.comp=o; } })();
           const compYears=(map,title,isCom)=>{
             const keys=Ma.keys.slice(-5).reverse(); if(!keys.length||!map.size) return;   // v111 : année la plus récente en premier
             const lk=keys[0], idx=new Map(Ma.keys.map((k,i)=>[k,i]));
@@ -28539,7 +27964,7 @@ ${rows.join('')}</w:tbl>`;
     }
     if(STAT.comp!=='ALL'){   // v99 — filtre compagnie actif : seules les compagnies filtrées sont analysées
         try{
-          const _totAllW=comRawFiltered(undefined,true).reduce((t,r)=>t+r.credit,0), _totSelW=STAT.comAgg.reduce((t,o)=>t+o.total,0);
+          const _totAllW=_noNdc(()=>comRawFiltered(undefined,true)).reduce((t,r)=>t+r.credit,0), _totSelW=STAT.comAgg.reduce((t,o)=>t+o.total,0);
           bodyParts.push(para(`Filtre compagnie actif : toute cette section ne porte que sur ${sCompLabel()}`+(_totAllW>0?` — soit ${(_totSelW/_totAllW*100).toFixed(1)} % de la commission totale de l'agence (toutes compagnies).`:'.'),0,'065f46',true,18));
         }catch(e){}
       }
@@ -28569,7 +27994,7 @@ ${rows.join('')}</w:tbl>`;
 
       // ── 6.4 : Tableau détaillé commission par compagnie ────────────────────
       bodyParts.push(para('6.4  TABLEAU DÉTAILLÉ — COMMISSION × COMPAGNIE',0,'065f46',true));
-      const _cdAT2=(STAT.comp!=='ALL')?_cdAllTotals():null, _gCom=(_cdAT2&&_cdAT2.com>0)?_cdAT2.com:0, _multiK=sortedComW.length>1;
+      const _cdAT2=(STAT.comp!=='ALL'||STAT.ndc!=='all')?_cdAllTotals():null, _gCom=(_cdAT2&&_cdAT2.com>0)?_cdAT2.com:0, _multiK=sortedComW.length>1;
       const _wK=_gCom?(_multiK?[1400,2000,2000,1100,1100,1100]:[1500,2200,2200,1200,1200]):[1650,2500,2500,1470];
       const _wO=9020-_wK.reduce((a,b)=>a+b,0);
       const _fk=v=>fmtPct(v);
@@ -28810,6 +28235,26 @@ ${rows.join('')}</w:tbl>`;
           bodyParts.push(pageBreak());
         }
       }catch(e){ console.error('Word 6.9 détail compagnie',e); }
+    }
+
+    // ════════════════════════════════════════════
+    // SECTION 6.10 (v120) : TK COMBINÉ — présente quand la sélection « ★ TK COMBINÉ » est active
+    //   CA de TK GDS + NDC EBV + NDC-F présenté comme UNE compagnie ; commission NDC-F distinguée
+    // ════════════════════════════════════════════
+    if(STAT.ndc==='tk'){
+      try{
+        const _MTK=tkModel();
+        if(_MTK&&(_MTK.tCaY.all||_MTK.tCaP.all||_MTK.hasCom)){
+          bodyParts.push(heading('6.10 TK COMBINÉ — Turkish Airlines (GDS + NDC EBV + NDC-F)',1));
+          bodyParts.push(separator());
+          const _ATK={W:9020,SZ:15,heading:(t,l)=>heading(t,l),para:(t,c,b,s)=>para(t,0,c,b,s),tc:tc,tr:tableRow,tbl:tableWrap,
+            spacer:()=>`<w:p><w:pPr><w:spacing w:before="80" w:after="0"/></w:pPr></w:p>`,
+            numTitle:(i,t)=>'6.10.'+i+' '+t,
+            img:async(svg,descr,w,h)=>{ const png=await _fwSvgToPng(svg,800,320,descr); const rId=addImgRel(png); return rId?imgBlock(rId,w,h,descr):''; }};
+          (await _tkWordBlocks(_MTK,_ATK)).forEach(x=>bodyParts.push(x));
+          bodyParts.push(pageBreak());
+        }
+      }catch(e){ console.error('Word 6.10 TK combiné',e); }
     }
 
     // ════════════════════════════════════════════
@@ -29559,7 +29004,7 @@ ${rows.join('')}</w:tbl>`;
 
     bodyParts.push(heading('12. MEILLEURS VENDEURS — SÉLECTION PÉRIODE',1));
     bodyParts.push(separator());
-    const mvCompLbl=mvComp==='ALL'?'Toutes compagnies':mvComp;
+    const mvCompLbl=sCompLabel();
     const mvMoisLblYtd=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'][mvYtdMonth-1];
     bodyParts.push(para(mvIsRangeMode
       ? `Cette section reprend la sélection exacte réalisée dans la vue « Meilleurs Vendeurs » du module STAT : ${mvPeriodHeaderLbl}, filtre compagnie : ${mvCompLbl}${mvIsPartialYear?` — ${mvYtdMonth-mvPStart+1} mois écoulé${(mvYtdMonth-mvPStart+1)>1?'s':''} sur ${mvPEnd-mvPStart+1} (données jusqu'à ${mvMoisLblYtd})`:` (période complète, ${mvPEnd-mvPStart+1} mois)`}. Le classement ci-dessous trie les clients par montant décroissant sur cette période, avec la ${mvMoyLabelW.toLowerCase()} du client sur ses années antérieures et le taux de réalisation associé.`
@@ -29588,7 +29033,7 @@ ${rows.join('')}</w:tbl>`;
           if(!_sBaseFilter(r)) return;
           if(!r.year||r.year>=mvYear) return; // uniquement les années AVANT mvYear, en entier
           if(!r.month||r.month<mvPStart||r.month>mvPEnd) return; // même fenêtre [mvPStart,mvPEnd]
-          if(mvComp!=='ALL'){ const sym=sNDCSym(r)||(r.journal?'AUT':null); if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return; }
+          if(mvComp!=='ALL'){ const sym=sNDCSym(r)||(r.journal?'AUT':null); if(!_compHas(mvComp,sym)) return; }
           const aux=r.aux||r.compte, ck=r.compte+'|'+aux;
           if(!mvShownKeys.has(ck)) return;
           if(!yearMapR.has(ck)) yearMapR.set(ck,new Map());
@@ -29607,7 +29052,7 @@ ${rows.join('')}</w:tbl>`;
           if(r.year!==mvYear) return;
           if(mvComp!=='ALL'){
             const sym=sNDCSym(r)||(r.journal?'AUT':null);
-            if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return;
+            if(!_compHas(mvComp,sym)) return;
           }
           if(!r.date) return;
           const aux=r.aux||r.compte;
@@ -29639,7 +29084,7 @@ ${rows.join('')}</w:tbl>`;
           if(r.year!==mvYear) return;
           if(mvComp!=='ALL'){
             const sym=sNDCSym(r)||(r.journal?'AUT':null);
-            if(mvComp instanceof Set ? !mvComp.has(sym) : sym!==mvComp) return;
+            if(!_compHas(mvComp,sym)) return;
           }
           if(!r.date) return;
           const qq=_dateQ(r.date);
@@ -30219,7 +29664,7 @@ async function statExport(){
   (()=>{
     const ws={};
     const today=new Date().toLocaleDateString('fr-FR');
-    const filtre = `Type: ${STAT.type==='all'?'411+18xx':STAT.type==='411'?'Agences 411':'Unités 18xx'} | CIE: ${sCompLabel()} | NDC: ${STAT.ndc==='ndc'?'NDC Fac':STAT.ndc==='ebv'?'NDC EBV':STAT.ndc==='std'?'Hors NDC':'Tous'} | Redressements: ${STAT.redMode==='excl'?'Exclus':STAT.redMode==='only'?'Seuls':'Tous'}`;
+    const filtre = `Type: ${STAT.type==='all'?'411+18xx':STAT.type==='411'?'Agences 411':'Unités 18xx'} | CIE: ${sCompLabel()} | NDC: ${STAT.ndc==='tk'?'TK combiné':STAT.ndc==='ndc'?'NDC Fac':STAT.ndc==='ebv'?'NDC EBV':STAT.ndc==='std'?'Hors NDC':'Tous'} | Redressements: ${STAT.redMode==='excl'?'Exclus':STAT.redMode==='only'?'Seuls':'Tous'}`;
     
     let row=1;
     const title=[
@@ -30293,6 +29738,7 @@ async function statExport(){
     ws['!ref']=`A1:G${sRow+segSection.length+2}`;
     _applyColWidths(ws,[28,20,40,2,30,16,40]);
     XLSX.utils.book_append_sheet(wb,ws,'PRESENTATION');
+  _pdmSheet(wb);
   })();
 
   // ════════════════════════════════════════════════════════════════════
@@ -30597,7 +30043,7 @@ async function statExport(){
       const prev=i>0?evolMap.get(sortedKeys[i-1]):null;
       const diff=prev!=null?v-prev:null;
       const evo=prev!=null&&prev>0?Math.round((v-prev)/prev*1000)/10:null;
-      return[SMEVOL[+m-1]+' '+yr,+yr,SMEVOL[+m-1],fmtN(v),diff!=null?fmtN(diff):null,evo!=null?evo:null,STAT.ndc==='ndc'?'NDC Facture':STAT.ndc==='ebv'?'NDC EBV':STAT.ndc==='std'?'Hors NDC':'Tous (NDC Fac + EBV + Std)'];
+      return[SMEVOL[+m-1]+' '+yr,+yr,SMEVOL[+m-1],fmtN(v),diff!=null?fmtN(diff):null,evo!=null?evo:null,STAT.ndc==='tk'?'TK combiné':STAT.ndc==='ndc'?'NDC Facture':STAT.ndc==='ebv'?'NDC EBV':STAT.ndc==='std'?'Hors NDC':'Tous (NDC Fac + EBV + Std)'];
     });
     const ws=XLSX.utils.aoa_to_sheet([hdrs,...rows]);
     _applyColWidths(ws,[14,7,8,18,20,15,20]);
@@ -30872,6 +30318,7 @@ function printCurrentSegment(){
     'dash': printDash,
     'alertes': printAlertes,
     'hausses': printHausses,
+    'tkc': printTKC,
     'mv': printMeilleursVendeurs,
     'quinz': printQuinzaine,
     'commission': printCommission
@@ -31002,7 +30449,7 @@ function printMeilleursVendeurs(){
   });
 
   // ── Labels ──
-  const compLabel = mvComp==='ALL' ? 'TOUTES COMPAGNIES'
+  const compLabel = STAT.ndc==='tk' ? sCompLabel() : mvComp==='ALL' ? 'TOUTES COMPAGNIES'
     : (typeof mvComp==='object'&&mvComp instanceof Set ? [...mvComp].sort().join(' + ') : String(mvComp));
   const periodeLabel = periodType==='quinzaine'
     ? `${MOIS[month-1]} ${year} · Q${q} (${q===1?'1–15':'16–fin'})`
@@ -31216,7 +30663,7 @@ ${totalRow}
 
   const safeComp=(mvComp==='ALL'?'TOUTES':compLabel.replace(/[\s\/\\+]/g,'-')).substring(0,18);
   const fname=periodType==='quinzaine'?`MV_${year}-${String(month).padStart(2,'0')}-Q${q}_${safeComp}.html`:`MV_${year}_${periodType==='annee'?'ANNEE':mvSubLbl}_${safeComp}.html`;
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url; a.download=fname;
@@ -31408,7 +30855,7 @@ ${alertYTD}
 
   const dts=new Date().toISOString().slice(0,10);
   const fname=`CliEvol_${curYear}_N${depth}_${dts}.html`;
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=fname;
@@ -31613,7 +31060,7 @@ ${isPartial?`<div class="notice">⚠️ Données ${curYear} disponibles jusqu'à
 </div><div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const htmlP=html.replace('</body></html>','<script>window.onload=function(){setTimeout(function(){window.print();},400);};<'+'/script></body></html>');
-  const blob=new Blob([htmlP],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(htmlP)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
@@ -31750,7 +31197,7 @@ ${isPartial?`<div class="notice">⚠️ Données ${curYear} disponibles jusqu'à
 </div><div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const htmlP=html.replace('</body></html>','<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>');
-  const blob=new Blob([htmlP],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(htmlP)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
@@ -31772,7 +31219,7 @@ function printPareto(){
   });
   const n80=paretoData.filter(p=>p.cumPct<=80).length;
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Pareto</title><style>body{font-family:Arial;color:#1a1a1a;}.page{max-width:1000px;margin:0 auto;padding:40px;}.header{border-bottom:3px solid #dc2626;padding-bottom:20px;margin-bottom:30px;}.title{font-size:24px;font-weight:700;color:#dc2626;}.info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:30px;}.info-box{background:#fef2f2;border:1px solid #fca5a5;padding:15px;border-radius:5px;text-align:center;}.info-val{font-size:18px;font-weight:700;color:#dc2626;}.info-lbl{font-size:10px;color:#666;text-transform:uppercase;}table{width:100%;border-collapse:collapse;font-size:11px;}th{background:#ffe8e8;padding:10px;text-align:left;font-weight:600;border-bottom:2px solid #dc2626;}td{padding:8px;border-bottom:1px solid #eee;}tr:nth-child(even){background:#faf9f9;}.pct-col{color:#dc2626;font-weight:700;text-align:right;}</style></head><body><div class="page"><div class="header"><div class="title">📐 ANALYSE PARETO 80/20</div></div><div class="info"><div class="info-box"><div class="info-val">${n80}</div><div class="info-lbl">Clients = 80% CA</div></div><div class="info-box"><div class="info-val">${Math.round(n80/STAT.agg.length*100)}%</div><div class="info-lbl">% du Total</div></div><div class="info-box"><div class="info-val">${FM(paretoData.find(p=>p.cumPct>=80)?.total||0)}</div><div class="info-lbl">CA Seuil</div></div></div><table><tr><th>Rang</th><th>Client</th><th>CA</th><th>Ops</th><th class="pct-col">% Cumulé</th></tr>${paretoData.slice(0,30).map(p=>`<tr><td>${p.rank}</td><td><strong>${(p.name||'—').substring(0,45)}</strong></td><td>${FM(p.total)}</td><td>${p.ops}</td><td class="pct-col">${p.cumPct}%</td></tr>`).join('')}</table></div><div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
-  const w=window.open('','Print','width=1100,height=800');w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);
+  const w=window.open('','Print','width=1100,height=800');w.document.write(_pdmIntoHtml(html));w.document.close();setTimeout(()=>w.print(),500);
 }
 
 // ══ Heatmap (reconstruction complète — l'ancienne version scrutait un id DOM inexistant) ══
@@ -31890,7 +31337,7 @@ tr.total{background:#05101f;color:#fff;font-weight:800}tr.total td{color:#fff}
 <script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script>
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`Heatmap_${curYear}_${dts}.html`;
@@ -31910,7 +31357,7 @@ function printStatistiques(){
   const _q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p;const lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo);};
   const m=_mean(vals);const med=_median(vals);const std=_std(vals);const q1=_q(vals,.25);const q3=_q(vals,.75);
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Stats</title><style>body{font-family:Arial;color:#1a1a1a;}.page{max-width:900px;margin:0 auto;padding:40px;}.header{border-bottom:3px solid #0891b2;padding-bottom:20px;margin-bottom:30px;}.title{font-size:24px;font-weight:700;color:#0891b2;}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:30px;}.card{background:#f0f9fc;border:1px solid #a5f3fc;padding:15px;border-radius:5px;}.card-val{font-size:18px;font-weight:700;color:#0891b2;}.card-lbl{font-size:10px;color:#666;text-transform:uppercase;margin-top:5px;}table{width:100%;border-collapse:collapse;font-size:11px;}th{background:#e0f2fe;padding:10px;text-align:left;font-weight:600;border-bottom:2px solid #0891b2;}td{padding:8px;border-bottom:1px solid #eee;}tr:nth-child(even){background:#f9fafb;}</style></head><body><div class="page"><div class="header"><div class="title">🧮 STATISTIQUES DESCRIPTIVES</div></div><div class="grid"><div class="card"><div class="card-val">${STAT.agg.length}</div><div class="card-lbl">Nombre Clients</div></div><div class="card"><div class="card-val">${FM(STAT.agg.reduce((s,r)=>s+r.total,0))}</div><div class="card-lbl">CA Total</div></div><div class="card"><div class="card-val">${FM(m)}</div><div class="card-lbl">Moyenne</div></div><div class="card"><div class="card-val">${FM(med)}</div><div class="card-lbl">Médiane</div></div><div class="card"><div class="card-val">${FM(std)}</div><div class="card-lbl">Écart-Type</div></div><div class="card"><div class="card-val">${FM(vals[0])}</div><div class="card-lbl">Min</div></div></div><table><tr><th>Métrique</th><th>Valeur</th></tr><tr><td>Moyenne</td><td>${FM(m)}</td></tr><tr><td>Médiane</td><td>${FM(med)}</td></tr><tr><td>Écart-Type</td><td>${FM(std)}</td></tr><tr><td>Q1 (25%)</td><td>${FM(q1)}</td></tr><tr><td>Q3 (75%)</td><td>${FM(q3)}</td></tr><tr><td>Minimum</td><td>${FM(vals[0])}</td></tr><tr><td>Maximum</td><td>${FM(vals[vals.length-1])}</td></tr></table></div><div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
-  const w=window.open('','Print','width=1000,height=800');w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);
+  const w=window.open('','Print','width=1000,height=800');w.document.write(_pdmIntoHtml(html));w.document.close();setTimeout(()=>w.print(),500);
 }
 
 // ══ Segments RFM (reconstruction complète — même score composite + alignement CA que l'écran) ══
@@ -32026,7 +31473,7 @@ ${nAligned>0?`<div class="note">🔗 ${nAligned} client(s) ont un CA quasi-ident
 <script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script>
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`Segmentation_${STAT.year||dts}_${dts}.html`;
@@ -32777,7 +32224,7 @@ ${_redPrintBlock({aux:code},'client')}
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`FicheClient_${code}_${dts}.html`;
@@ -32855,7 +32302,7 @@ ${_redMultiPrintBlock(codes.map(cd=>({name:_redClientName(cd),scope:{aux:cd}})),
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`FicheClients_Comparatif_${dts}.html`;
@@ -32867,7 +32314,7 @@ ${_redMultiPrintBlock(codes.map(cd=>({name:_redClientName(cd),scope:{aux:cd}})),
 function printFicheCompagnie(){
  try{
   if(STAT.comp==='ALL'){alert('❌ Sélectionnez au moins une compagnie');return;}
-  const comps=(STAT.comp instanceof Set)?[...STAT.comp]:[STAT.comp];
+  const comps=_commSelSyms();
   if(comps.length===1) _printFicheCompagnieSingle(comps[0]);
   else _printFicheCompagnieMulti(comps);
  }catch(e){ alert('⚠️ Erreur : '+(e&&e.message?e.message:e)); }
@@ -33111,7 +32558,7 @@ ${_redPrintBlock({syms:[symbol]},'comp')}
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`FicheCompagnie_${symbol}_${dts}.html`;
@@ -33185,7 +32632,7 @@ ${_redMultiPrintBlock(comps.map(c=>({name:(typeof c==='string'?c:c.sym),scope:{s
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
 
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`FicheCompagnies_Comparatif_${dts}.html`;
@@ -33562,6 +33009,7 @@ function _fwQzTimeline(subsetRows){
 // — structure identique (et validée) à celle d'exportRapportWord, simplifiée
 // (pas de page de garde/TOC/numbering — document court, direct au contenu).
 async function _fwBuildDocx(headerTitle,bodyPartsArr,imgRelations){
+  { const _b=_pdmWordBlocks({para:(x,c,b,s)=>_fwPara(x,c,b,s),tc:_fwTc,tr:_fwTr,tbl:_fwTable}); if(_b.length) bodyPartsArr=[..._b,...bodyPartsArr]; }
   const bodyXml=bodyPartsArr.join('\n');
   const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -34408,7 +33856,7 @@ async function _wordFicheClientMulti(codes){
 async function exportFicheCompagnieWord(){
  try{
   if(STAT.comp==='ALL'){alert('❌ Sélectionnez au moins une compagnie');return;}
-  const comps=(STAT.comp instanceof Set)?[...STAT.comp]:[STAT.comp];
+  const comps=_commSelSyms();
   // 🆕 CAS SPÉCIAL TK / TK NDC EBV / TK NDC FAC — ce sont 2 systèmes de
   // vente distincts (EBV = billetterie électronique, FAC = frais de dossier
   // liés à ce nouveau système) rattachés à LA MÊME compagnie TK. Si 2 ou 3
@@ -35311,12 +34759,13 @@ async function _wordFicheCompagnieMulti(symbols){
 
 function printCompagnies(){
  try{
-  const cm=new Map();
-  sRawFiltered().forEach(r=>{
-    const sym=sNDCSym(r)||(r.journal?'AUT':null);
-    cm.set(sym,(cm.get(sym)||0)+r.debit);
-  });
-  const tot=[...cm.values()].reduce((s,v)=>s+v,0);
+  const _tkMode=STAT.ndc==='tk';
+  const _byCie=merge=>{ const m=new Map(); sRawFiltered(undefined,false,true).forEach(r=>{ let sym=sNDCSym(r)||(r.journal?'AUT':null); if(merge&&(sym==='NDC_FAC'||sym==='NDC_EBV')) sym='TK'; m.set(sym,(m.get(sym)||0)+r.debit); }); return m; };
+  const cmSel=_byCie(false), cmAll=STAT.ndc==='all'?cmSel:_noNdc(()=>_byCie(_tkMode));
+  const cm=new Map([...(_tkMode?cmAll:cmSel)].filter(([k])=>STAT.comp==='ALL'||sCompMatch(k)));
+  const tot=[...cmAll.values()].reduce((s,v)=>s+v,0);
+  const sumE=[...cm.values()].reduce((s,v)=>s+v,0), dual=sumE<tot*0.9999999;
+  const _pc=(v,x)=>x>0?(v/x*100).toFixed(1)+'%':'—';
   if(!tot){alert('❌ Aucune donnée');return;}
   const depth=Math.min(STAT.evolDepth||3,3);
   const curYear=STAT.year||new Date().getFullYear();
@@ -35331,7 +34780,7 @@ function printCompagnies(){
     const bestMonth=(()=>{
       const yrOK=STAT.allYears?null:(STAT.year||new Date().getFullYear());
       const bmap=new Map();
-      STAT.raw.filter(r=>(sNDCSym(r)||(r.journal?'AUT':null))===comp&&r.month&&r.year&&(!yrOK||r.year===yrOK))
+      STAT.raw.filter(r=>(x=>_tkMode&&(x==='NDC_FAC'||x==='NDC_EBV')?'TK':x)(sNDCSym(r)||(r.journal?'AUT':null))===comp&&r.month&&r.year&&(!yrOK||r.year===yrOK))
         .forEach(r=>{ const k=r.year+'-'+r.month; bmap.set(k,(bmap.get(k)||0)+r.debit); });
       if(!bmap.size) return '—';
       const best=[...bmap.entries()].sort((a,b)=>b[1]-a[1])[0];
@@ -35340,7 +34789,7 @@ function printCompagnies(){
     })();
     const nxCells=Array.from({length:depth},(_,i)=>{
       const ny=curYear-(i+1);
-      const nca=_sCompCAYTD(comp,ny,ytdM);
+      const nca=_tkMode?_noNdc(()=>comp==='TK'?_TK_K.reduce((s,k)=>s+_sCompCAYTD(k,ny,ytdM),0):_sCompCAYTD(comp,ny,ytdM)):_sCompCAYTD(comp,ny,ytdM);
       if(!nca) return '<td class="r na">—</td><td class="r na">—</td>';
       const evo=((ca-nca)/nca*100);
       return `<td class="r amt">${FM(nca)}</td><td class="r"><span class="${evo>=0?'up':'dn'}">${evo>=0?'▲':'▼'}${Math.abs(evo).toFixed(0)}%</span></td>`;
@@ -35348,16 +34797,16 @@ function printCompagnies(){
     rows+=`<tr>
       <td><span class="cbdg" style="background:${SCOL[comp]||'#6b7280'}">${comp}</span></td>
       <td class="r ca">${FM(ca)}</td>
-      <td class="r">${(ca/tot*100).toFixed(1)}%</td>
+      <td class="r">${_pc(ca,tot)}</td>${dual?`<td class="r">${_pc(ca,sumE)}</td>`:''}
       <td class="r">${bestMonth}</td>
       ${nxCells}
     </tr>`;
   });
   const nxTotCells=Array.from({length:depth},(_,i)=>{
     const ny=curYear-(i+1);
-    const nTot=_sCAYTD(ny,ytdM);
+    const nTot=_tkMode?_noNdc(()=>_sCAYTD(ny,ytdM)):_sCAYTD(ny,ytdM);
     if(!nTot) return '<td class="r na">—</td><td class="r na">—</td>';
-    const evo=((tot-nTot)/nTot*100);
+    const evo=((sumE-nTot)/nTot*100);
     return `<td class="r amt">${FM(nTot)}</td><td class="r"><span class="${evo>=0?'up':'dn'}">${evo>=0?'▲':'▼'}${Math.abs(evo).toFixed(0)}%</span></td>`;
   }).join('');
   const alertYTD=isPartial?`<div class="note">⚠️ Données ${curYear} disponibles jusqu'à ${SMOIS[ytdM-1]} — colonnes N-x limitées à Jan–${SMOIS[ytdM-1]} sur toutes les années (comparaison équitable)</div>`:'';
@@ -35386,19 +34835,19 @@ td.ca{font-weight:900;color:#0369a1}
 </style></head>
 <body><div class="page">
 <div class="hdr"><div class="h1">✈️ RÉPARTITION CA PAR COMPAGNIE</div>
-<div class="h2">${sPeriodLabel()} · ${ents.length} compagnies · ${FM(tot)} · Imprimé le ${new Date().toLocaleDateString('fr-FR')}</div></div>
+<div class="h2">${sPeriodLabel()} · ${ents.length} compagnies · ${FM(sumE)}${dual?' · toutes compagnies (même période) : '+FM(tot):''}${_tkMode?' · ★ TK combiné':''} · Imprimé le ${new Date().toLocaleDateString('fr-FR')}</div></div>
 ${alertYTD}
 <table><thead><tr>
-  <th>COMPAGNIE</th><th>CA ${curYear}${ytdLabel}</th><th>PART</th><th>BEST MOIS</th>${nxTh}
+  <th>COMPAGNIE</th><th>CA ${curYear}${ytdLabel}</th><th>${dual?'PART vs TOUTES CIES':'PART'}</th>${dual?'<th>PART SÉLECTION</th>':''}<th>BEST MOIS</th>${nxTh}
 </tr></thead>
 <tbody>${rows}
-<tr class="total"><td>TOTAL</td><td class="r">${FM(tot)}</td><td class="r">100%</td><td class="r">—</td>${nxTotCells}</tr>
+<tr class="total"><td>TOTAL</td><td class="r">${FM(sumE)}</td><td class="r">${_pc(sumE,tot)}</td>${dual?'<td class="r">100%</td>':''}<td class="r">—</td>${nxTotCells}</tr>
 </tbody></table>
 </div>
 <script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script>
 <div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
   const dts=new Date().toISOString().slice(0,10);
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([_pdmIntoHtml(html)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=`Compagnies_${curYear}_${dts}.html`;
@@ -35413,7 +34862,7 @@ function printInsights(){
   const grid=container?container.querySelector('.stat-insight-grid'):null;
   if(!grid || !grid.innerHTML){alert('❌ Ouvrez l\'onglet Insights avant d\'imprimer');return;}
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Insights</title><style>body{font-family:Arial;color:#1a1a1a;background:#f5f5f5;margin:0;padding:20px;}.page{max-width:1100px;margin:0 auto;background:#fff;padding:30px;border-radius:5px;}.header{border-bottom:3px solid #a16207;padding-bottom:15px;margin-bottom:25px;}.title{font-size:22px;font-weight:700;color:#a16207;}.date{font-size:11px;color:#999;margin-top:8px;}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}.card{border:1px solid #ddd;border-left:4px solid #a16207;border-radius:6px;padding:14px;font-size:11px;line-height:1.6;}@media print{body{background:#fff;padding:0;}.page{max-width:100%;}}</style></head><body><div class="page"><div class="header"><div class="title">💡 INSIGHTS AUTOMATIQUES</div><div class="date">Généré le ${new Date().toLocaleDateString('fr-FR')}</div></div><div class="grid">${grid.innerHTML}</div></div><div style="text-align:center;font-size:9px;color:#9ca3af;padding:10px 0 2px;font-family:Arial">© boua.kar — Mars 2026</div></body></html>`;
-  const w=window.open('','Print','width=1200,height=900');w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);
+  const w=window.open('','Print','width=1200,height=900');w.document.write(_pdmIntoHtml(html));w.document.close();setTimeout(()=>w.print(),500);
 }
 
 function statHideProg(){ sProgs(false); }
@@ -35558,6 +35007,48 @@ function fluxCreateEcriture() {
 <!-- ══════════════════════════════════════════════════════════════
      MODULE RAPPROCHEMENT — Comptable / Relevé BNA
 ══════════════════════════════════════════════════════════════ -->
+<style>
+/* 🔧 v129 — Barre latérale Rapprochement : affichage corrigé + volet coulissant */
+#module-rap .rap-drop{display:block;line-height:1.35;padding:12px;}
+#module-rap .rap-drop .ico{display:flex;justify-content:center;}
+#rap-bna-panel{position:relative;}
+#rap-bna-panel .rap-import{width:320px;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;
+  transition:margin-left .3s ease,visibility 0s;}
+#rap-bna-panel .rap-import>*{flex-shrink:0;}
+#rap-bna-panel .rap-run-btn{position:sticky;bottom:10px;z-index:3;box-shadow:0 0 0 10px var(--surface)!important;}
+#rap-bna-panel .rap-results{min-width:0;}
+#rap-bna-panel.rap-import-collapsed .rap-import{width:320px!important;min-width:320px!important;
+  margin-left:-320px;visibility:hidden;transition:margin-left .3s ease,visibility 0s .3s;}
+.rap-slide-handle{position:absolute;left:320px;top:50%;transform:translateY(-50%);z-index:8;
+  width:18px;height:56px;padding:0;border:1.5px solid var(--bo2);border-left:0;border-radius:0 9px 9px 0;
+  background:var(--surface);color:var(--sky-deep);font-size:16px;cursor:pointer;transition:left .3s ease;}
+.rap-import-collapsed .rap-slide-handle{left:0;}
+#module-rap .rap-header>*{flex-shrink:0;}
+#module-rap .rap-header>.rap-chips{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:thin;justify-content:safe flex-end;}
+#module-rap .rap-chips>*{flex-shrink:0;white-space:nowrap;}
+#module-rap .rap-toolbar{flex-wrap:wrap;}
+#module-rap .rap-search-wrap{min-width:180px;}
+@media (max-width:760px){
+  #rap-bna-panel .rap-import,#rap-bna-panel.rap-import-collapsed .rap-import{width:260px!important;min-width:260px!important;}
+  #rap-bna-panel.rap-import-collapsed .rap-import{margin-left:-260px;}
+  .rap-slide-handle{left:260px;}
+  .rap-import-collapsed .rap-slide-handle{left:0;}
+}
+@media (prefers-reduced-motion:reduce){#rap-bna-panel .rap-import,.rap-slide-handle{transition:none!important;}}
+#module-rap .rap-body{padding-left:16px;}
+#module-rap #rap-bna-panel.rap-body,#module-rap #rap-com-panel{flex:1;min-height:0;height:auto!important;}
+#module-rap #rap-bna-panel .rap-import{width:320px;}
+#rap-bna-panel.rap-import-collapsed .rap-import{margin-left:-332px!important;}
+#module-rap .rap-slide-handle{left:336px;}
+#module-rap .rap-import-collapsed .rap-slide-handle{left:0;}
+#module-rap #rap-bna-panel .rap-run-btn{margin:0 0 10px;box-shadow:0 0 0 10px var(--bg)!important;}
+#module-rap #rap-bna-panel .rap-run-btn:disabled{opacity:1;background:#c3ccda;color:#33415c;}
+@media (max-width:760px){
+  #module-rap .rap-slide-handle{left:276px;}
+  #module-rap .rap-import-collapsed .rap-slide-handle{left:0;}
+  #rap-bna-panel.rap-import-collapsed .rap-import{margin-left:-272px!important;}
+}
+</style>
 <div id="module-rap">
 
   <!-- HEADER -->
@@ -35568,30 +35059,22 @@ function fluxCreateEcriture() {
       <div class="rap-title">RAPPROCHEMENT</div>
       <div class="rap-sub">Grand Livre 512214 · Relevé BNA</div>
     </div>
-    <div class="rap-tabs">
-      <button class="rap-tab on inline-flex items-center gap-1.5 transition-all duration-150" id="rap-tab-bna" onclick="rapSetTab('bna')"><svg class="w-3.5 h-3.5 icon-svg" viewBox="0 0 24 24"><use href="#ic-landmark"/></svg> Comptable / Relevé</button>
-      <button class="rap-tab inline-flex items-center gap-1.5 transition-all duration-150" id="rap-tab-com" onclick="rapSetTab('com')"><svg class="w-3.5 h-3.5 icon-svg" viewBox="0 0 24 24"><use href="#ic-bar-chart-3"/></svg> Comptable / Commercial</button>
-    </div>
     <button class="rap-collapse-btn inline-flex items-center gap-1" id="rap-import-toggle-btn" onclick="rapToggleImportPanel()" title="Réduire le panneau d'import pour agrandir la zone d'affichage des résultats"><svg class="w-3 h-3 icon-svg" viewBox="0 0 24 24"><use href="#ic-chevron-left"/></svg> Réduire import</button>
+  </div>
+
+  <!-- v129 — bandeau d'indicateurs -->
     <div class="rap-chips">
       <div class="rap-chip tot"><div class="rv" id="rstat-tot">0</div><div class="rl">GL lignes</div></div>
       <div class="rap-chip ok"><div class="rv" id="rstat-ok">0</div><div class="rl">Rapprochés</div></div>
-      <div class="rap-chip en"><div class="rv" id="rstat-par">0</div><div class="rl">Suspens partiel</div></div>
       <div class="rap-chip ko"><div class="rv" id="rstat-ko">0</div><div class="rl">Suspens total</div></div>
       <div class="rap-chip tot" style="border-color:rgba(124,58,237,.3);"><div class="rv" id="rstat-taux" style="color:var(--txt3);">—</div><div class="rl">Taux rappr.</div></div>
       <div class="rap-chip en" style="border-color:rgba(14,165,233,.3);"><div class="rv" id="rstat-multi" style="color:var(--sky);">—</div><div class="rl">Groupes multi</div></div>
-      <!-- 🔐 VERROU — Compteur Écart de Libellé -->
-      <div class="rap-chip ko shadow-sm" style="border-color:rgba(153,27,27,.35);" title="🔐 Lignes bloquées par le Verrou de Libellé — montant OK mais client différent">
-        <div class="rv" id="rstat-ecart" style="color:var(--red);">—</div>
-        <div class="rl inline-flex items-center gap-1"><svg class="w-2.5 h-2.5 icon-svg" viewBox="0 0 24 24"><use href="#ic-lock"/></svg> Écart Lib.</div>
-      </div>
       <!-- v12 — Confirmation montants répétés -->
       <div class="rap-chip shadow-sm hover:shadow-md transition-shadow" style="border-color:rgba(124,58,237,.35);cursor:pointer;" title="Montants répétés — à confirmer" onclick="rapSetFilter('confirm')">
         <div class="rv" id="rstat-confirm" style="color:#7c3aed;">—</div>
         <div class="rl inline-flex items-center gap-1"><svg class="w-2.5 h-2.5 icon-svg" viewBox="0 0 24 24"><use href="#ic-bell"/></svg> À confirmer</div>
       </div>
     </div>
-  </div>
 
   <!-- BODY -->
   <div id="rap-bna-panel" class="rap-body">
@@ -35720,6 +35203,10 @@ function fluxCreateEcriture() {
           <input type="checkbox" id="opt-rib" checked>
           <label for="opt-rib">Détecter N° compte (RIB)</label>
         </div>
+        <div class="rap-opt-row">
+          <input type="checkbox" id="opt-dateref" checked>
+          <label for="opt-dateref" title="Recettes : la colonne RÉFÉRENCE du Grand Livre contient « OV jj/mm/aaaa » ou « VRS jj/mm/aaaa » = date de l'opération au relevé bancaire. Cette date départage les montants répétés (et signale un écart de date).">📅 Date OV/VRS de la référence (recettes)</label>
+        </div>
         <div class="rap-opt-row" style="flex-wrap:wrap;gap:4px;">
           <label for="opt-score" style="width:100%;margin-bottom:2px;">Score min. similarité libellé :</label>
           <input type="range" id="opt-score" min="40" max="95" value="60" oninput="document.getElementById('opt-score-val').textContent=this.value+'%'">
@@ -35740,6 +35227,7 @@ function fluxCreateEcriture() {
       </div>
 
     </div><!-- /rap-import -->
+    <button type="button" class="rap-slide-handle" id="rap-slide-handle" onclick="rapToggleImportPanel()" title="Afficher / masquer le volet d'import" aria-label="Afficher ou masquer le volet d'import" aria-expanded="true">‹</button>
 
     <!-- ── PANNEAU RÉSULTATS DROITE ── -->
     <div class="rap-results shadow-sm">
@@ -35755,11 +35243,8 @@ function fluxCreateEcriture() {
         <div class="rap-filter-grp">
           <button class="rap-fbtn on transition-all duration-150" id="rfb-all" onclick="rapSetFilter('all')">Tous</button>
           <button class="rap-fbtn green transition-all duration-150" id="rfb-ok" onclick="rapSetFilter('ok')"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-check-circle-2"/></svg> Rapprochés</button>
-          <button class="rap-fbtn amber transition-all duration-150" id="rfb-par" onclick="rapSetFilter('par')"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-circle-dot"/></svg> Partiels</button>
           <button class="rap-fbtn red transition-all duration-150" id="rfb-ko" onclick="rapSetFilter('ko')"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-x-circle"/></svg> Non rapprochés</button>
           <button class="rap-fbtn transition-all duration-150" id="rfb-man" onclick="rapSetFilter('man')" style="border-color:rgba(124,58,237,.3);color:#6d28d9;"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-hand"/></svg> Manuels</button>
-          <!-- 🔐 VERROU — Filtre Écart de Libellé -->
-          <button class="rap-fbtn transition-all duration-150" id="rfb-ecart" onclick="rapSetFilter('ecart_lib')" style="border-color:rgba(153,27,27,.35);color:var(--red);" title="🔐 Voir les lignes bloquées par le Verrou Textuel"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-lock"/></svg> Écart Lib.</button>
           <!-- ✅ v21 — RÉCAP RAPPROCHEMENT bipartite -->
           <button class="rap-fbtn transition-all duration-150" id="rfb-recap" onclick="rapSetFilter('recap')"
             style="border-color:rgba(5,150,105,.5);color:#065f46;font-weight:800;background:linear-gradient(135deg,rgba(5,150,105,.08),rgba(5,150,105,.04));"
@@ -35962,175 +35447,6 @@ function fluxCreateEcriture() {
   </div>
 
 
-<!-- ══════════════════════════════════════════════════════════════
-     PANEL COM — Rapprochement Comptable / Commercial
-══════════════════════════════════════════════════════════════ -->
-<div id="rap-com-panel" style="display:none;height:calc(100vh - 56px);flex-direction:row;overflow:hidden;">
-
-  <!-- ── SIDEBAR IMPORT ── -->
-  <div class="com-sidebar shadow-sm">
-
-    <!-- Import Planning Commercial -->
-    <div class="com-sect shadow-sm">
-      <div class="com-sect-title">📊 Planning Commercial</div>
-      <label class="com-drop" id="com-plan-drop"
-        ondragover="event.preventDefault();this.classList.add('drag')"
-        ondragleave="this.classList.remove('drag')"
-        ondrop="comDropPlan(event)">
-        <input type="file" id="com-plan-file" accept=".xlsx,.xls" onchange="comLoadPlan(this)">
-        <div class="ico">📊</div>
-        <div class="lbl">Planning réception</div>
-        <div class="sub">Client · Banque · CHQ · TK · V7 · IB · VY…</div>
-      </label>
-      <div class="com-status" id="com-plan-status"></div>
-      <div class="com-progress" id="com-plan-prog"><div class="com-progress-fill" id="com-plan-prog-fill" style="width:0%"></div></div>
-    </div>
-
-    <!-- Import Grand Livre PNTG -->
-    <div class="com-sect shadow-sm">
-      <div class="com-sect-title"><svg class="w-3.5 h-3.5 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-book-open"/></svg> Grand Livre Compagnies (PNTG)</div>
-      <label class="com-drop" id="com-gl-drop"
-        ondragover="event.preventDefault();this.classList.add('drag')"
-        ondragleave="this.classList.remove('drag')"
-        ondrop="comDropGL(event)">
-        <input type="file" id="com-gl-file" accept=".xlsx,.xls" onchange="comLoadGL(this)">
-        <div class="ico">📒</div>
-        <div class="lbl">PNTG.xlsx</div>
-        <div class="sub">Feuille TK · VY · IB… → REF · LIBELLE · DEBIT</div>
-      </label>
-      <div class="com-status" id="com-gl-status"></div>
-      <div class="com-progress" id="com-gl-prog"><div class="com-progress-fill" id="com-gl-prog-fill" style="width:0%"></div></div>
-      <!-- Chips compagnies détectées -->
-      <div class="com-comp-chips" id="com-comp-chips"></div>
-    </div>
-
-    <!-- Seuil fuzzy -->
-    <div class="com-sect shadow-sm">
-      <div class="com-sect-title">⚙ Options</div>
-      <div class="com-opt-row" style="flex-wrap:wrap;gap:4px;">
-        <label for="com-score-range" style="width:100%;margin-bottom:2px;font-size:10px;">Score min. similarité libellé :</label>
-        <input type="range" id="com-score-range" min="30" max="95" value="55"
-          oninput="document.getElementById('com-score-disp').textContent=this.value+'%'">
-        <span class="com-score-val" id="com-score-disp">55%</span>
-      </div>
-      <div class="com-opt-row">
-        <input type="checkbox" id="com-opt-strict">
-        <label for="com-opt-strict" style="font-size:10px;">Montant strict uniquement (pas de fuzzy)</label>
-      </div>
-    </div>
-
-    <!-- Bouton lancer -->
-    <button class="com-run-btn transition-all duration-150" id="com-run-btn" onclick="comLancer()" disabled><svg class="w-4 h-4 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-zap"/></svg> LANCER LE RAPPROCHEMENT</button>
-    <div class="com-run-hint" id="com-run-hint">Chargez le Planning et le GL (PNTG)</div>
-
-    <!-- Bouton reset -->
-    <div style="padding:0 13px 14px;">
-      <button onclick="comReset()" style="width:100%;padding:7px;background:var(--bg2);border:1.5px solid var(--bo);border-radius:var(--r-sm);color:var(--txt3);font-size:9px;font-weight:700;cursor:pointer;font-family:var(--font-ui);letter-spacing:.5px;" title="Réinitialiser les résultats sans effacer les fichiers importés">🔄 Réinitialiser résultats</button>
-    </div>
-  </div><!-- /com-sidebar -->
-
-  <!-- ── PANEL PRINCIPAL ── -->
-  <div class="com-main shadow-sm">
-
-    <!-- Toolbar -->
-    <div class="com-toolbar">
-      <div class="com-search-wrap">
-        <span class="com-search-ico"><svg class="w-3.5 h-3.5 icon-svg" viewBox="0 0 24 24"><use href="#ic-search"/></svg></span>
-        <input class="com-search-inp" id="com-search" type="text"
-          placeholder="Rechercher client..."
-          oninput="comFilterTable()">
-      </div>
-      <div class="com-filter-grp">
-        <button class="com-fbtn on transition-all duration-150"     id="cfb-all" onclick="comSetFilter('all')">Tous</button>
-        <button class="com-fbtn green transition-all duration-150"  id="cfb-ok"  onclick="comSetFilter('ok')"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-check-circle-2"/></svg> Rapprochés</button>
-        <button class="com-fbtn red transition-all duration-150"    id="cfb-ko"  onclick="comSetFilter('ko')">❌ Écarts</button>
-        <button class="com-fbtn amber transition-all duration-150"  id="cfb-fuzzy" onclick="comSetFilter('fuzzy')">🟡 Fuzzy</button>
-        <button class="com-fbtn purple transition-all duration-150" id="cfb-man" onclick="comSetFilter('man')">🔵 Modifiés</button>
-      </div>
-      <!-- Tabs compagnies -->
-      <div class="com-comp-tabs" id="com-ctabs"></div>
-      <button class="com-export-btn" onclick="comExport()"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-download"/></svg> Export Excel</button>
-    </div>
-
-    <!-- Totaux -->
-    <div class="com-totaux" id="com-totaux" style="display:none;">
-      <div class="com-tot-item">
-        <div class="com-tot-val com-tot-blue" id="ctot-clients">0</div>
-        <div class="com-tot-lbl">Clients</div>
-      </div>
-      <div class="com-tot-item">
-        <div class="com-tot-val com-tot-ok" id="ctot-ok">0</div>
-        <div class="com-tot-lbl">Rapprochés</div>
-      </div>
-      <div class="com-tot-item">
-        <div class="com-tot-val com-tot-ko" id="ctot-ko">0</div>
-        <div class="com-tot-lbl">Écarts</div>
-      </div>
-      <div class="com-tot-item">
-        <div class="com-tot-val com-tot-blue" id="ctot-plan-total">0</div>
-        <div class="com-tot-lbl">Total Planning</div>
-      </div>
-      <div class="com-tot-item">
-        <div class="com-tot-val com-tot-ok"   id="ctot-gl-total">0</div>
-        <div class="com-tot-lbl">Total GL</div>
-      </div>
-      <div class="com-ecart-badge zero" id="ctot-ecart-badge">Écart : 0 DA</div>
-    </div>
-
-    <!-- Table -->
-    <div class="com-table-wrap">
-      <div id="com-empty-state" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--txt4);gap:8px;">
-        <div style="font-size:48px;opacity:.2;">📊</div>
-        <div style="font-size:13px;font-weight:600;color:var(--txt3);">Aucun rapprochement</div>
-        <div style="font-size:11px;">Chargez le Planning et le GL PNTG, puis lancez le rapprochement</div>
-      </div>
-      <table class="com-table" id="com-table" style="display:none;">
-        <thead>
-          <tr>
-            <th style="width:24px;">#</th>
-            <th style="min-width:180px;">CLIENT</th>
-            <th>MATCH</th>
-            <th>SCORE</th>
-            <th>NOM GL</th>
-            <th class="r">PLANNING (DA)</th>
-            <th class="r">GL (DA)</th>
-            <th class="r">ÉCART (DA)</th>
-            <th style="width:70px;">ACTION</th>
-          </tr>
-        </thead>
-        <tbody id="com-tbody"></tbody>
-        <tfoot id="com-tfoot"></tfoot>
-      </table>
-    </div>
-
-  </div><!-- /com-main -->
-
-</div><!-- /rap-com-panel -->
-
-<!-- MODAL EDIT COM -->
-<div class="com-modal-overlay" id="com-modal">
-  <div class="com-modal">
-    <h3 id="com-modal-title"><svg class="w-4 h-4 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-pencil"/></svg> Correction rapprochement</h3>
-    <div class="com-modal-info" id="com-modal-info"></div>
-    <div class="com-modal-field">
-      <label>Montant Planning (DA)</label>
-      <input type="number" id="com-inp-plan" placeholder="0">
-    </div>
-    <div class="com-modal-field">
-      <label>Montant GL (DA)</label>
-      <input type="number" id="com-inp-gl" class="gl-inp" placeholder="0">
-    </div>
-    <div class="com-modal-field">
-      <label>Libellé GL (si correction nom)</label>
-      <input type="text" id="com-inp-lib" style="font-family:var(--font-ui);color:var(--txt);">
-    </div>
-    <div class="com-modal-btns">
-      <button class="com-modal-del" onclick="comModalReset()"><svg class="w-3 h-3 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-undo-2"/></svg> Réinitialiser</button>
-      <button class="com-modal-cancel" onclick="comModalClose()">Annuler</button>
-      <button class="com-modal-confirm" onclick="comModalConfirm()"><svg class="w-3.5 h-3.5 inline icon-svg" viewBox="0 0 24 24"><use href="#ic-check"/></svg> Valider la correction</button>
-    </div>
-  </div>
-</div>
 
 </div><!-- /module-rap -->
 
@@ -36340,8 +35656,9 @@ function fluxCreateEcriture() {
         </div>
         <div style="margin-top:8px">
           <div class="stat-sect-title">TK-->NDC</div>
-          <div class="stat-ndc-grp">
+          <div class="stat-ndc-grp" style="flex-wrap:wrap">
             <button class="stat-ndc-btn on" onclick="sSetNDC('all',this)">TOUT</button>
+            <button class="stat-ndc-btn" id="stat-tk-btn" onclick="sSetNDC('tk',this)" style="flex:1 1 100%;order:-1;border-color:#c9a227;color:#a16207;font-weight:800" title="1er clic : sélectionner ; 2e clic : désélectionner. Regroupe TK GDS + NDC EBV + NDC-F en UNE compagnie. Cochez ensuite d'autres compagnies : elles s'ajoutent à TK combiné. Commission NDC-F toujours distinguée.">★ TK COMBINÉ (GDS + NDC)</button>
             <button class="stat-ndc-btn" onclick="sSetNDC('ndc',this)" title="TK NDC Facture — ref ANNEE/NDC/TK/NNN, commission 706012">NDC FAC</button>
             <button class="stat-ndc-btn" onclick="sSetNDC('ebv',this)" title="TK NDC EBV — libellé EBV distinct, commission 7081111">NDC EBV</button>
             <button class="stat-ndc-btn" onclick="sSetNDC('std',this)" title="Écritures hors NDC (TK standard, VY, IB, etc.)">HORS NDC</button>
@@ -36449,6 +35766,7 @@ function fluxCreateEcriture() {
           <button class="stat-vtab"    data-view="comp"    onclick="statSetView('comp')">✈️ Compagnies</button>
           <button class="stat-vtab"    data-view="commission" onclick="statSetView('commission')" title="1 clic = vue commission · 2ème clic = désactiver mode commission">💼 Commissions</button>
           <button class="stat-vtab"    data-view="evolcie" onclick="statSetView('evolcie')" title="Évolution mensuelle / trimestrielle / semestrielle / annuelle des compagnies et des commissions">📈 Évol. Cie &amp; Com.</button>
+          <button class="stat-vtab"    data-view="tkc" onclick="statSetView('tkc')" title="Turkish Airlines : CA combiné GDS + NDC EBV + NDC-F, commission NDC-F distinguée">✈️ TK Combiné</button>
         </div>
         <div class="stat-tabgrp"><span class="stat-tabgrp-l">Périodes</span>
           <button class="stat-vtab"    data-view="tl"      onclick="statSetView('tl')">📅 Par Folio</button>
@@ -36558,7 +35876,7 @@ function fluxCreateEcriture() {
     applyTheme(mode);
   };
   var saved = sessionStorage.getItem('fwt-theme');
-  applyTheme(saved || 'dark');
+  applyTheme(saved || 'light');
 
   // ── Parallax interactif du ciel étoilé (souris) — actif uniquement en mode nuit ──
   var sky = document.getElementById('fwt-night-sky');
