@@ -1036,6 +1036,9 @@ select option { background:var(--surface); color: var(--txt); }
 .mt-sug-item:hover { background: var(--sky-pale); }
 /* v87 — suggestions montant : 2 lignes (montant + client identifié / date + libellé relevé) */
 #mt-suggest, #mt-suggest-tot { max-height: 340px; min-width: 420px; }
+.mt-sug-item.mt-sug-used { opacity:.65; cursor:not-allowed; }
+.mt-sug-used .mt-sug-amt { color:#b91c1c; text-decoration:line-through; }
+.mt-sug-bloc { background:#fee2e2; color:#b91c1c; border-radius:4px; padding:1px 6px; font-size:9px; font-weight:800; }
 .mt-sug-item.mt-sug-2l { flex-direction: column; align-items: stretch; gap: 3px; }
 .mt-sug-l1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .mt-sug-l2 { font-size: 10px; color: var(--mu2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4776,7 +4779,7 @@ function AL(){
     if(!cand.length){
       if(!confirm('⚠️ '+FM(m)+' DA absent du relevé.\nImputer quand même ?'))return;
     }else if(!free.length){
-      if(!confirm('⛔ '+FM(m)+' DA : toutes les opérations du relevé de ce montant sont DÉJÀ IMPUTÉES.\nRisque de double imputation. Imputer quand même ?'))return;
+      MSG('err','⛔ '+FM(m)+' DA : déjà imputé sur le relevé — saisie en double bloquée.'); return;
     }else{
       _rvIdx=(_rvPendIdx!=null&&free.includes(_rvPendIdx))?_rvPendIdx:free[0];
     }
@@ -4785,7 +4788,7 @@ function AL(){
     const candV=[];RV.forEach((r,i)=>{if(Math.abs(r.credit-TOT)<0.01)candV.push(i);});
     const freeV=candV.filter(i=>!RV[i]._used);
     if(candV.length&&!freeV.length){
-      if(!confirm('⛔ Le virement de '+FM(TOT)+' DA est DÉJÀ IMPUTÉ sur le relevé.\nRisque de double imputation. Continuer quand même ?'))return;
+      MSG('err','⛔ Le virement de '+FM(TOT)+' DA est déjà imputé — saisie en double bloquée.'); return;
     }else if(freeV.length){
       _rvIdxV=(_rvPendTot!=null&&freeV.includes(_rvPendTot))?_rvPendTot:freeV[0];
     }
@@ -5692,8 +5695,9 @@ function _mtSugRow(x,i,prefix,fn,selected,list){
   const n=list.filter(y=>y.mt===x.mt).length;
   const dup=n>1?`<span class="mt-sug-dup" title="${n} opérations du relevé ont ce même montant — choisissez selon le client/la date">×${n} même montant</span>`:'';
   const l2=(x.date?_mtEsc(x.date)+' — ':'')+_mtEsc(x.lib);
-  return `<div class="mt-sug-item mt-sug-2l" id="${prefix}${i}" onmousedown="${fn}(${i})"${selected?' style="background:#1e3a5f;"':''}>
-      <div class="mt-sug-l1"><span class="mt-sug-amt">${FM(x.mt)}</span>${dup}${cli}</div>
+  const bl=x.used?'<span class="mt-sug-bloc">⛔ DÉJÀ IMPUTÉ</span>':'';
+  return `<div class="mt-sug-item mt-sug-2l${x.used?' mt-sug-used':''}" aria-disabled="${!!x.used}" id="${prefix}${i}" onmousedown="${fn}(${i})"${selected?' style="background:#1e3a5f;"':''}>
+      <div class="mt-sug-l1"><span class="mt-sug-amt">${FM(x.mt)}</span>${bl}${dup}${cli}</div>
       <div class="mt-sug-l2" title="${_mtEsc(x.lib)}">${l2}</div>
     </div>`;
 }
@@ -5711,11 +5715,11 @@ function showMtSuggestTot(digits){
   mtSugTotList=[];
   RV.forEach((r,ri)=>{
     const mt=String(Math.abs(r.credit));
-    if(!r._used&&mt.startsWith(digits)){
-      mtSugTotList.push({mt:parseFloat(mt), lib:(r.libelle||r.lib_orig||'').trim(), date:r.dateOp||r.date||'', idx:ri});
+    if(mt.startsWith(digits)){
+      mtSugTotList.push({used:!!r._used, mt:parseFloat(mt), lib:(r.libelle||r.lib_orig||'').trim(), date:r.dateOp||r.date||'', idx:ri});
     }
   });
-  mtSugTotList.sort((a,b)=>a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
+  mtSugTotList.sort((a,b)=>a.used-b.used||a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
   mtSugTotList=mtSugTotList.slice(0,30);
   mtSugTotList.forEach(x=>{x.cli=_mtSugClient(x.lib);});
   if(!mtSugTotList.length){hideMtSuggestTot();return;}
@@ -5739,6 +5743,7 @@ function hideMtSuggestTot(){
 function selectMtTotIdx(i){
   if(i<0||i>=mtSugTotList.length)return;
   const x=mtSugTotList[i];
+  if(x.used){ MSG('err','⛔ '+FM(x.mt)+' DA : opération déjà imputée — saisie en double bloquée.'); return; }
   _rvPendTot=x.idx;
   if(RV[x.idx]) RV[x.idx]._free=false;
   _rvApplyRef(x.lib);   // v92 : VERSEMENT/VERS… → VRS, sinon OV
@@ -5753,7 +5758,8 @@ function selectMtTotIdx(i){
 // Keyboard handler pour champ total ventilé
 function MTK(e){
   const box=document.getElementById('mt-suggest-tot');
-  const open=box&&box.style.display==='block';
+  let open=box&&box.style.display==='block';
+  if((e.key==='Enter'||e.key==='Tab')&&open&&mtSugTotIdx<0&&mtSugTotList.length&&mtSugTotList[0].used&&Math.abs(PM(document.getElementById('itot').value)-mtSugTotList[0].mt)>0.009){ hideMtSuggestTot(); open=false; }
 
   if(e.key==='ArrowDown'){
     e.preventDefault();
@@ -5814,11 +5820,11 @@ function showMtSuggest(digits){
   mtSugList=[];
   RV.forEach((r,idx)=>{
     const mt=String(Math.abs(r.credit));
-    if(r._used||!mt.startsWith(digits))return;
+    if(!mt.startsWith(digits)||(r._used&&TYP==='V'))return;
     const lib=(r.libelle||r.lib_orig||'').trim();
-    mtSugList.push({mt:parseFloat(mt), lib, date:r.dateOp||r.date||'', idx});
+    mtSugList.push({used:!!r._used, mt:parseFloat(mt), lib, date:r.dateOp||r.date||'', idx});
   });
-  mtSugList.sort((a,b)=>a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
+  mtSugList.sort((a,b)=>a.used-b.used||a.mt-b.mt||_rvDK(a.date).localeCompare(_rvDK(b.date))||a.lib.localeCompare(b.lib));
   mtSugList=mtSugList.slice(0,30);
   mtSugList.forEach(x=>{x.cli=_mtSugClient(x.lib);});   // v87 — client identifié affiché à côté
   if(!mtSugList.length){hideMtSuggest();return;}
@@ -6261,6 +6267,16 @@ function rvImputationSheets(){
     totNon+=o.r.credit;
   });
   non.push(['','TOTAL NON IMPUTÉ ('+(non.length-1)+' opération(s))',totNon,'','','','']);
+  // v135 — sous les non imputés : écritures du fichier chargé qui ne sont pas créditées au relevé
+  const nbNon=non.length-2;
+  const abs=(ECR_IMP_INFO.unmatched||[]).slice().sort((a,b)=>_rvDK(_rvFmtDate(a.date)).localeCompare(_rvDK(_rvFmtDate(b.date))));
+  if(ECR_IMP.length){
+    non.push([],['NON CRÉDITÉS — écritures du fichier chargé absentes du relevé']);
+    non.push(['Date écriture','Libellé écriture','Montant (débit)','Référence','Fichier source','','Statut']);
+    let totAbs=0;
+    abs.forEach(e=>{ non.push([_rvFmtDate(e.date),e.lib||'',e.amt,e.ref||'',e.file||'','','Non crédité']); totAbs+=e.amt; });
+    non.push(['','TOTAL NON CRÉDITÉ ('+abs.length+' écriture(s))',Math.round(totAbs*100)/100,'','','','']);
+  }
   const imp=[['Date relevé','Libellé relevé','Montant relevé','Client identifié (BAS_RAP)','Origine','N° pièce','Date pièce','Référence','Compte','Compte aux.','Client / libellé saisi','Montant saisi (ligne)','Total saisi (opération)','Écart relevé − saisi','Ligne ventilée']];
   let totRel=0,totSaisi=0,nOps=0;
   RV.map((r,i)=>({r,i})).filter(o=>used[o.i]).sort((a,b)=>dk(a.r).localeCompare(dk(b.r))||a.i-b.i).forEach(o=>{
@@ -6271,19 +6287,19 @@ function rvImputationSheets(){
     list.forEach(x=>imp.push([...base,x.kind==='import'?'Import GL 512214':(x.enCours?'Saisie — pièce en cours':'Saisie JBR'),x.piece,x.date,x.ref,x.compte,x.aux,x.client,x.montant,tot,Math.round((o.r.credit-tot)*100)/100,x.ventile?'Oui':'']));
   });
   imp.push(['','TOTAL IMPUTÉ ('+nOps+' opération(s))',totRel,'','','','','','','','','',totSaisi,Math.round((totRel-totSaisi)*100)/100,'']);
-  return {non,imp};
+  return {non,imp,nbNon,nbAbs:ECR_IMP.length?abs.length:0};
 }
 function exportImputation(){
   if(typeof RV==='undefined'||!RV||!RV.length){ MSG('err','⚠ Chargez d\'abord un relevé bancaire.'); return; }
   if(typeof XLSX==='undefined'){ MSG('err','⚠ Bibliothèque Excel non chargée.'); return; }
-  const {non,imp}=rvImputationSheets();
+  const {non,imp,nbNon,nbAbs}=rvImputationSheets();
   const wb=XLSX.utils.book_new(); wb.Props={Author:'boua.kar',Company:'Four Winds Travels',Title:'FWT Analytics Pro',Comments:'© boua.kar'};
   const mk=(rows,widths)=>{ const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=widths.map(w=>({wch:w})); return ws; };
   XLSX.utils.book_append_sheet(wb,mk(non,[12,46,16,30,16,12,22]),'Non imputés');
   XLSX.utils.book_append_sheet(wb,mk(imp,[12,46,16,30,22,16,12,18,12,14,34,16,18,16,12]),'Imputés');
   const fname='JBR_Releve_Imputation_'+new Date().toISOString().split('T')[0]+'.xls';
   XLSX.writeFile(wb,fname,{bookType:'xls'});
-  MSG('ok','📊 '+fname+' — '+(non.length-2)+' non imputée(s) · '+(imp.filter(r=>r[4]&&r[0]).length)+' ligne(s) imputée(s)');
+  MSG('ok','📊 '+fname+' — '+nbNon+' non imputée(s) · '+nbAbs+' non créditée(s) · '+(imp.filter(r=>r[4]&&r[0]).length)+' ligne(s) imputée(s)');
 }
 
 function rvSyncUsed(force){
@@ -6424,6 +6440,7 @@ function sbasPick(i){
 function selectMtIdx(i){
   if(i<0||i>=mtSugList.length)return;
   const x=mtSugList[i];
+  if(x.used){ MSG('err','⛔ '+FM(x.mt)+' DA : opération déjà imputée — saisie en double bloquée.'); return; }
   _rvPendIdx=x.idx;
   if(RV[x.idx]) RV[x.idx]._free=false;
   _rvApplyRef(x.lib);   // v92 : VERSEMENT/VERS… → VRS, sinon OV
@@ -6439,7 +6456,8 @@ function selectMtIdx(i){
 // Keyboard handler pour champ montant
 function MK(e){
   const box=document.getElementById('mt-suggest');
-  const open=box&&box.style.display==='block';
+  let open=box&&box.style.display==='block';
+  if((e.key==='Enter'||e.key==='Tab')&&open&&mtSugIdx<0&&mtSugList.length&&mtSugList[0].used&&Math.abs(PM(document.getElementById('imt').value)-mtSugList[0].mt)>0.009){ hideMtSuggest(); open=false; }
 
   if(e.key==='ArrowDown'){
     e.preventDefault();
